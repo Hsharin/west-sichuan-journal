@@ -471,6 +471,35 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       "&type=car&policy=1&platform=pc";
   }
 
+  const userAgent = navigator.userAgent;
+  const appRouteBase = /iPhone|iPad|iPod/i.test(userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    ? "iosamap://path?"
+    : /Android/i.test(userAgent) ? "amapuri://route/plan/?" : "";
+
+  function appRouteURL(destination, origin, waypoints = []) {
+    if (!embeddedMap || !appRouteBase) return "";
+    const [dlon,dlat] = destination.coord.split(",");
+    const params = new URLSearchParams({
+      sourceApplication:"travel_journal", dlon, dlat, dname:point(destination)[1],
+      dev:"0", t:"0", m:"0"
+    });
+    if (origin) {
+      const [slon,slat] = origin.coord.split(",");
+      params.set("slon",slon);
+      params.set("slat",slat);
+      params.set("sname",point(origin)[1]);
+    }
+    if (waypoints.length) {
+      const coordinates = waypoints.map(place => place.coord.split(","));
+      params.set("vian",waypoints.length);
+      params.set("vialons",coordinates.map(([lon]) => lon).join("|"));
+      params.set("vialats",coordinates.map(([,lat]) => lat).join("|"));
+      params.set("vianames",waypoints.map(place => point(place)[1].replaceAll("|","｜")).join("|"));
+    }
+    return appRouteBase + params.toString().replaceAll("+","%20");
+  }
+
   function endpointLink(place,caption = "导航终点") {
     const [coord, name] = point(place);
     const scope = {src:"travel_journal",callnative:"1"};
@@ -478,9 +507,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const params = new URLSearchParams(isPinned
       ? {to:coord + "," + name,mode:"car",...scope}
       : {keyword:place.query || place.name,city:place.city || "",view:"list",...scope});
-    const href = "https://uri.amap.com/" + (isPinned ? "navigation?" : "search?") + params;
+    const appHref = isPinned ? appRouteURL(place) : "";
+    const href = appHref || "https://uri.amap.com/" + (isPinned ? "navigation?" : "search?") + params;
     const label = isPinned || caption !== "导航终点" ? caption + "：" + name : "在高德查找终点：" + place.name;
-    return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="_blank" rel="noopener noreferrer" data-map>${caption}</a>`;
+    return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="${appRouteBase ? "_self" : "_blank"}" rel="noopener noreferrer" data-map${appHref ? " data-amap-app" : ""}>${caption}</a>`;
   }
 
   function mapCTA(day,hotel,replacesDriveEnd) {
@@ -497,7 +527,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const url = fullMapURL(destinations);
     const name = chineseDate(dayPlans[currentPage].date) + "路线";
     const action = find("map-link");
-    action.href = url;
+    const appHref = appRouteURL(destinations.at(-1),destinations[0],destinations.slice(1,-1));
+    action.href = appHref || url;
+    action.target = appHref ? "_self" : "_blank";
+    action.toggleAttribute("data-amap-app",Boolean(appHref));
     action.textContent = day.stay && !hasHotelEnd ? "查看驾车路线" : "去导航";
     action.setAttribute("aria-label",action.textContent + "：" + name);
     if (mapFrame) {
@@ -697,6 +730,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (control.hasAttribute("data-map") && !embeddedMap) {
       event.preventDefault();
       void copyMapURL(control);
+    }
+    if (control.hasAttribute("data-amap-app") && /MicroMessenger|\bQQ\//i.test(userAgent)) {
+      event.preventDefault();
+      window.alert("请点右上角「⋯」，选择在浏览器打开，再点导航进入高德地图 App。");
     }
   });
 
