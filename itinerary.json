@@ -1,0 +1,969 @@
+{
+  "id": "west-sichuan-2026",
+  "title": "川西自驾",
+  "timeZone": "Asia/Shanghai",
+  "cover": {
+    "edition": "旅行手账",
+    "subtitle": "重庆往返",
+    "photos": [
+      {
+        "src": "assets/siguniang.webp",
+        "alt": "四姑娘山银白的雪峰",
+        "caption": "四姑娘山",
+        "credit": {
+          "author": "Ben Kaethner",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Mount_Siguniang.jpg"
+        }
+      },
+      {
+        "src": "assets/bipenggou.webp",
+        "alt": "毕棚沟覆雪的林间",
+        "caption": "毕棚沟 · 林海雪原",
+        "credit": {
+          "author": "Nyx Ning",
+          "license": "CC BY-SA 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%B7%9D_%E7%90%86%E5%8E%BF-%E6%AF%95%E6%A3%9A%E6%B2%9F_%E6%9E%97%E6%B5%B7%E9%9B%AA%E5%8E%9F_-_panoramio.jpg"
+        }
+      },
+      {
+        "src": "assets/tagong.webp",
+        "alt": "冬雪覆盖的塔公草原与晨光下的雅拉雪山",
+        "caption": "雪后塔公 · 雅拉",
+        "credit": {
+          "author": "Sylvia在流浪",
+          "source": "https://sylviashen.tuchong.com/120830531/"
+        }
+      }
+    ]
+  },
+  "overview": {
+    "description": "从重庆出发，去等四姑娘山清晨的第一束光，再把一个傍晚留给雅拉。沿途走过雪山、林海和冬日草原，最后循着红海子回家。",
+    "map": {
+      "image": "assets/winter-route.webp",
+      "badge": "环线示意",
+      "description": "重庆往返川西环线示意。去程经都江堰、四姑娘山、双桥沟、理小路、古尔沟和毕棚沟，再经丹巴到塔公。玩墨石公园和姑弄村后去新都桥，经红海子、康定、雅安和成都回重庆。",
+      "labels": [
+        {
+          "name": "重庆",
+          "x": 90,
+          "y": 72,
+          "offsetY": 35
+        },
+        {
+          "name": "都江堰",
+          "x": 59,
+          "y": 40,
+          "offsetY": -125
+        },
+        {
+          "name": "四姑娘山",
+          "x": 37,
+          "y": 41,
+          "offsetY": 31
+        },
+        {
+          "name": "双桥沟",
+          "x": 29.75,
+          "y": 50,
+          "offsetY": 30
+        },
+        {
+          "name": "理小路",
+          "x": 42,
+          "y": 22,
+          "offsetX": -105,
+          "offsetY": -110
+        },
+        {
+          "name": "古尔沟",
+          "x": 51,
+          "y": 12,
+          "offsetY": -116
+        },
+        {
+          "name": "毕棚沟",
+          "x": 59,
+          "y": 20,
+          "offsetX": 12
+        },
+        {
+          "name": "丹巴",
+          "x": 23,
+          "y": 48,
+          "offsetY": -130
+        },
+        {
+          "name": "墨石公园",
+          "x": 13,
+          "y": 55,
+          "offsetY": -125
+        },
+        {
+          "name": "塔公",
+          "x": 10,
+          "y": 69,
+          "offsetY": 30
+        },
+        {
+          "name": "姑弄村",
+          "x": 21,
+          "y": 66,
+          "offsetX": 11,
+          "offsetY": -104
+        },
+        {
+          "name": "新都桥",
+          "x": 19,
+          "y": 85,
+          "offsetY": 30
+        },
+        {
+          "name": "红海子",
+          "x": 34,
+          "y": 71,
+          "offsetY": -123
+        },
+        {
+          "name": "康定",
+          "x": 42,
+          "y": 81,
+          "offsetY": 36
+        },
+        {
+          "name": "雅安",
+          "x": 55,
+          "y": 78,
+          "offsetY": 31
+        },
+        {
+          "name": "成都",
+          "x": 67,
+          "y": 60,
+          "offsetY": -126
+        }
+      ],
+      "paths": [
+        {
+          "path": "M360 216 C334 193 306 167 266 142 C256 135 250 118 236 120 C206 113 179 141 148 123 C124 128 105 152 119 150 C139 149 137 137 148 123 C154 105 141 90 168 66 C177 53 191 43 204 36 Q225 35 236 60",
+          "color": "#a8422c"
+        },
+        {
+          "path": "M236 60 C220 78 187 80 172 76 C155 78 142 102 141 113 C140 127 126 130 117 134 Q105 131 92 144 C68 157 50 178 40 207 Q35 177 52 165 Q54 195 40 207 Q55 208 84 198 Q94 235 76 255",
+          "color": "#376d5a"
+        },
+        {
+          "path": "M76 255 C98 252 112 213 136 213 C153 211 151 244 168 243 Q188 254 220 234 C247 221 254 186 268 180 C306 181 331 222 360 216",
+          "color": "#356485"
+        }
+      ],
+      "arrows": [
+        [
+          290,
+          159,
+          216,
+          0
+        ],
+        [
+          111,
+          136,
+          155,
+          1
+        ],
+        [
+          305,
+          190,
+          29,
+          2
+        ]
+      ]
+    }
+  },
+  "days": [
+    {
+      "id": "day-1",
+      "date": "2026-12-03",
+      "start": "07:00",
+      "title": "重庆 → 四姑娘山镇",
+      "route": "四姑娘山镇",
+      "overview": {
+        "title": "翻过巴朗山",
+        "description": "从重庆出发，在都江堰吃午饭，穿过巴朗山隧道，夜宿四姑娘山镇。"
+      },
+      "stay": {
+        "area": "四姑娘山镇",
+        "name": "半山涧民宿（四姑娘山景区店）",
+        "address": "小金县四姑娘山镇金锋村一组51号",
+        "arrival": "siguniang",
+        "coord": "102.829799,30.992372",
+        "status": "连住两晚 · 房态待确认"
+      },
+      "map": [
+        "chongqing",
+        "dujiangyan",
+        "balang",
+        "siguniang"
+      ],
+      "rows": [
+        {
+          "from": "chongqing",
+          "to": "dujiangyan",
+          "minutes": 270,
+          "kind": "自驾",
+          "details": "分段用时按原定午餐时间倒排，含途中余量。"
+        },
+        {
+          "at": "dujiangyan",
+          "minutes": 45,
+          "label": "都江堰午餐",
+          "kind": "停留",
+          "note": "午餐地点待确认"
+        },
+        {
+          "from": "dujiangyan",
+          "to": "siguniang",
+          "minutes": 225,
+          "kind": "自驾",
+          "note": "经 G350 巴朗山隧道",
+          "details": "经 G350、巴朗山隧道。按正常通行计划，含停车和途中余量。"
+        },
+        {
+          "at": "siguniang",
+          "minutes": 30,
+          "label": "到镇、办理入住",
+          "kind": "停留",
+          "details": "住宿名称和具体地址待确认。"
+        }
+      ]
+    },
+    {
+      "id": "day-2",
+      "date": "2026-12-04",
+      "start": "07:05",
+      "title": "猫鼻梁 · 双桥沟",
+      "route": "双桥沟",
+      "overview": {
+        "title": "在猫鼻梁等第一束光",
+        "description": "清早上猫鼻梁守日出。白天进双桥沟，坐景区车去红杉林、布达拉峰和四姑娜措。"
+      },
+      "stay": {
+        "area": "四姑娘山镇",
+        "name": "半山涧民宿（四姑娘山景区店）",
+        "address": "小金县四姑娘山镇金锋村一组51号",
+        "arrival": "siguniang",
+        "coord": "102.829799,30.992372",
+        "status": "连住两晚 · 房态待确认"
+      },
+      "light": {
+        "name": "猫鼻梁日出",
+        "time": "07:51"
+      },
+      "map": [
+        "siguniang",
+        "cat",
+        "bridge",
+        "siguniang"
+      ],
+      "rows": [
+        {
+          "from": "siguniang",
+          "to": "cat",
+          "minutes": 15,
+          "kind": "自驾"
+        },
+        {
+          "at": "cat",
+          "minutes": 50,
+          "label": "猫鼻梁守日出",
+          "kind": "观景",
+          "details": "参考守光 07:20–08:10。是否出光取决于云量与山体遮挡。"
+        },
+        {
+          "from": "cat",
+          "to": "bridge",
+          "minutes": 20,
+          "kind": "自驾"
+        },
+        {
+          "at": "bridge",
+          "minutes": 30,
+          "label": "早餐、检票预留",
+          "kind": "停留"
+        },
+        {
+          "from": "bridge",
+          "to": "forest",
+          "minutes": 40,
+          "kind": "景区接驳",
+          "details": "景区大巴，含候车估算。"
+        },
+        {
+          "at": "forest",
+          "minutes": 60,
+          "kind": "停留",
+          "details": "雪山与红杉林。"
+        },
+        {
+          "from": "forest",
+          "to": "budala",
+          "minutes": 20,
+          "kind": "景区接驳"
+        },
+        {
+          "at": "budala",
+          "minutes": 75,
+          "kind": "停留"
+        },
+        {
+          "from": "budala",
+          "to": "lakeSG",
+          "minutes": 15,
+          "kind": "景区接驳"
+        },
+        {
+          "at": "lakeSG",
+          "minutes": 75,
+          "kind": "停留"
+        },
+        {
+          "from": "lakeSG",
+          "to": "bridge",
+          "minutes": 75,
+          "kind": "景区接驳",
+          "details": "返程接驳与候车余量。"
+        },
+        {
+          "from": "bridge",
+          "to": "siguniang",
+          "minutes": 30,
+          "kind": "自驾",
+          "details": "含从游客中心取车与进镇余量。"
+        }
+      ]
+    },
+    {
+      "id": "day-3",
+      "date": "2026-12-05",
+      "start": "09:00",
+      "title": "理小路 → 古尔沟",
+      "route": "理小路",
+      "overview": {
+        "title": "沿理小路到古尔沟",
+        "description": "沿理小路经过大二普草甸、理小隧道和雷神王瀑布，再去凉台沟红石滩。晚上住古尔沟。"
+      },
+      "stay": {
+        "area": "古尔沟",
+        "name": "木芯居（古尔沟温泉景区店）",
+        "address": "理县古尔沟镇古尔沟村3组6号",
+        "arrival": "guergou",
+        "coord": "102.977768,31.497036",
+        "status": "房态及供氧待确认"
+      },
+      "map": [
+        "siguniang",
+        "daerpu",
+        "tunnel",
+        "fall",
+        "redstone",
+        "guergou"
+      ],
+      "rows": [
+        {
+          "from": "siguniang",
+          "to": "daerpu",
+          "minutes": 60,
+          "kind": "自驾",
+          "details": "经结斯乡上理小路。"
+        },
+        {
+          "at": "daerpu",
+          "minutes": 55,
+          "kind": "停留"
+        },
+        {
+          "from": "daerpu",
+          "to": "tunnel",
+          "minutes": 35,
+          "kind": "自驾"
+        },
+        {
+          "at": "tunnel",
+          "minutes": 0,
+          "label": "理小隧道沿线",
+          "kind": "途经",
+          "note": "停车点待确认",
+          "details": "默认途经。若将此项改为停留时长，先确认可用停车点。"
+        },
+        {
+          "from": "tunnel",
+          "to": "fall",
+          "minutes": 30,
+          "kind": "自驾"
+        },
+        {
+          "at": "fall",
+          "minutes": 45,
+          "kind": "停留"
+        },
+        {
+          "from": "fall",
+          "to": "redstone",
+          "minutes": 30,
+          "kind": "自驾"
+        },
+        {
+          "at": "redstone",
+          "minutes": 70,
+          "kind": "停留",
+          "details": "含小憩与拍照。"
+        },
+        {
+          "from": "redstone",
+          "to": "guergou",
+          "minutes": 45,
+          "kind": "自驾"
+        },
+        {
+          "at": "guergou",
+          "minutes": 230,
+          "label": "入住、休息与晚餐",
+          "kind": "停留"
+        }
+      ]
+    },
+    {
+      "id": "day-4",
+      "date": "2026-12-06",
+      "start": "07:50",
+      "title": "毕棚沟 → 塔公",
+      "route": "毕棚沟",
+      "overview": {
+        "title": "毕棚沟的雪与湖",
+        "description": "早上进毕棚沟，在上海子换乘去磐羊湖。下午沿理小路返回，经小金、丹巴和八美到塔公住下。"
+      },
+      "stay": {
+        "area": "塔公",
+        "name": "康定雪山之恋酒店（塔公草原景区店）",
+        "address": "康定市塔公镇塔公村金塔路135号",
+        "arrival": "tagong",
+        "coord": "101.525858,30.321717",
+        "status": "大床余量及供氧时段待确认"
+      },
+      "map": [
+        "guergou",
+        "bipeng",
+        "tunnel",
+        "xiaojin",
+        "danba",
+        "tagong"
+      ],
+      "rows": [
+        {
+          "from": "guergou",
+          "to": "bipeng",
+          "minutes": 30,
+          "kind": "自驾"
+        },
+        {
+          "at": "bipeng",
+          "minutes": 10,
+          "label": "入园与候车",
+          "kind": "停留"
+        },
+        {
+          "from": "bipeng",
+          "to": "shanghaizi",
+          "minutes": 45,
+          "kind": "景区接驳",
+          "note": "景区大巴",
+          "details": "观光大巴。"
+        },
+        {
+          "at": "shanghaizi",
+          "minutes": 10,
+          "label": "上海子换乘",
+          "kind": "停留"
+        },
+        {
+          "from": "shanghaizi",
+          "to": "panyang",
+          "minutes": 15,
+          "kind": "景区接驳",
+          "note": "景区电瓶车",
+          "details": "景区电瓶车。"
+        },
+        {
+          "at": "panyang",
+          "minutes": 75,
+          "kind": "停留"
+        },
+        {
+          "from": "panyang",
+          "to": "shanghaizi",
+          "minutes": 20,
+          "kind": "景区接驳",
+          "note": "景区电瓶车",
+          "details": "景区电瓶车。"
+        },
+        {
+          "from": "shanghaizi",
+          "to": "bipeng",
+          "minutes": 60,
+          "kind": "景区接驳",
+          "note": "景区大巴",
+          "details": "观光大巴，含等车余量。"
+        },
+        {
+          "at": "bipeng",
+          "minutes": 15,
+          "label": "出园、简餐与取车",
+          "kind": "停留"
+        },
+        {
+          "from": "bipeng",
+          "to": "tagong",
+          "minutes": 330,
+          "kind": "自驾",
+          "note": "经理小路、小金、丹巴、八美",
+          "details": "正常线路经 G662 理小路、小金、丹巴、八美。"
+        },
+        {
+          "at": "tagong",
+          "minutes": 30,
+          "label": "到塔公、办理入住",
+          "kind": "停留"
+        }
+      ]
+    },
+    {
+      "id": "day-5",
+      "date": "2026-12-07",
+      "start": "08:35",
+      "title": "墨石公园 · 塔公 · 姑弄村",
+      "route": "墨石 · 塔公",
+      "overview": {
+        "title": "把傍晚留给雅拉",
+        "description": "上午逛八美的墨石公园，下午看塔公草原和木雅金塔。傍晚在姑弄村等雅拉日照金山，夜宿新都桥。"
+      },
+      "stay": {
+        "area": "新都桥",
+        "name": "康定云天假日酒店（新都桥店）",
+        "address": "康定市新都桥镇新一村国家电网东南方100米",
+        "arrival": "xinduqiao",
+        "coord": "101.485138,30.047388",
+        "status": "房态待确认"
+      },
+      "light": {
+        "name": "姑弄村日落",
+        "time": "18:13"
+      },
+      "map": [
+        "tagong",
+        "moshi",
+        "tagong",
+        "grass",
+        "gunong",
+        "xinduqiao"
+      ],
+      "rows": [
+        {
+          "from": "tagong",
+          "to": "moshi",
+          "minutes": 25,
+          "kind": "自驾"
+        },
+        {
+          "at": "moshi",
+          "minutes": 165,
+          "kind": "停留",
+          "details": "游石林核心路线，含景区接驳。"
+        },
+        {
+          "from": "moshi",
+          "to": "tagong",
+          "minutes": 25,
+          "kind": "自驾"
+        },
+        {
+          "at": "tagong",
+          "minutes": 55,
+          "label": "塔公午餐",
+          "kind": "停留",
+          "note": "午餐地点待确认"
+        },
+        {
+          "from": "tagong",
+          "to": "grass",
+          "minutes": 10,
+          "kind": "自驾",
+          "details": "当地交通预留，午餐地点待确认。"
+        },
+        {
+          "at": "grass",
+          "minutes": 90,
+          "kind": "停留"
+        },
+        {
+          "from": "grass",
+          "to": "goldtower",
+          "minutes": 10,
+          "kind": "步行",
+          "details": "相邻。"
+        },
+        {
+          "at": "goldtower",
+          "minutes": 50,
+          "kind": "停留"
+        },
+        {
+          "from": "goldtower",
+          "to": "gunong",
+          "minutes": 35,
+          "kind": "自驾",
+          "details": "含离场、停车与找路余量。"
+        },
+        {
+          "at": "gunong",
+          "minutes": 60,
+          "label": "姑弄村找机位、拍雪山",
+          "kind": "停留"
+        },
+        {
+          "at": "gunong",
+          "minutes": 55,
+          "label": "姑弄村守雅拉日照金山",
+          "kind": "观景",
+          "details": "参考守光 17:20–18:15。看雅拉峰顶和西南低空的云。"
+        },
+        {
+          "from": "gunong",
+          "to": "xinduqiao",
+          "minutes": 65,
+          "kind": "自驾"
+        },
+        {
+          "at": "xinduqiao",
+          "minutes": 30,
+          "label": "到新都桥、办理入住",
+          "kind": "停留"
+        }
+      ]
+    },
+    {
+      "id": "day-6",
+      "date": "2026-12-08",
+      "start": "09:00",
+      "title": "新都桥 → 红海子 → 康定",
+      "route": "红海子",
+      "overview": {
+        "title": "沿红海子到康定",
+        "description": "从新都桥出发，在红海子停一停。下午到康定市区自由活动，住一晚。"
+      },
+      "stay": {
+        "area": "康定",
+        "name": "柏纳酒店（康定情歌广场店）",
+        "address": "康定市康东大道98号",
+        "coord": "101.976029,30.053882",
+        "status": "房态及供氧待确认"
+      },
+      "map": [
+        "xinduqiao",
+        "honghai",
+        "kangding"
+      ],
+      "rows": [
+        {
+          "from": "xinduqiao",
+          "to": "honghai",
+          "minutes": 75,
+          "kind": "自驾",
+          "details": "S434 方向，含正常停车余量。"
+        },
+        {
+          "at": "honghai",
+          "minutes": 75,
+          "kind": "停留"
+        },
+        {
+          "from": "honghai",
+          "to": "kangding",
+          "minutes": 90,
+          "kind": "自驾",
+          "note": "经 S434",
+          "details": "沿 S434 到康定，含正常停车余量。"
+        },
+        {
+          "at": "kangding",
+          "minutes": 180,
+          "label": "康定市区自由活动",
+          "kind": "停留",
+          "details": "午餐和市区活动地点待确认。"
+        },
+        {
+          "at": "kangding",
+          "minutes": 30,
+          "label": "办理入住",
+          "kind": "停留",
+          "details": "住宿名称和地址待确认。"
+        }
+      ]
+    },
+    {
+      "id": "day-7",
+      "date": "2026-12-09",
+      "start": "08:30",
+      "title": "康定 → 雅安 → 成都 → 重庆",
+      "route": "回重庆",
+      "overview": {
+        "title": "绕完一圈，回重庆",
+        "description": "从康定经雅安返程，在成都附近吃午饭，再开回重庆。"
+      },
+      "map": [
+        "kangding",
+        "yaan",
+        "chengdu",
+        "chongqing"
+      ],
+      "rows": [
+        {
+          "from": "kangding",
+          "to": "chengdu",
+          "minutes": 240,
+          "kind": "自驾",
+          "note": "经雅安",
+          "details": "途经雅安，按成都附近午餐时段排车程。"
+        },
+        {
+          "at": "chengdu",
+          "minutes": 55,
+          "label": "成都附近午餐",
+          "kind": "停留",
+          "note": "餐厅或服务区待确认"
+        },
+        {
+          "from": "chengdu",
+          "to": "chongqing",
+          "minutes": 235,
+          "kind": "自驾",
+          "note": "返家地址待确认",
+          "details": "具体返家地址待确认。"
+        },
+        {
+          "at": "chongqing",
+          "minutes": 0,
+          "label": "返家",
+          "kind": "停留"
+        }
+      ]
+    }
+  ],
+  "places": {
+    "chongqing": {
+      "name": "重庆",
+      "city": "重庆市",
+      "note": "具体出发或返家地址待确认",
+      "coord": "106.568955,29.552642",
+      "mapName": "重庆城区参考"
+    },
+    "dujiangyan": {
+      "name": "都江堰",
+      "city": "成都市",
+      "note": "午餐地点待确认",
+      "coord": "103.647193,30.988763",
+      "mapName": "都江堰城区参考"
+    },
+    "siguniang": {
+      "name": "四姑娘山镇",
+      "address": "四川省阿坝藏族羌族自治州小金县四姑娘山镇",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "102.830147,30.993839",
+      "mapName": "四姑娘山镇区参考"
+    },
+    "cat": {
+      "name": "猫鼻梁观景点",
+      "address": "四川省阿坝藏族羌族自治州小金县四姑娘山景区",
+      "coord": "102.847272,30.987701",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "猫鼻梁停车点"
+    },
+    "bridge": {
+      "name": "双桥沟游客中心",
+      "address": "四川省阿坝藏族羌族自治州小金县四姑娘山镇双桥沟景区游客中心",
+      "coord": "102.770727,30.978891",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "四姑娘山双桥沟景区停车场（新四姑娘山庄停车场）",
+      "alternateNavigation": [
+        {
+          "name": "双桥沟景区停车场（下大地）",
+          "coord": "102.749729,30.976306"
+        }
+      ]
+    },
+    "forest": {
+      "name": "红杉林",
+      "query": "四姑娘山双桥沟红杉林",
+      "address": "四姑娘山双桥沟景区红杉林站",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "budala": {
+      "name": "布达拉峰",
+      "query": "双桥沟布达拉峰",
+      "address": "四姑娘山双桥沟景区布达拉峰站",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "lakeSG": {
+      "name": "四姑娜措",
+      "query": "双桥沟四姑娜措",
+      "address": "四姑娘山双桥沟景区四姑娜措站",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "daerpu": {
+      "name": "大二普草甸",
+      "address": "四川省阿坝藏族羌族自治州小金县大二普",
+      "coord": "102.697387,31.307722",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "大二普停车场"
+    },
+    "tunnel": {
+      "name": "理小隧道沿线",
+      "query": "理小隧道",
+      "city": "阿坝藏族羌族自治州",
+      "note": "停车点待确认",
+      "coord": "102.746410,31.307927",
+      "mapName": "理小隧道"
+    },
+    "fall": {
+      "name": "雷神王瀑布",
+      "query": "理小路雷神王网红瀑布",
+      "address": "四川省阿坝藏族羌族自治州理小路雷神王网红瀑布",
+      "coord": "102.811844,31.309743",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "redstone": {
+      "name": "凉台沟红石滩",
+      "query": "凉台沟红石滩",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "102.801425,31.296125",
+      "mapName": "理小路红石滩地上停车场"
+    },
+    "guergou": {
+      "name": "古尔沟",
+      "address": "四川省阿坝藏族羌族自治州理县古尔沟镇",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "102.981768,31.495593",
+      "mapName": "古尔沟镇区参考"
+    },
+    "bipeng": {
+      "name": "毕棚沟游客中心",
+      "address": "四川省阿坝藏族羌族自治州理县朴头镇庄房村55号毕棚沟景区",
+      "coord": "102.989507,31.414728",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "毕棚沟景区停车场"
+    },
+    "shanghaizi": {
+      "name": "上海子",
+      "query": "毕棚沟上海子",
+      "address": "四川省阿坝藏族羌族自治州理县毕棚沟景区上海子站",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "panyang": {
+      "name": "磐羊湖",
+      "query": "毕棚沟磐羊湖",
+      "address": "四川省阿坝藏族羌族自治州理县毕棚沟景区磐羊湖",
+      "city": "阿坝藏族羌族自治州"
+    },
+    "tagong": {
+      "name": "塔公镇",
+      "address": "四川省甘孜藏族自治州康定市塔公镇",
+      "city": "甘孜藏族自治州",
+      "coord": "101.524587,30.316619",
+      "mapName": "塔公镇区参考"
+    },
+    "moshi": {
+      "name": "墨石公园",
+      "query": "墨石公园景区游客中心停车场",
+      "address": "四川省甘孜藏族自治州道孚县八美镇墨石公园游客中心停车场",
+      "coord": "101.538935,30.431189",
+      "city": "甘孜藏族自治州"
+    },
+    "grass": {
+      "name": "塔公草原",
+      "query": "塔公草原木雅金塔",
+      "address": "四川省甘孜藏族自治州康定市塔公镇塔公草原",
+      "coord": "101.526346,30.320949",
+      "city": "甘孜藏族自治州",
+      "mapName": "塔公草原停车场"
+    },
+    "goldtower": {
+      "name": "木雅金塔",
+      "query": "塔公草原木雅金塔",
+      "address": "四川省甘孜藏族自治州康定市塔公镇塔公草原木雅金塔",
+      "coord": "101.528106,30.320579",
+      "city": "甘孜藏族自治州"
+    },
+    "gunong": {
+      "name": "姑弄村",
+      "query": "姑弄村停车场",
+      "address": "四川省甘孜藏族自治州康定市塔公镇姑弄村",
+      "coord": "101.506856,30.355144",
+      "city": "甘孜藏族自治州",
+      "note": "地图定位为村内停车场，观景机位待确认"
+    },
+    "xinduqiao": {
+      "name": "新都桥",
+      "address": "四川省甘孜藏族自治州康定市新都桥镇",
+      "city": "甘孜藏族自治州",
+      "coord": "101.493313,30.045517",
+      "mapName": "新都桥镇区参考"
+    },
+    "honghai": {
+      "name": "红海子",
+      "query": "康定雅拉乡红海子",
+      "address": "四川省甘孜藏族自治州康定市雅拉乡红海子",
+      "coord": "101.774513,30.185241",
+      "city": "甘孜藏族自治州",
+      "mapName": "红海子停车点"
+    },
+    "kangding": {
+      "name": "康定",
+      "address": "四川省甘孜藏族自治州康定市",
+      "city": "甘孜藏族自治州",
+      "note": "具体住宿地址待确认",
+      "coord": "101.956870,29.998544",
+      "mapName": "康定城区参考"
+    },
+    "chengdu": {
+      "name": "成都附近",
+      "query": "成都绕城高速服务区",
+      "city": "成都市",
+      "note": "午餐服务区或餐厅待确认",
+      "coord": "104.028822,30.574797",
+      "mapName": "成都绕城白家立交"
+    },
+    "balang": {
+      "name": "巴朗山隧道",
+      "coord": "102.893278,30.933235",
+      "mapName": "巴朗山隧道"
+    },
+    "liangtaigou": {
+      "name": "凉台沟参考",
+      "coord": "102.877928,31.385675",
+      "mapName": "凉台沟参考"
+    },
+    "xiaojin": {
+      "name": "小金",
+      "coord": "102.362984,30.995823",
+      "mapName": "小金"
+    },
+    "danba": {
+      "name": "丹巴",
+      "coord": "101.890492,30.878699",
+      "mapName": "丹巴"
+    },
+    "yaan": {
+      "name": "雅安",
+      "coord": "103.041538,30.009998",
+      "mapName": "雅安"
+    }
+  }
+}

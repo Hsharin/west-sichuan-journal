@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-src https://www.amap.com; base-uri 'none'; form-action 'none'">
+<title>旅行手账</title>
+<style>
+html{color-scheme:light dark;background:light-dark(#fffbf3,#1b1715)}
+body{margin:0;padding:10px clamp(8px,3vw,16px) 10px}
+body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
+</style>
+</head>
+<body>
+<style>
+#wsc-journal {
+  color-scheme:light dark;
+  --ink:light-dark(#321d16,#f8e7d2);
+  --muted:light-dark(#694b3d,#d5b7a5);
+  --paper:light-dark(#fff4dd,#2a201a);
+  --blank:light-dark(#fffaf0,#332723);
+  --line:light-dark(#d6b598,#796056);
+  --rust:light-dark(#a53923,#ffae88);
+  --peach:light-dark(#ffd4ab,#512e24);
+  --pine:light-dark(#194f42,#b5eed7);
+  --leaf:light-dark(#d6ebda,#274438);
+  --gold:light-dark(#f2cb6c,#6d5225);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --phone-height:min(clamp(540px,180vw,680px),var(--screen-limit,680px));
+  position:relative;width:100%;max-width:460px;margin:0 auto;text-align:start;
+  color:var(--ink);font:400 15px/1.52 var(--sans);
+}
+#wsc-journal *,#wsc-journal *::before,#wsc-journal *::after{box-sizing:border-box}
+#wsc-journal [hidden]{display:none!important}
+#wsc-journal h1,#wsc-journal h2,#wsc-journal h3,#wsc-journal p,#wsc-journal figure{margin:0}
+#wsc-journal a{color:var(--pine);text-underline-offset:.23em}
+#wsc-journal button,#wsc-journal input{font:inherit;color:inherit}
+#wsc-journal :focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+#wsc-journal button:disabled{opacity:.48;cursor:not-allowed}
+#wsc-journal .journal-scroll{
+  position:relative;height:var(--phone-height);overflow-y:auto;overscroll-behavior-y:contain;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 2px;
+}
+#wsc-journal[data-screen="journey"] .journal-scroll{padding-bottom:calc(89px + env(safe-area-inset-bottom,0px))}
+#wsc-journal .cover{
+  min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:25px clamp(14px,5vw,23px) 15px;background:var(--paper);
+  border-radius:13px;position:relative;
+}
+#wsc-journal .cover::before{
+  content:"";position:absolute;inset:0 0 auto;border-top:7px solid var(--rust);opacity:.85;
+}
+#wsc-journal .cover-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
+#wsc-journal .cover-head h1{
+  min-width:0;overflow-wrap:anywhere;
+  font:740 clamp(36px,10vw,53px)/.99 var(--serif);letter-spacing:-.035em;
+}
+#wsc-journal .cover-edition{display:block;margin-top:7px;font-size:.68em;color:var(--rust)}
+#wsc-journal .date-ticket{
+  flex:none;align-self:flex-end;max-width:42%;padding:5px 7px 4px;border-top:1px solid var(--rust);
+  border-bottom:1px solid var(--rust);color:var(--rust);font-size:.76rem;
+  font-weight:680;font-variant-numeric:tabular-nums;transform:rotate(2deg)
+}
+#wsc-journal .date-ticket span{display:block}
+#wsc-journal .album{position:relative;height:clamp(237px,71vw,303px);margin:0 0 4px}
+#wsc-journal .cover[data-photo-count="0"] .cover-head{margin:auto 0}
+#wsc-journal .cover[data-photo-count="1"] .print-feature{top:12%;left:9%;width:82%}
+#wsc-journal .cover[data-photo-count="2"] .print-left{left:auto;right:0;transform:rotate(7deg)}
+#wsc-journal .album-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#wsc-journal .album-more .print{position:relative}
+#wsc-journal .album-more img{aspect-ratio:1.6}
+#wsc-journal .print{
+  position:absolute;padding:7px 7px 4px;background:var(--blank);
+  box-shadow:0 6px 15px light-dark(#3f281e38,#0c070871);min-width:0;
+}
+#wsc-journal .print::before{
+  position:absolute;content:"";left:36%;top:-7px;width:44px;height:16px;
+  transform:rotate(-8deg);background:color-mix(in srgb,var(--gold) 82%,transparent);z-index:1;
+}
+#wsc-journal .print img{display:block;width:100%;height:100%;object-fit:cover}
+#wsc-journal .print figcaption{padding:3px 1px 0;color:var(--ink);line-height:1.3;font:650 .74rem var(--serif)}
+#wsc-journal .print-feature {width:79%;top:6%;left:10%;transform:rotate(-5deg)}
+#wsc-journal .print-feature img{aspect-ratio:1.78}
+#wsc-journal .print-left{width:47%;top:54%;left:0;transform:rotate(-8deg)}
+#wsc-journal .print-left img{aspect-ratio:1.57}
+#wsc-journal .print-right{width:53%;top:49%;right:0;transform:rotate(8deg)}
+#wsc-journal .print-right img{aspect-ratio:1.62}
+#wsc-journal .print-right::before{background:color-mix(in srgb,var(--leaf) 86%,transparent)}
+#wsc-journal .cover-action{
+  min-height:49px;display:flex;align-items:center;justify-content:center;width:100%;
+  color:var(--paper);background:var(--rust);border:0;border-radius:7px;
+  font-weight:700;letter-spacing:.05em;
+}
+@media(prefers-color-scheme:dark){#wsc-journal .cover-action{color:#281b15}}
+#wsc-journal .ink-button{
+  display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0;
+  border:0;background:none;color:var(--pine);text-decoration:underline;text-underline-offset:.23em;
+  font-size:.83rem;font-weight:650;
+}
+#wsc-journal .intro{padding:13px 2px 10px}
+#wsc-journal .intro h2,#wsc-journal .day-title{
+  font:740 clamp(24px,6.7vw,34px)/1.16 var(--serif);letter-spacing:-.025em;
+}
+#wsc-journal .illustrated-map{
+  --map-paper:#f8e9cb;
+  position:relative;aspect-ratio:4/3;margin:12px 0 0;overflow:hidden;isolation:isolate;
+  border:1px solid var(--line);border-radius:8px;background:var(--map-paper);
+}
+#wsc-journal .illustrated-map img,#wsc-journal .illustrated-map canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+#wsc-journal .illustrated-map img{object-fit:cover}
+#wsc-journal .map-label,#wsc-journal .map-key{
+  position:absolute;padding:1px 4px;color:#38281f;background:#fff3d9ed;
+  font:700 clamp(10px,3vw,13px)/1.25 var(--serif);white-space:nowrap;
+}
+#wsc-journal .map-label{
+  left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);
+  transform:translate(var(--label-x,-50%),var(--label-y,-50%));border-radius:3px;
+}
+#wsc-journal .map-key{
+  right:3%;top:5%;padding:4px 6px;border:1px solid #8a583b;
+  color:#713e2b;transform:rotate(3deg);border-radius:3px;
+}
+#wsc-journal .intro-copy{margin-top:15px;font:620 1rem/1.65 var(--serif);color:var(--ink)}
+#wsc-journal .story-list{list-style:none;margin:10px 0 0;padding:0}
+#wsc-journal .story-list li{
+  display:grid;grid-template-columns:47px minmax(0,1fr);gap:9px;
+  padding:10px 0;border-bottom:1px dashed var(--line);line-height:1.5;
+}
+#wsc-journal .story-list time{color:var(--rust);font-weight:700;font-variant-numeric:tabular-nums;font-size:.83rem}
+#wsc-journal .story-list strong{display:block;font:720 .98rem/1.4 var(--serif)}
+#wsc-journal .story-list p{margin-top:3px;color:var(--muted);font-size:.9rem}
+#wsc-journal .route-map{margin:1px 0 14px}
+#wsc-journal .map-frame{
+  display:block;width:100%;height:clamp(229px,67vw,288px);overflow:hidden;
+  border:1px solid var(--line);border-radius:8px;background:var(--paper);
+}
+#wsc-journal .map-cta{
+  min-height:45px;margin:7px auto 0;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--leaf);color:var(--pine);border-radius:7px;font-weight:700;
+}
+#wsc-journal .day-heading{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;padding:13px 0 10px}
+#wsc-journal .date-stamp{
+  display:grid;place-items:center;min-width:50px;min-height:43px;border:1px dashed var(--rust);
+  border-radius:5px;background:var(--peach);color:var(--rust);font-size:.84rem;font-weight:720;
+}
+#wsc-journal .day-meta,#wsc-journal .day-summary-time{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+#wsc-journal .day-summary-time{display:block;margin-top:3px}
+#wsc-journal .today-label{color:var(--pine);background:var(--leaf);padding:2px 5px;border-radius:4px;margin-left:4px}
+#wsc-journal .gold-note{
+  margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
+  color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
+}
+#wsc-journal .timeline{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#wsc-journal .event{
+  display:grid;grid-template-columns:8px minmax(0,1fr);gap:7px 9px;
+  padding:10px 0;border-bottom:1px dashed var(--line);align-items:start;
+}
+#wsc-journal .event-mark{width:7px;height:7px;border-radius:50%;background:var(--rust);margin-top:7px}
+#wsc-journal .event[data-transit="true"] .event-mark{background:var(--pine)}
+#wsc-journal .event-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 7px;flex-wrap:wrap}
+#wsc-journal .event-time{color:var(--muted);font-size:.83rem;font-weight:650;font-variant-numeric:tabular-nums}
+#wsc-journal .event-duration{color:var(--muted);font-size:.78rem;white-space:nowrap}
+#wsc-journal .event-title{display:block;font-size:.95rem;font-weight:720;line-height:1.35;overflow-wrap:anywhere}
+#wsc-journal .event-note{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+#wsc-journal .event-links{display:flex;flex-wrap:wrap;gap:0 16px}
+#wsc-journal .text-nav{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--pine);font-size:.82rem;font-weight:650;
+}
+#wsc-journal .lodging-entry{margin:9px 0;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#wsc-journal .lodging-entry h3{font-size:.92rem}
+#wsc-journal .lodging-entry p{margin-top:3px;color:var(--muted);font-size:.87rem}
+#wsc-journal .copy-fallback input{
+  width:100%;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--line);
+  border-radius:6px;background:var(--blank);color:var(--ink);font-size:16px;
+}
+#wsc-journal .day-dock{
+  position:absolute;inset:auto 9px calc(8px + env(safe-area-inset-bottom,0px));z-index:5;
+  display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:6px;padding:6px;border-radius:12px;
+  background:var(--blank);box-shadow:0 5px 14px light-dark(#3920193c,#10090980);
+}
+#wsc-journal .dock-control,#wsc-journal .day-option{
+  min-height:45px;padding:6px 4px;border:1px solid var(--line);border-radius:7px;
+  background:var(--blank);line-height:1.25;font-size:.82rem;font-weight:630;
+}
+#wsc-journal .dock-control.primary,#wsc-journal .day-option[aria-current="true"]{
+  background:var(--leaf);border-color:var(--pine);color:var(--pine);
+}
+#wsc-journal .day-picker{
+  position:absolute;inset:auto 0 calc(100% + 8px);background:var(--blank);
+  max-height:calc(var(--phone-height) - 85px);overflow-y:auto;overscroll-behavior-y:contain;
+  padding:10px;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px light-dark(#39201944,#10090983);
+}
+#wsc-journal .picker-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#wsc-journal .route-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+#wsc-journal .day-option{width:100%;height:100%;text-align:left;padding:6px}
+#wsc-journal .day-option span{display:block;font-size:.72rem;color:var(--muted)}
+#wsc-journal .load-status{padding:14px 2px;color:var(--muted)}
+#wsc-journal .copy-fallback{margin-top:7px;padding:8px;background:var(--leaf);border-radius:6px}
+#wsc-journal .copy-row{display:flex;justify-content:space-between;gap:7px}
+#wsc-journal .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:340px){
+  #wsc-journal .cover-head h1{font-size:33px}
+  #wsc-journal .date-ticket{font-size:.7rem}
+  #wsc-journal .route-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+<section id="wsc-journal" aria-label="旅行手账" lang="zh-CN">
+  <div class="journal-scroll" id="wsc-scroll">
+    <div class="load-status" id="wsc-load-status">
+      <p id="wsc-load-message" role="status">正在读取行程…</p>
+      <button type="button" class="ink-button" id="wsc-retry" hidden>重新加载</button>
+    </div>
+    <section class="cover" id="wsc-cover" aria-labelledby="wsc-cover-title" hidden>
+      <header class="cover-head">
+        <h1 id="wsc-cover-title"><span id="wsc-cover-name"></span><span class="cover-edition" id="wsc-cover-edition" hidden></span></h1>
+        <p class="date-ticket" id="wsc-date-ticket"><span id="wsc-cover-dates"></span><span id="wsc-cover-summary"></span></p>
+      </header>
+      <div class="album" id="wsc-cover-album" aria-label="沿途风景" hidden></div>
+      <div class="album-more" id="wsc-cover-more" aria-label="更多风景" hidden></div>
+      <button type="button" id="wsc-enter" class="cover-action cursor-interaction">进入旅程</button>
+    </section>
+
+    <main id="wsc-journey" hidden>
+      <section class="intro" id="wsc-intro" aria-labelledby="wsc-intro-title">
+        <h2 id="wsc-intro-title" tabindex="-1">路线全景</h2>
+        <figure class="illustrated-map" id="wsc-overview-map" role="img">
+          <img id="wsc-map-image" alt="" width="1200" height="900" decoding="async" hidden>
+          <canvas id="wsc-illustrated-route" width="800" height="600" aria-hidden="true"></canvas>
+          <span class="map-key" id="wsc-map-badge" aria-hidden="true"></span>
+          <div id="wsc-map-labels" aria-hidden="true"></div>
+        </figure>
+        <p class="intro-copy" id="wsc-overview-description"></p>
+        <ol class="story-list" id="wsc-overview-days" aria-label="路线记事"></ol>
+      </section>
+      <article id="wsc-day" aria-labelledby="wsc-active-title" hidden>
+        <header class="day-heading" id="wsc-day-head"></header>
+        <section class="route-map" id="wsc-route-map" aria-label="当日高德驾车路线">
+          <div id="wsc-map-container" hidden></div>
+          <a class="map-cta cursor-interaction" id="wsc-map-link" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer" data-map>去导航</a>
+        </section>
+        <div id="wsc-day-entries"></div>
+      </article>
+    </main>
+    <div id="wsc-notice" class="sr-only" role="status"></div>
+    <div class="copy-fallback" id="wsc-copy-fallback" hidden>
+      <div class="copy-row"><label for="wsc-copy-value">长按复制高德链接</label><button type="button" id="wsc-close-copy" class="ink-button">关闭</button></div>
+      <input id="wsc-copy-value" readonly>
+    </div>
+  </div>
+
+  <nav class="day-dock" id="wsc-dock" aria-label="旅行手账分页" hidden>
+    <div class="day-picker" id="wsc-day-picker" hidden>
+      <div class="picker-heading"><strong>选择页面</strong><button type="button" class="ink-button cursor-interaction" id="wsc-picker-close">关闭</button></div>
+      <ol class="route-strip" id="wsc-route"></ol>
+    </div>
+    <button type="button" class="dock-control cursor-interaction" id="wsc-prev">上一页</button>
+    <button type="button" class="dock-control primary cursor-interaction" id="wsc-picker-toggle" aria-controls="wsc-day-picker" aria-expanded="false"></button>
+    <button type="button" class="dock-control cursor-interaction" id="wsc-next">下一页</button>
+  </nav>
+</section>
+
+
+<script>
+(async () => {
+  "use strict";
+
+  const root = document.getElementById("wsc-journal");
+  const find = name => root.querySelector("#wsc-" + name);
+  const dayMinutes = 24 * 60;
+  const text = value => String(value ?? "");
+  const escape = value => text(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
+  const isClock = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+  const isId = value => typeof value === "string" && /^[a-z0-9][a-z0-9-]*$/.test(value);
+  const isText = value => typeof value === "string" && value.trim() !== "";
+  const isDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+  const isCoord = value => {
+    if (typeof value !== "string" || !/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value)) return false;
+    const [lon,lat] = value.split(",").map(Number);
+    return Math.abs(lon) <= 180 && Math.abs(lat) <= 90;
+  };
+
+  function configLocation() {
+    const trip = new URLSearchParams(location.search).get("trip");
+    if (trip === null) return new URL("./itinerary.json", location.href);
+    if (!isId(trip)) throw new Error("旅程编号格式有误。");
+    return new URL(`./trips/${trip}/itinerary.json`, location.href);
+  }
+
+  function assetURL(src,configURL) {
+    const url = new URL(src,configURL);
+    if (url.origin !== configURL.origin || !["http:","https:"].includes(url.protocol)) {
+      throw new Error("请使用本地图片路径。");
+    }
+    return url.href;
+  }
+
+  function validateConfig(config,configURL) {
+    if (!isText(config?.title) || !Array.isArray(config.days) || config.days.length === 0
+        || !config.places || typeof config.places !== "object" || Array.isArray(config.places)) {
+      throw new Error("需要填写旅程标题、每日行程和地点。");
+    }
+
+    const {cover,days,places,overview,timeZone} = config;
+    const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+    if ((cover != null && !isObject(cover)) || (overview != null && !isObject(overview))) {
+      throw new Error("封面和全景配置应填写为对象。");
+    }
+    if (timeZone != null) {
+      try {
+        new Intl.DateTimeFormat("zh-CN",{timeZone});
+      } catch {
+        throw new Error("旅程时区格式有误。");
+      }
+    }
+    if (cover?.photos != null) {
+      if (!Array.isArray(cover.photos) || !cover.photos.every(photo => isText(photo?.src))) {
+        throw new Error("封面照片需要填写图片路径。");
+      }
+      cover.photos.forEach(photo => assetURL(photo.src,configURL));
+    }
+
+    const sketch = overview?.map;
+    if (sketch != null) {
+      const validList = (value,check) => value == null || (Array.isArray(value) && value.every(check));
+      const percent = n => Number.isFinite(n) && n >= 0 && n <= 100;
+      const validSketch = typeof sketch === "object" && !Array.isArray(sketch)
+        && validList(sketch.labels,label => isText(label?.name) && percent(label.x) && percent(label.y))
+        && validList(sketch.paths,path => isText(path?.path) && /^#[0-9a-f]{6}$/i.test(path.color))
+        && validList(sketch.arrows,arrow => Array.isArray(arrow) && arrow.length === 4
+          && arrow.every(Number.isFinite) && Number.isInteger(arrow[3])
+          && arrow[3] >= 0 && arrow[3] < (sketch.paths?.length ?? 0));
+      if (!validSketch || (sketch.image != null && !isText(sketch.image))) {
+        throw new Error("手绘地图的图片、标注或线条格式有误。");
+      }
+      if (sketch.image) assetURL(sketch.image,configURL);
+    }
+
+    for (const place of Object.values(places)) {
+      const alternates = place?.alternateNavigation;
+      if (alternates != null && (!Array.isArray(alternates)
+          || !alternates.every(alt => isText(alt?.name) && isCoord(alt.coord)))) {
+        throw new Error(`${place.name || "地点"}的备选导航需要填写名称和坐标。`);
+      }
+    }
+
+    const ids = new Set();
+    const hasPlace = key => typeof key === "string" && Object.prototype.hasOwnProperty.call(places,key) && isText(places[key]?.name);
+    for (const [i,day] of days.entries()) {
+      const label = `第 ${i + 1} 天`;
+      if (!isId(day?.id) || ids.has(day.id) || !isDate(day.date)
+          || (i > 0 && day.date <= days[i-1].date) || !isClock(day.start) || !isText(day.title)) {
+        throw new Error(`${label}的编号、日期、出发时间或标题有误。`);
+      }
+      ids.add(day.id);
+      if (!Array.isArray(day.rows) || day.rows.length === 0) {
+        throw new Error(`${label}缺少行程明细。`);
+      }
+      if (day.stay != null && (!isObject(day.stay)
+          || ["area","name","address","status"].some(key => day.stay[key] != null && typeof day.stay[key] !== "string")
+          || (day.stay.arrival != null && !hasPlace(day.stay.arrival))
+          || (day.stay.coord != null && day.stay.coord !== "" && !isCoord(day.stay.coord)))) {
+        throw new Error(`${label}的住宿信息有误。`);
+      }
+      if (day.light != null && (!isText(day.light?.name) || !isClock(day.light.time))) {
+        throw new Error(`${label}的观景时间有误。`);
+      }
+      if (day.map != null && (!Array.isArray(day.map) || (day.map.length > 0 && day.map.length < 2)
+          || !day.map.every(key => hasPlace(key) && isCoord(places[key].coord)))) {
+        throw new Error(`${label}的高德路线需要至少两个带坐标的地点。`);
+      }
+      for (const [j,row] of day.rows.entries()) {
+        const validPlace = row?.from == null ? hasPlace(row?.at) : hasPlace(row.from) && hasPlace(row.to);
+        if (!validPlace || !Number.isInteger(row?.minutes) || row.minutes < 0 || row.minutes > 1440) {
+          throw new Error(`${label}第 ${j + 1} 段的地点或分钟数有误。`);
+        }
+      }
+    }
+    return config;
+  }
+
+  let config, configURL;
+  try {
+    configURL = configLocation();
+    const response = await fetch(configURL, {cache:"no-store"});
+    if (!response.ok) throw new Error("找不到 itinerary.json。");
+    let raw;
+    try {
+      raw = await response.json();
+    } catch {
+      throw new Error("itinerary.json 的 JSON 格式有误。");
+    }
+    config = validateConfig(raw,configURL);
+  } catch (error) {
+    find("load-message").textContent = location.protocol === "file:"
+      ? "请通过本地预览打开手账。"
+      : `行程加载失败。${error.message} 修正配置后重新加载。`;
+    const retry = find("retry");
+    retry.hidden = false;
+    retry.addEventListener("click", () => location.reload());
+    return;
+  }
+
+  const {days:dayPlans,places} = config;
+  const cover = config.cover ?? {};
+  const overview = config.overview ?? {};
+  const itineraryDates = dayPlans.map(day => day.date);
+  const weekdayFormat = new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"UTC"});
+  const shortDate = date => date.slice(5).split("-").map(Number).join("/");
+  const chineseDate = date => shortDate(date).replace("/","月") + "日";
+  const clock = value => { const [h, m] = value.split(":").map(Number); return 60 * h + m; };
+  const minuteText = value => {
+    const h = Math.floor(value / 60);
+    const m = value % 60;
+    if (!h) return `${m} 分钟`;
+    if (!m) return `${h} 小时`;
+    return `${h} 小时 ${m} 分`;
+  };
+  const atTime = (total, day) => {
+    const minutes = total % dayMinutes;
+    const offset = Math.floor(total / dayMinutes) - day;
+    const hour = String(Math.floor(minutes / 60)).padStart(2, "0");
+    const min = String(minutes % 60).padStart(2, "0");
+    const prefix = offset === 0 ? "" : offset === 1 ? "次日 " : `+${offset} 日 `;
+    return prefix + hour + ":" + min;
+  };
+
+  const embeddedMap = window.self === window.top;
+  const mapFrame = embeddedMap ? document.createElement("iframe") : null;
+  if (mapFrame) {
+    mapFrame.className = "map-frame";
+    mapFrame.id = "wsc-map-frame";
+    mapFrame.referrerPolicy = "strict-origin-when-cross-origin";
+    find("map-container").append(mapFrame);
+    find("map-container").hidden = false;
+  }
+
+  const dateFormat = new Intl.DateTimeFormat("en-CA", {
+    timeZone:config.timeZone ?? "Asia/Shanghai", year:"numeric", month:"2-digit", day:"2-digit"
+  });
+  function todayKey() {
+    const parts = Object.fromEntries(dateFormat.formatToParts(new Date()).map(part => [part.type,part.value]));
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+  function defaultPage(key) {
+    const nextDay = itineraryDates.findIndex(date => date > key);
+    return nextDay === -1 ? dayPlans.length - 1 : nextDay - 1;
+  }
+  let observedDate = todayKey();
+  let currentPage = defaultPage(observedDate);
+  let screen = "cover";
+  let loadedMapURL = "";
+
+  function point(place) {
+    return [place.coord,place.mapName || place.query || place.name];
+  }
+
+  function formatPoint(place) {
+    const [coordinates, name] = point(place);
+    return coordinates + "," + encodeURIComponent(name);
+  }
+
+  function fullMapURL(destinations) {
+    return "https://www.amap.com/ssr/embed/dir?from=" + formatPoint(destinations[0]) +
+      "&to=" + formatPoint(destinations.at(-1)) + "&via=" + destinations.slice(1,-1).map(formatPoint).join(";") +
+      "&type=car&policy=1&platform=pc";
+  }
+
+  function endpointLink(place,caption = "导航终点") {
+    const [coord, name] = point(place);
+    const scope = {src:"travel_journal",callnative:"1"};
+    const isPinned = isCoord(coord);
+    const params = new URLSearchParams(isPinned
+      ? {to:coord + "," + name,mode:"car",...scope}
+      : {keyword:place.query || place.name,city:place.city || "",view:"list",...scope});
+    const href = "https://uri.amap.com/" + (isPinned ? "navigation?" : "search?") + params;
+    const label = isPinned || caption !== "导航终点" ? caption + "：" + name : "在高德查找终点：" + place.name;
+    return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="_blank" rel="noopener noreferrer" data-map>${caption}</a>`;
+  }
+
+  function mapCTA(day,hotel,replacesDriveEnd) {
+    const keys = day.map;
+    const hasRoute = Boolean(keys?.length);
+    find("route-map").hidden = !hasRoute;
+    if (!hasRoute) return;
+    const destinations = keys.map(key => places[key]);
+    const hasHotelEnd = isCoord(hotel?.coord);
+    if (hasHotelEnd) {
+      if (replacesDriveEnd && keys.at(-1) === day.stay.arrival) destinations.pop();
+      destinations.push(hotel);
+    }
+    const url = fullMapURL(destinations);
+    const name = chineseDate(dayPlans[currentPage].date) + "路线";
+    const action = find("map-link");
+    action.href = url;
+    action.textContent = day.stay && !hasHotelEnd ? "查看驾车路线" : "去导航";
+    action.setAttribute("aria-label",action.textContent + "：" + name);
+    if (mapFrame) {
+      mapFrame.title = "高德地图 · " + name;
+      if (loadedMapURL !== url) {
+        loadedMapURL = url;
+        mapFrame.src = url;
+      }
+    }
+  }
+
+  function buildSchedule() {
+    const origin = Date.parse(itineraryDates[0]);
+    let previousEnd = 0;
+    return dayPlans.map(day => {
+      const offset = (Date.parse(day.date) - origin) / 86400000;
+      const start = Math.max(offset * dayMinutes + clock(day.start),previousEnd);
+      let end = start;
+      const rows = day.rows.map(row => {
+        const from = end;
+        end += row.minutes;
+        return {from,end,duration:row.minutes};
+      });
+      previousEnd = end;
+      return {start,end,offset,rows};
+    });
+  }
+  const schedules = buildSchedule();
+
+  function isDriving(row) {
+    return Boolean(row.from) && (row.kind ?? "自驾") === "自驾";
+  }
+
+  function eventRow(row,index,j,times,offset,arrivesAtHotel) {
+    const transit = Boolean(row.from);
+    const name = transit ? places[row.from].name + " → " + places[row.to].name : row.label || places[row.at].name;
+    const note = row.note;
+    const length = times.duration ? (transit ? "" : "停留 ") + minuteText(times.duration) : "";
+    const interval = atTime(times.from,offset) + (times.end === times.from ? "" : " → " + atTime(times.end,offset));
+    const destination = !arrivesAtHotel && isDriving(row) ? places[row.to] : null;
+    return `<li class="event" data-event="${index}-${j}" data-transit="${transit}">
+      <span class="event-mark" aria-hidden="true"></span>
+      <div class="event-content">
+        <div class="event-head"><span class="event-time">${interval}</span>${length ? `<span class="event-duration">${length}</span>` : ""}</div>
+        <strong class="event-title">${escape(name)}</strong>
+        ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
+        ${destination ? `<div class="event-links">
+          ${endpointLink(destination)}
+          ${(destination.alternateNavigation ?? []).map(alt => endpointLink(alt,"备选停车场")).join("")}
+        </div>` : ""}
+      </div>
+    </li>`;
+  }
+
+  function hotelDestination(day) {
+    const stay = day.stay;
+    if (!stay) return null;
+    const name = stay.name?.trim();
+    const address = stay.address?.trim();
+    const coord = isCoord(stay.coord) ? stay.coord : undefined;
+    if (!name && !address && !coord) return null;
+    const area = places[stay.arrival ?? day.map?.at(-1)];
+    return {
+      name: name || address || [stay.area,"酒店"].filter(Boolean).join(" "),
+      coord,
+      city: area?.city,
+      query: coord ? "" : [name,address].filter(Boolean).join(" ")
+    };
+  }
+
+  function lodgingEntry(stay,index,hotel) {
+    return `<section class="lodging-entry" data-night="${index}">
+      <h3>${stay.area ? "当晚住宿 · " + escape(stay.area) : "当晚住宿"}</h3>
+      ${stay.name?.trim() ? `<p class="lodging-name">${escape(stay.name)}</p>` : ""}
+      ${stay.address?.trim() ? `<p>${escape(stay.address)}</p>` : ""}
+      ${stay.status?.trim() ? `<p>${escape(stay.status)}</p>` : ""}
+      ${hotel ? endpointLink(hotel,isCoord(hotel.coord) ? "导航酒店" : "高德查找酒店")
+        : "<p>酒店导航待确认</p>"}
+    </section>`;
+  }
+
+  function renderDay() {
+    const day = dayPlans[currentPage];
+    const plan = schedules[currentPage];
+    const hotel = hotelDestination(day);
+    const lastDrive = day.rows.findLastIndex(isDriving);
+    const replacesDriveEnd = Boolean(day.stay?.arrival && day.rows[lastDrive]?.to === day.stay.arrival);
+    find("day").dataset.day = currentPage;
+    find("day-head").innerHTML = `
+      <span class="date-stamp">${shortDate(day.date)}</span>
+      <div>
+        <p class="day-meta">${weekdayFormat.format(new Date(day.date))} · 第 ${currentPage + 1} 天${itineraryDates[currentPage] === observedDate ? ' <span class="today-label">今天</span>' : ""}</p>
+        <h2 class="day-title" id="wsc-active-title" tabindex="-1">${escape(day.title)}</h2>
+        <span class="day-summary-time">${atTime(plan.start,plan.offset)} – ${atTime(plan.end,plan.offset)}</span>
+      </div>`;
+    find("day-entries").innerHTML = `
+      ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
+      <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${day.rows.map((row,j)=>eventRow(row,currentPage,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>
+      ${day.stay ? lodgingEntry(day.stay,currentPage,hotel) : ""}`;
+    mapCTA(day,hotel,replacesDriveEnd);
+  }
+
+  function option(index,date,label, isToday=false) {
+    return `<li><button type="button" class="day-option cursor-interaction" aria-current="${index === currentPage}" data-route="${index}" aria-label="${escape(date + " " + label + (isToday ? "，今天" : ""))}">
+      <span>${escape(date + (isToday ? " 今天" : ""))}</span>${escape(label)}</button></li>`;
+  }
+
+  function updateDock() {
+    const picker = find("picker-toggle");
+    const label = currentPage < 0 ? "路线全景" : shortDate(dayPlans[currentPage].date);
+    picker.textContent = label;
+    picker.setAttribute("aria-label",label + "，选择日期");
+    find("prev").disabled = currentPage < 0;
+    find("next").disabled = currentPage === dayPlans.length - 1;
+    find("route").innerHTML = option(-1,"序页","路线全景") + dayPlans.map((day,i) =>
+      option(i,shortDate(day.date),day.route || day.title,itineraryDates[i] === observedDate)).join("");
+  }
+
+  function setPicker(open, returnFocus = false) {
+    find("day-picker").hidden = !open;
+    find("picker-toggle").setAttribute("aria-expanded",String(open));
+    if (open) find("route").querySelector(`[data-route="${currentPage}"]`)?.focus({preventScroll:true});
+    else if(returnFocus) find("picker-toggle").focus({preventScroll:true});
+  }
+
+  function renderScreen() {
+    const inJourney = screen === "journey";
+    root.dataset.screen = screen;
+    find("cover").hidden = inJourney;
+    find("journey").hidden = !inJourney;
+    find("dock").hidden = !inJourney;
+    if (!inJourney) return;
+    find("intro").hidden = currentPage !== -1;
+    find("day").hidden = currentPage === -1;
+    if (currentPage >= 0) renderDay();
+    else delete find("day").dataset.day;
+    updateDock();
+  }
+
+  function openPage(index, returnFocus=false) {
+    if (index < -1 || index >= dayPlans.length) return;
+    currentPage = index;
+    setPicker(false,returnFocus);
+    find("copy-fallback").hidden = true;
+    renderScreen();
+    find("scroll").scrollTop = 0;
+    find("notice").textContent = index < 0 ? "路线全景" : `当前显示${chineseDate(dayPlans[index].date)}行程`;
+  }
+
+  function enterJourney() {
+    screen = "journey";
+    observedDate = todayKey();
+    openPage(defaultPage(observedDate));
+    (currentPage === -1 ? find("intro-title") : find("active-title")).focus({preventScroll:true});
+  }
+
+  function refreshToday() {
+    const key = todayKey();
+    if (observedDate === key) return;
+    observedDate = key;
+    if (screen === "journey" && key >= itineraryDates[0]) openPage(defaultPage(key));
+  }
+
+  async function copyMapURL(anchor) {
+    const field = find("copy-value");
+    try {
+      await navigator.clipboard.writeText(anchor.href);
+      find("notice").textContent = "已复制高德路线链接";
+    } catch {
+      find("copy-fallback").hidden = false;
+      field.value = anchor.href;
+      field.focus();
+      field.select();
+      try {
+        if (document.execCommand("copy")) {
+          anchor.focus({preventScroll:true});
+          find("copy-fallback").hidden = true;
+          find("notice").textContent = "已复制高德路线链接";
+          return;
+        }
+      } catch {}
+      find("copy-fallback").scrollIntoView({block:"nearest"});
+    }
+  }
+
+  root.addEventListener("click",event => {
+    if (!event.target.closest(".day-dock")) setPicker(false);
+    const control = event.target.closest("button,a");
+    if (!control) return;
+    if (control.id === "wsc-enter") enterJourney();
+    if (control.id === "wsc-prev") openPage(currentPage-1,currentPage === 0);
+    if (control.id === "wsc-next") openPage(currentPage+1,currentPage === dayPlans.length-2);
+    if (control.id === "wsc-picker-toggle") setPicker(find("day-picker").hidden);
+    if (control.id === "wsc-picker-close") setPicker(false,true);
+    if (control.hasAttribute("data-route")) openPage(Number(control.dataset.route),true);
+    if (control.id === "wsc-close-copy") find("copy-fallback").hidden = true;
+    if (control.hasAttribute("data-map") && !embeddedMap) {
+      event.preventDefault();
+      void copyMapURL(control);
+    }
+  });
+
+  root.addEventListener("keydown",event => {
+    if (event.key === "Escape" && !find("day-picker").hidden) {
+      event.preventDefault();
+      setPicker(false,true);
+    }
+  });
+
+  function renderCover() {
+    const name = [config.title,cover.edition].filter(Boolean).join(" · ");
+    document.title = name;
+    root.setAttribute("aria-label",name);
+    find("cover-name").textContent = config.title;
+    find("cover-edition").textContent = cover.edition ?? "";
+    find("cover-edition").hidden = !cover.edition;
+
+    const album = find("cover-album");
+    const more = find("cover-more");
+    const photos = cover.photos ?? [];
+    const styles = ["print-feature","print-left","print-right"];
+    find("cover").dataset.photoCount = Math.min(photos.length,styles.length);
+    album.hidden = photos.length === 0;
+    more.hidden = photos.length <= styles.length;
+    photos.forEach((photo,index) => {
+      const figure = document.createElement("figure");
+      figure.className = styles[index] ? "print " + styles[index] : "print";
+      const image = document.createElement("img");
+      image.alt = photo.alt ?? photo.caption ?? "";
+      image.decoding = "async";
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        if (!photo.caption) figure.hidden = true;
+      },{once:true});
+      image.src = assetURL(photo.src,configURL);
+      figure.append(image);
+      if (photo.caption) {
+        const caption = document.createElement("figcaption");
+        caption.textContent = photo.caption;
+        figure.append(caption);
+      }
+      (styles[index] ? album : more).append(figure);
+    });
+
+    const first = itineraryDates[0];
+    const last = itineraryDates.at(-1);
+    const shortEnd = first.slice(0,7) === last.slice(0,7) ? last.slice(8)
+      : first.slice(0,4) === last.slice(0,4) ? last.slice(5).replace("-",".") : last.replaceAll("-",".");
+    find("cover-dates").textContent = first.replaceAll("-",".") + (first === last ? "" : "–" + shortEnd);
+    const nights = dayPlans.filter(day => day.stay).length;
+    find("cover-summary").textContent = [cover.subtitle,`${dayPlans.length}天${nights}晚`].filter(Boolean).join(" · ");
+  }
+
+  function renderOverview() {
+    const intro = find("overview-description");
+    intro.hidden = !overview.description;
+    intro.textContent = overview.description ?? "";
+    find("overview-days").innerHTML = dayPlans.map(day => `
+      <li><time datetime="${day.date}">${day.date.slice(5).replace("-",".")}</time>
+        <div><strong>${escape(day.overview?.title || day.title)}</strong>
+          ${day.overview?.description ? `<p>${escape(day.overview.description)}</p>` : ""}
+        </div>
+      </li>`).join("");
+
+    const illustration = find("overview-map");
+    const {image,description,badge,labels,paths,arrows} = overview.map ?? {};
+    illustration.hidden = !image && !labels?.length && !paths?.length;
+    if (illustration.hidden) return;
+    illustration.setAttribute("aria-label",description || "行程路线示意");
+    find("map-badge").textContent = badge ?? "路线示意";
+    find("map-badge").hidden = badge === "";
+    if (image) {
+      const mapImage = find("map-image");
+      mapImage.hidden = false;
+      mapImage.addEventListener("error", () => {
+        mapImage.hidden = true;
+        if (!labels?.length && !paths?.length) illustration.hidden = true;
+      },{once:true});
+      mapImage.src = assetURL(image,configURL);
+    }
+    find("map-labels").replaceChildren(...(labels ?? []).map(label => {
+      const marker = document.createElement("span");
+      marker.className = "map-label";
+      marker.textContent = label.name;
+      marker.style.setProperty("--x",Number(label.x));
+      marker.style.setProperty("--y",Number(label.y));
+      if (Number.isFinite(label.offsetX)) marker.style.setProperty("--label-x",label.offsetX + "%");
+      if (Number.isFinite(label.offsetY)) marker.style.setProperty("--label-y",label.offsetY + "%");
+      return marker;
+    }));
+    drawIllustratedRoute(labels ?? [],paths ?? [],arrows ?? []);
+  }
+
+  function drawIllustratedRoute(labels,paths,arrows) {
+    const ctx = find("illustrated-route").getContext("2d");
+    if (!ctx) return;
+    ctx.scale(2, 2);
+    ctx.lineCap = ctx.lineJoin = "round";
+
+    // Paths use a 400 × 300 sketch grid. Bends are schematic and do not trace roads.
+    const strokes = paths.map(({path,color}) => [new Path2D(path),color]);
+    ctx.strokeStyle = "#fff3d8";
+    ctx.lineWidth = 6;
+    for (const [path] of strokes) ctx.stroke(path);
+    ctx.lineWidth = 3.1;
+    ctx.setLineDash([4, 4.8]);
+    for (const [path, color] of strokes) {
+      ctx.strokeStyle = color;
+      ctx.stroke(path);
+    }
+    ctx.setLineDash([]);
+
+    ctx.lineWidth = 1.6;
+    ctx.fillStyle = "#fff3d8";
+    ctx.strokeStyle = "#543525";
+    for (const [index,label] of labels.entries()) {
+      ctx.beginPath();
+      ctx.arc(label.x * 4,label.y * 3,index === 0 ? 5 : 3,0,Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    for (const [x,y,angle,pathIndex] of arrows) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(angle * Math.PI / 180);
+      ctx.beginPath();
+      ctx.moveTo(5,0);
+      ctx.lineTo(-4,-4);
+      ctx.lineTo(-3,0);
+      ctx.lineTo(-4,4);
+      ctx.closePath();
+      ctx.fillStyle = paths[pathIndex]?.color ?? "#543525";
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function fitPhone() {
+    const {availWidth,availHeight} = window.screen;
+    if (availWidth > 0 && availWidth <= 550 && availHeight > 0) {
+      root.style.setProperty("--screen-limit",Math.max(360,availHeight - 54) + "px");
+    } else {
+      root.style.removeProperty("--screen-limit");
+    }
+  }
+
+  renderCover();
+  renderOverview();
+  fitPhone();
+  renderScreen();
+  find("load-status").hidden = true;
+  window.addEventListener("resize",fitPhone);
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) refreshToday(); });
+  window.addEventListener("focus",refreshToday);
+  window.setInterval(refreshToday,30000);
+})();
+</script>
+
+
+</body></html>
