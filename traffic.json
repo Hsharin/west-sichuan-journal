@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "timeZone": "Asia/Shanghai",
-  "generatedAt": "2026-11-30T08:49:28Z",
+  "generatedAt": "2026-11-30T09:27:07Z",
   "refreshMinutes": 30,
   "sources": [
     {
@@ -9,14 +9,14 @@
       "name": "阿坝州公路管理局",
       "url": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml",
       "status": "ok",
-      "checkedAt": "2026-11-30T08:49:28Z"
+      "checkedAt": "2026-11-30T09:27:07Z"
     },
     {
       "id": "ganzi-media",
       "name": "甘孜州传媒中心",
       "url": "https://www.ganzitv.com/search/%E4%BA%A4%E9%80%9A%E7%AE%A1%E5%88%B6",
       "status": "ok",
-      "checkedAt": "2026-11-30T08:49:28Z"
+      "checkedAt": "2026-11-30T09:27:07Z"
     }
   ],
   "events": [
@@ -35,6 +35,12 @@
         "day-3",
         "day-4"
       ],
+      "timeWindows": [
+        {
+          "start": "00:00",
+          "end": "23:59"
+        }
+      ],
       "sourceId": "aba-road",
       "sourceUrl": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml"
     },
@@ -52,6 +58,17 @@
         "day-3",
         "day-4"
       ],
+      "timeWindows": [
+        {
+          "start": "00:00",
+          "end": "23:59"
+        }
+      ],
+      "routeKeywords": [
+        "G317",
+        "薛城隧道"
+      ],
+      "routeScope": "备用路线",
       "sourceId": "aba-road",
       "sourceUrl": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml",
       "fallbackId": "day-1-via-lixian"
@@ -67,6 +84,15 @@
       "effectiveAt": "2026-09-30T10:39:00+08:00",
       "appliesTo": [
         "day-6"
+      ],
+      "timeWindows": [
+        {
+          "start": "00:00",
+          "end": "23:59"
+        }
+      ],
+      "routeKeywords": [
+        "S434"
       ],
       "sourceId": "ganzi-media",
       "sourceUrl": "https://www.ganzitv.com/cms/a/183159167/content",
@@ -84,6 +110,15 @@
       "appliesTo": [
         "day-7"
       ],
+      "timeWindows": [
+        {
+          "start": "22:00",
+          "end": "07:00"
+        }
+      ],
+      "routeKeywords": [
+        "雅安"
+      ],
       "sourceId": "ganzi-media",
       "sourceUrl": "https://www.ganzitv.com/cms/a/184456758/content",
       "fallbackId": "day-7-yakang-official"
@@ -100,6 +135,16 @@
       "appliesTo": [
         "day-6"
       ],
+      "timeWindows": [
+        {
+          "start": "00:00",
+          "end": "23:59"
+        }
+      ],
+      "routeKeywords": [
+        "折多山"
+      ],
+      "routeScope": "备用路线",
       "sourceId": "ganzi-media",
       "sourceUrl": "https://www.ganzitv.com/cms/a/185426558/content"
     }

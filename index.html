@@ -754,9 +754,43 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return `<a href="${escape(href)}" class="text-nav cursor-interaction" target="${external ? "_blank" : "_self"}" rel="noopener noreferrer" data-map${external ? "" : " data-amap-app"}>${label}</a>`;
   }
 
-  function trafficCard(event,day) {
+  function trafficEventTiming(event,day,plan) {
+    const windows = event.timeWindows ?? [];
+    if (!windows.length) return {status:"unspecified",text:"时段待确认",scope:event.routeScope || "全天"};
+    const keywordList = event.routeKeywords ?? [];
+    const matchedRows = keywordList.length ? day.rows.flatMap((row,index) => {
+      const rowText = [row.label,row.note,row.details,row.from ? places[row.from]?.name : "",row.to ? places[row.to]?.name : ""]
+        .filter(Boolean).join(" ");
+      return keywordList.some(keyword => rowText.includes(keyword)) ? [plan.rows[index]] : [];
+    }) : [];
+    const periods = matchedRows.length ? matchedRows : [plan];
+    const overlap = windows.some(window => periods.some(period => {
+      const start = clock(window.start);
+      let end = clock(window.end);
+      if (end <= start) end += dayMinutes;
+      const periodStart = period.start ?? period.from;
+      const base = periodStart - (periodStart % dayMinutes);
+      return periodStart < base + end && period.end > base + start;
+    }));
+    const windowsText = windows.map(window =>
+      window.start === "00:00" && window.end === "23:59"
+        ? "全天"
+        : `${window.start}–${clock(window.end) <= clock(window.start) ? "次日 " : ""}${window.end}`
+    ).join("、");
+    const scope = matchedRows.length ? "途经时段" : event.routeScope || (keywordList.length ? "备用路线" : "当天计划");
+    const periodText = periods.map(period =>
+      atTime(period.start ?? period.from,plan.offset) + "–" + atTime(period.end,plan.offset)
+    ).join("、");
+    return {
+      status:overlap ? "overlap" : "outside",
+      text:`限行时段 ${windowsText} · ${scope} ${periodText} ${overlap ? "受影响" : "不冲突"}`
+    };
+  }
+
+  function trafficCard(event,day,plan) {
     const fallback = day.traffic?.fallbacks?.find(item => item.id === event.fallbackId);
     const source = trafficSource(event.sourceId);
+    const timing = trafficEventTiming(event,day,plan);
     const period = event.validThrough
       ? `${trafficDay(event.validFrom)}–${trafficDay(event.validThrough)}`
       : `自 ${trafficDay(event.validFrom)} 起`;
@@ -768,6 +802,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       </div>
       <p class="traffic-copy">${escape(event.summary || "")}</p>
       <p class="traffic-time">${escape(period)}${updated ? " · " + escape(updated) : ""}</p>
+      <p class="traffic-time">${escape(timing.text)}</p>
       <div class="traffic-actions">
         ${event.sourceUrl && isText(source?.name) ? `<a href="${escape(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(source.name)}原文</a>` : ""}
         ${fallback ? trafficFallbackLink(fallback) : ""}
@@ -823,7 +858,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return;
     }
     const events = trafficEventsForDay(day);
-    const alertCount = events.filter(event => event.severity !== "ok").length;
+    const plan = schedules[currentPage];
+    const alertCount = events.filter(event => {
+      if (event.severity === "ok") return false;
+      return trafficEventTiming(event,day,plan).status !== "outside";
+    }).length;
     const stale = trafficSnapshotStale();
     const error = trafficState === "error";
     fab.hidden = false;
@@ -857,7 +896,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       if (stale) {
         body += `<p class="traffic-state" data-state="error">官方快照已有较长时间未更新，出发前请以原文和现场指挥为准。</p>`;
       }
-      if (events.length) body += `<div class="traffic-list">${events.map(event => trafficCard(event,day)).join("")}</div>`;
+      if (events.length) body += `<div class="traffic-list">${events.map(event => trafficCard(event,day,plan)).join("")}</div>`;
       const failedSources = (trafficData.sources ?? []).filter(source => source.status !== "ok");
       if (!events.length && !failedSources.length) {
         body += `<p class="traffic-state">未发现本日行程相关官方阻断。</p>`;
@@ -887,6 +926,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         && ["closed","restricted","weather","ok","info"].includes(event?.severity)
         && isDate(event?.validFrom) && (event?.validThrough == null || isDate(event.validThrough))
         && (event?.appliesTo == null || (Array.isArray(event.appliesTo) && event.appliesTo.every(isId)))
+        && (event?.timeWindows == null || (Array.isArray(event.timeWindows)
+          && event.timeWindows.every(window => isClock(window?.start) && isClock(window?.end))))
+        && (event?.routeKeywords == null || (Array.isArray(event.routeKeywords) && event.routeKeywords.every(isText)))
+        && (event?.routeScope == null || isText(event.routeScope))
         && (event?.sourceUrl == null || isText(event.sourceUrl))
         && (event?.fallbackId == null || isId(event.fallbackId));
       if (!Array.isArray(raw?.events) || !raw.events.every(validEvent)
@@ -1576,8 +1619,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   }
 
   function drawIllustratedRoute(labels,paths,arrows) {
-    const ctx = find("illustrated-route").getContext("2d");
+    const canvas = find("illustrated-route");
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.scale(2, 2);
     ctx.lineCap = ctx.lineJoin = "round";
 
