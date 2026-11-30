@@ -229,7 +229,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       <section class="intro" id="wsc-intro" aria-labelledby="wsc-intro-title">
         <h2 id="wsc-intro-title" tabindex="-1">路线全景</h2>
         <figure class="illustrated-map" id="wsc-overview-map" role="img">
-          <img id="wsc-map-image" alt="" width="1200" height="900" decoding="async" hidden>
+          <img id="wsc-map-image" src="assets/winter-route.webp" alt="" width="1200" height="900" decoding="async" hidden>
           <canvas id="wsc-illustrated-route" width="800" height="600" aria-hidden="true"></canvas>
           <span class="map-key" id="wsc-map-badge" aria-hidden="true"></span>
           <div id="wsc-map-labels" aria-hidden="true"></div>
@@ -476,20 +476,15 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
     ? "iosamap://path?"
     : /Android/i.test(userAgent) ? "amapuri://route/plan/?" : "";
+  const isWeChat = /MicroMessenger/i.test(userAgent);
 
-  function appRouteURL(destination, origin, waypoints = []) {
+  function appRouteURL(destination, waypoints = []) {
     if (!embeddedMap || !appRouteBase) return "";
     const [dlon,dlat] = destination.coord.split(",");
     const params = new URLSearchParams({
       sourceApplication:"travel_journal", dlon, dlat, dname:point(destination)[1],
       dev:"0", t:"0", m:"0"
     });
-    if (origin) {
-      const [slon,slat] = origin.coord.split(",");
-      params.set("slon",slon);
-      params.set("slat",slat);
-      params.set("sname",point(origin)[1]);
-    }
     if (waypoints.length) {
       const coordinates = waypoints.map(place => place.coord.split(","));
       params.set("vian",waypoints.length);
@@ -500,6 +495,24 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return appRouteBase + params.toString().replaceAll("+","%20");
   }
 
+  function universalRouteURL(destination, waypoints = []) {
+    const [coord, name] = point(destination);
+    const params = new URLSearchParams({
+      to:coord + "," + name, mode:"car", policy:"0",
+      src:"travel_journal", callnative:"1"
+    });
+    if (waypoints.length) {
+      const waypoint = waypoints[0];
+      params.set("via",waypoint.coord + "," + point(waypoint)[1]);
+    }
+    return "https://uri.amap.com/navigation?" + params;
+  }
+
+  function currentLocationRouteURL(destination, waypoints = []) {
+    if (isWeChat) return universalRouteURL(destination,waypoints);
+    return appRouteURL(destination,waypoints) || universalRouteURL(destination,waypoints);
+  }
+
   function endpointLink(place,caption = "导航终点") {
     const [coord, name] = point(place);
     const scope = {src:"travel_journal",callnative:"1"};
@@ -507,7 +520,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const params = new URLSearchParams(isPinned
       ? {to:coord + "," + name,mode:"car",...scope}
       : {keyword:place.query || place.name,city:place.city || "",view:"list",...scope});
-    const appHref = isPinned ? appRouteURL(place) : "";
+    const appHref = isPinned ? currentLocationRouteURL(place) : "";
     const href = appHref || "https://uri.amap.com/" + (isPinned ? "navigation?" : "search?") + params;
     const label = isPinned || caption !== "导航终点" ? caption + "：" + name : "在高德查找终点：" + place.name;
     return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="${appRouteBase ? "_self" : "_blank"}" rel="noopener noreferrer" data-map${appHref ? " data-amap-app" : ""}>${caption}</a>`;
@@ -527,7 +540,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const url = fullMapURL(destinations);
     const name = chineseDate(dayPlans[currentPage].date) + "路线";
     const action = find("map-link");
-    const appHref = appRouteURL(destinations.at(-1),destinations[0],destinations.slice(1,-1));
+    const appHref = currentLocationRouteURL(destinations.at(-1),destinations.slice(1,-1));
     action.href = appHref || url;
     action.target = appHref ? "_self" : "_blank";
     action.toggleAttribute("data-amap-app",Boolean(appHref));
@@ -730,10 +743,6 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (control.hasAttribute("data-map") && !embeddedMap) {
       event.preventDefault();
       void copyMapURL(control);
-    }
-    if (control.hasAttribute("data-amap-app") && /MicroMessenger|\bQQ\//i.test(userAgent)) {
-      event.preventDefault();
-      window.alert("请点右上角「⋯」，选择在浏览器打开，再点导航进入高德地图 App。");
     }
   });
 
