@@ -42,7 +42,7 @@
     "map": {
       "image": "assets/winter-route.webp",
       "badge": "环线示意",
-      "description": "重庆往返川西环线示意。去程经都江堰、四姑娘山、双桥沟、理小路、古尔沟和毕棚沟，再经丹巴到塔公。玩墨石公园和姑弄村后去新都桥，经红海子、康定、雅安和成都回重庆。",
+      "description": "重庆往返川西环线示意。去程经都江堰、四姑娘山、双桥沟、理小路和毕棚沟，再经丹巴到塔公。玩墨石公园和姑弄村后去新都桥，经红海子、康定、雅安和成都回重庆。",
       "labels": [
         {
           "name": "重庆",
@@ -76,7 +76,7 @@
           "offsetY": -110
         },
         {
-          "name": "古尔沟",
+          "name": "毕棚沟住宿",
           "x": 51,
           "y": 12,
           "offsetY": -116
@@ -345,19 +345,19 @@
       "id": "day-3",
       "date": "2026-12-05",
       "start": "09:00",
-      "title": "理小路 → 古尔沟",
+      "title": "理小路 → 毕棚沟口",
       "route": "理小路",
       "overview": {
-        "title": "沿理小路到古尔沟",
-        "description": "沿理小路经过大二普草甸、理小隧道和雷神王瀑布，再去凉台沟红石滩。晚上住古尔沟。"
+        "title": "沿理小路到毕棚沟口",
+        "description": "沿理小路经过大二普草甸、理小隧道和雷神王瀑布，再去凉台沟红石滩。晚上住毕棚沟景区口，为次日进沟留出时间。"
       },
       "stay": {
-        "area": "古尔沟",
-        "name": "木芯居（古尔沟温泉景区店）",
-        "address": "理县古尔沟镇古尔沟村3组6号",
-        "arrival": "guergou",
-        "coord": "102.977768,31.497036",
-        "status": "房态及供氧待确认"
+        "area": "毕棚沟景区口",
+        "name": "城市便捷酒店（理县毕棚沟景区理小路店）",
+        "address": "理县朴头乡庄房村62号",
+        "arrival": "bipeng-lodging",
+        "coord": "103.005199,31.412910",
+        "status": "12/5四间房可订 · 全屋地暖 · 免费停车；供氧未标注"
       },
       "map": [
         "siguniang",
@@ -365,7 +365,7 @@
         "tunnel",
         "fall",
         "redstone",
-        "guergou"
+        "bipeng-lodging"
       ],
       "rows": [
         {
@@ -419,12 +419,12 @@
         },
         {
           "from": "redstone",
-          "to": "guergou",
-          "minutes": 45,
+          "to": "bipeng-lodging",
+          "minutes": 30,
           "kind": "自驾"
         },
         {
-          "at": "guergou",
+          "at": "bipeng-lodging",
           "minutes": 230,
           "label": "入住、休息与晚餐",
           "kind": "停留"
@@ -434,7 +434,7 @@
     {
       "id": "day-4",
       "date": "2026-12-06",
-      "start": "07:50",
+      "start": "08:10",
       "title": "毕棚沟 → 塔公",
       "route": "毕棚沟",
       "overview": {
@@ -450,7 +450,7 @@
         "status": "大床余量及供氧时段待确认"
       },
       "map": [
-        "guergou",
+        "bipeng-lodging",
         "bipeng",
         "tunnel",
         "xiaojin",
@@ -459,9 +459,9 @@
       ],
       "rows": [
         {
-          "from": "guergou",
+          "from": "bipeng-lodging",
           "to": "bipeng",
-          "minutes": 30,
+          "minutes": 10,
           "kind": "自驾"
         },
         {
@@ -846,12 +846,12 @@
       "coord": "102.801425,31.296125",
       "mapName": "理小路红石滩地上停车场"
     },
-    "guergou": {
-      "name": "古尔沟",
-      "address": "四川省阿坝藏族羌族自治州理县古尔沟镇",
+    "bipeng-lodging": {
+      "name": "城市便捷酒店（理县毕棚沟景区理小路店）",
+      "address": "四川省阿坝藏族羌族自治州理县朴头乡庄房村62号",
       "city": "阿坝藏族羌族自治州",
-      "coord": "102.981768,31.495593",
-      "mapName": "古尔沟镇区参考"
+      "coord": "103.005199,31.412910",
+      "mapName": "城市便捷酒店（毕棚沟理小路店）"
     },
     "bipeng": {
       "name": "毕棚沟游客中心",
