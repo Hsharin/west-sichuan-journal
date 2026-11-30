@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "timeZone": "Asia/Shanghai",
+  "generatedAt": "2026-11-30T08:45:55Z",
+  "refreshMinutes": 30,
+  "sources": [
+    {
+      "id": "aba-road",
+      "name": "阿坝州公路管理局",
+      "url": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml",
+      "status": "ok",
+      "checkedAt": "2026-11-30T08:45:55Z"
+    },
+    {
+      "id": "ganzi-media",
+      "name": "甘孜州传媒中心",
+      "url": "https://www.ganzitv.com/search/%E4%BA%A4%E9%80%9A%E7%AE%A1%E5%88%B6",
+      "status": "ok",
+      "checkedAt": "2026-11-30T08:45:55Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "aba-daily-status",
+      "title": "阿坝：沿线暂未见新的直接阻断",
+      "summary": "截至 2026-11-27 官方最新路况：小金县境内畅通；理县除长期封闭的 G317 薛城隧道外，其余路段畅通。",
+      "severity": "ok",
+      "level": "路况",
+      "validFrom": "2026-11-27",
+      "validThrough": "2026-12-04",
+      "effectiveAt": "2026-11-27T11:40:00+08:00",
+      "appliesTo": [
+        "day-1",
+        "day-2",
+        "day-3",
+        "day-4"
+      ],
+      "sourceId": "aba-road",
+      "sourceUrl": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml"
+    },
+    {
+      "id": "aba-g317-xuecheng-tunnel",
+      "title": "G317 薛城隧道仍禁止通行",
+      "summary": "长期管制解除时间待定。汶川至理县走 G4217 桃坪至薛城段；理县至薛城镇走县道薛南路。",
+      "severity": "restricted",
+      "level": "管制",
+      "validFrom": "2025-06-10",
+      "validThrough": null,
+      "effectiveAt": "2026-11-27T11:40:00+08:00",
+      "appliesTo": [
+        "day-1",
+        "day-3",
+        "day-4"
+      ],
+      "sourceId": "aba-road",
+      "sourceUrl": "https://www.abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml",
+      "fallbackId": "day-1-via-lixian"
+    },
+    {
+      "id": "ganzi-s434-half-width",
+      "title": "S434 康定段半幅施工、单向放行",
+      "summary": "清泉二村至雅拉乡鱼斯村施工持续到 12 月 31 日，现场按车流单向放行；当天已预留 90 分钟车程。",
+      "severity": "restricted",
+      "level": "慢行",
+      "validFrom": "2026-10-09",
+      "validThrough": "2026-12-31",
+      "effectiveAt": "2026-09-30T10:39:00+08:00",
+      "appliesTo": [
+        "day-6"
+      ],
+      "sourceId": "ganzi-media",
+      "sourceUrl": "https://www.ganzitv.com/cms/a/183159167/content",
+      "fallbackId": "day-6-via-zheduo"
+    },
+    {
+      "id": "ganzi-yakang-night-closure",
+      "title": "雅康高速夜间关闭康定入口",
+      "summary": "12 月 31 日前每日 22:00 至次日 07:00 管制。当天 08:30 出发不在限行时段；如提前出发，走 G318 到泸定再上高速。",
+      "severity": "restricted",
+      "level": "时段管制",
+      "validFrom": "2026-10-31",
+      "validThrough": "2026-12-31",
+      "effectiveAt": "2026-10-27T16:22:00+08:00",
+      "appliesTo": [
+        "day-7"
+      ],
+      "sourceId": "ganzi-media",
+      "sourceUrl": "https://www.ganzitv.com/cms/a/184456758/content",
+      "fallbackId": "day-7-yakang-official"
+    },
+    {
+      "id": "ganzi-zheduo-snow",
+      "title": "折多山冰雪，小车挂链通行",
+      "summary": "11 月 23 日晚降雪后路面结冰，目前小车挂防滑链可双向通行，大车有序管控。走 S434 备用线前再核验。",
+      "severity": "weather",
+      "level": "冰雪",
+      "validFrom": "2026-11-23",
+      "validThrough": "2026-12-09",
+      "effectiveAt": "2026-11-25T18:36:00+08:00",
+      "appliesTo": [
+        "day-6"
+      ],
+      "sourceId": "ganzi-media",
+      "sourceUrl": "https://www.ganzitv.com/cms/a/185426558/content"
+    }
+  ]
+}

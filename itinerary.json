@@ -204,6 +204,20 @@
         "balang",
         "siguniang"
       ],
+      "traffic": {
+        "regions": ["小金县", "汶川县", "理县"],
+        "keywords": ["G350", "巴朗山", "四姑娘山", "都江堰"],
+        "fallbacks": [
+          {
+            "id": "day-1-via-lixian",
+            "title": "巴朗山受阻时",
+            "description": "改经理县、小金方向绕行；这是一条较长备选，出发前必须用高德再次确认开放。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["dujiangyan", "lixian", "siguniang"]
+          }
+        ]
+      },
       "rows": [
         {
           "from": "chongqing",
@@ -264,6 +278,11 @@
         "bridge",
         "siguniang"
       ],
+      "traffic": {
+        "regions": ["小金县", "四姑娘山"],
+        "keywords": ["G350", "四姑娘山", "双桥沟"],
+        "fallbacks": []
+      },
       "rows": [
         {
           "from": "siguniang",
@@ -367,6 +386,20 @@
         "redstone",
         "bipeng-lodging"
       ],
+      "traffic": {
+        "regions": ["小金县", "理县"],
+        "keywords": ["理小路", "G662", "G350", "毕棚沟"],
+        "fallbacks": [
+          {
+            "id": "day-3-via-lixian",
+            "title": "理小路受阻时",
+            "description": "改经理县方向前往毕棚沟口；路程更长，出发前请用高德确认道路开放。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["siguniang", "lixian", "bipeng-lodging"]
+          }
+        ]
+      },
       "rows": [
         {
           "from": "siguniang",
@@ -457,6 +490,20 @@
         "danba",
         "tagong"
       ],
+      "traffic": {
+        "regions": ["理县", "小金县", "丹巴县", "道孚县", "康定市"],
+        "keywords": ["理小路", "G662", "小金", "丹巴", "八美", "塔公"],
+        "fallbacks": [
+          {
+            "id": "day-4-via-wenchuan",
+            "title": "理小路返程受阻时",
+            "description": "改经汶川、小金、丹巴方向去塔公；路程明显增加，出发前请用高德确认。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["bipeng-lodging", "wenchuan", "tagong"]
+          }
+        ]
+      },
       "rows": [
         {
           "from": "bipeng-lodging",
@@ -565,6 +612,11 @@
         "gunong",
         "xinduqiao"
       ],
+      "traffic": {
+        "regions": ["道孚县", "康定市"],
+        "keywords": ["墨石公园", "八美", "塔公", "姑弄村", "新都桥"],
+        "fallbacks": []
+      },
       "rows": [
         {
           "from": "tagong",
@@ -671,6 +723,20 @@
         "honghai",
         "kangding"
       ],
+      "traffic": {
+        "regions": ["康定市"],
+        "keywords": ["S434", "红海子", "康定", "折多山"],
+        "fallbacks": [
+          {
+            "id": "day-6-via-zheduo",
+            "title": "S434 排队过长时",
+            "description": "改经折多山方向进康定；若折多山同时冰雪管制，请在原地等待官方放行。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["xinduqiao", "zheduo", "kangding"]
+          }
+        ]
+      },
       "rows": [
         {
           "from": "xinduqiao",
@@ -724,6 +790,20 @@
         "chengdu",
         "chongqing"
       ],
+      "traffic": {
+        "regions": ["康定市", "泸定县"],
+        "keywords": ["雅康高速", "G4218", "康定", "泸定"],
+        "fallbacks": [
+          {
+            "id": "day-7-yakang-official",
+            "title": "雅康高速管制时",
+            "description": "按官方公告走 G318 到泸定收费站，再进入雅康高速。",
+            "kind": "official",
+            "verified": true,
+            "map": ["kangding", "luding", "chongqing"]
+          }
+        ]
+      },
       "rows": [
         {
           "from": "kangding",
@@ -954,6 +1034,30 @@
       "name": "小金",
       "coord": "102.362984,30.995823",
       "mapName": "小金"
+    },
+    "wenchuan": {
+      "name": "汶川",
+      "coord": "103.590185,31.476875",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "汶川县城"
+    },
+    "lixian": {
+      "name": "理县",
+      "coord": "103.163284,31.435831",
+      "city": "阿坝藏族羌族自治州",
+      "mapName": "理县县城"
+    },
+    "luding": {
+      "name": "泸定",
+      "coord": "102.234814,29.914103",
+      "city": "甘孜藏族自治州",
+      "mapName": "泸定县"
+    },
+    "zheduo": {
+      "name": "折多山",
+      "coord": "101.805834,30.067260",
+      "city": "甘孜藏族自治州",
+      "mapName": "折多山"
     },
     "danba": {
       "name": "丹巴",

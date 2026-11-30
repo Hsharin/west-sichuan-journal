@@ -155,6 +155,60 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
+#wsc-journal .traffic-panel{
+  position:relative;margin:1px 0 12px;padding:13px 12px 12px;
+  border:1px solid var(--line);border-radius:9px;background:var(--blank);
+}
+#wsc-journal .traffic-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#wsc-journal .traffic-title{font:730 1rem/1.3 var(--serif);letter-spacing:.01em}
+#wsc-journal .traffic-kicker{
+  display:block;margin-bottom:2px;color:var(--rust);font-size:.75rem;
+  font-weight:760;letter-spacing:.13em;
+}
+#wsc-journal .traffic-stamp{
+  flex:none;min-height:44px;padding:5px 8px;border:1px dashed var(--rust);border-radius:5px;
+  background:var(--peach);color:var(--rust);font-size:.75rem;font-weight:730;
+  font-variant-numeric:tabular-nums;line-height:1.25;
+}
+#wsc-journal .traffic-stamp[data-stale="true"]{border-style:solid;opacity:.72}
+#wsc-journal .traffic-list{display:grid;gap:8px;margin-top:10px}
+#wsc-journal .traffic-card{
+  padding:9px 10px 7px;border-radius:6px;background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--line) 68%,transparent);
+}
+#wsc-journal .traffic-card[data-severity="closed"]{background:color-mix(in srgb,#f9d8d3 42%,var(--paper))}
+#wsc-journal .traffic-card[data-severity="restricted"]{background:color-mix(in srgb,#fae5bf 38%,var(--paper))}
+#wsc-journal .traffic-card[data-severity="weather"]{background:color-mix(in srgb,#d9eafa 36%,var(--paper))}
+#wsc-journal .traffic-card[data-severity="ok"]{background:color-mix(in srgb,var(--leaf) 44%,var(--paper))}
+#wsc-journal .traffic-card-head{display:flex;align-items:baseline;gap:7px}
+#wsc-journal .traffic-level{
+  flex:none;padding:1px 5px;border-radius:3px;background:var(--leaf);color:var(--pine);
+  font-size:.75rem;font-weight:720;
+}
+#wsc-journal .traffic-card[data-severity="closed"] .traffic-level{color:#8d1e17;background:#f9d8d3}
+#wsc-journal .traffic-card[data-severity="restricted"] .traffic-level{color:#754109;background:#fae5bf}
+#wsc-journal .traffic-card[data-severity="weather"] .traffic-level{color:#245a80;background:#d9eafa}
+#wsc-journal .traffic-name{min-width:0;font-size:.88rem;font-weight:730;line-height:1.35}
+#wsc-journal .traffic-copy{margin-top:3px;color:var(--muted);font-size:.78rem;line-height:1.45}
+#wsc-journal .traffic-time{margin-top:3px;color:var(--rust);font-size:.76rem;font-weight:650}
+#wsc-journal .traffic-actions{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:1px}
+#wsc-journal .traffic-actions a{min-height:44px;display:inline-flex;align-items:center;font-size:.78rem;font-weight:680}
+#wsc-journal .traffic-state{
+  margin-top:9px;padding:8px 9px;border-radius:5px;background:var(--leaf);
+  color:var(--pine);font-size:.79rem;line-height:1.5;
+}
+#wsc-journal .traffic-state[data-state="error"]{background:#fae5bf;color:#754109}
+#wsc-journal .traffic-state a{margin-left:8px;white-space:nowrap}
+#wsc-journal .traffic-note{margin-top:7px;color:var(--muted);font-size:.75rem;line-height:1.4}
+#wsc-journal .traffic-route{
+  margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);
+}
+#wsc-journal .traffic-route summary{
+  min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  cursor:pointer;font-size:.8rem;font-weight:700;
+}
+#wsc-journal .traffic-route summary::marker{color:var(--rust)}
+#wsc-journal .traffic-route p{margin:2px 0 0;color:var(--muted);font-size:.76rem;line-height:1.5}
 #wsc-journal .timeline{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 #wsc-journal .event{
   display:grid;grid-template-columns:8px minmax(0,1fr);gap:7px 9px;
@@ -239,6 +293,17 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       </section>
       <article id="wsc-day" aria-labelledby="wsc-active-title" hidden>
         <header class="day-heading" id="wsc-day-head"></header>
+        <section class="traffic-panel" id="wsc-traffic-panel" aria-labelledby="wsc-traffic-title" hidden>
+          <header class="traffic-head">
+            <div>
+              <span class="traffic-kicker">当日路况</span>
+              <h3 class="traffic-title" id="wsc-traffic-title">官方交通提醒</h3>
+            </div>
+            <button type="button" class="traffic-stamp cursor-interaction" id="wsc-traffic-refresh">正在核验</button>
+          </header>
+          <div id="wsc-traffic-body"></div>
+          <p class="traffic-note">每 30 分钟核验官方公开信息；临时封路以现场交警指挥为准。</p>
+        </section>
         <section class="route-map" id="wsc-route-map" aria-label="当日高德驾车路线">
           <div id="wsc-map-container" hidden></div>
           <a class="map-cta cursor-interaction" id="wsc-map-link" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer" data-map>去导航</a>
@@ -351,6 +416,15 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 
     const ids = new Set();
     const hasPlace = key => typeof key === "string" && Object.prototype.hasOwnProperty.call(places,key) && isText(places[key]?.name);
+    const validStringList = value => value == null || (Array.isArray(value) && value.every(isText));
+    const validFallback = fallback => isId(fallback?.id)
+      && isText(fallback?.title)
+      && ["official","alternative"].includes(fallback?.kind)
+      && typeof fallback?.verified === "boolean"
+      && Array.isArray(fallback?.map)
+      && fallback.map.length >= 2
+      && fallback.map.every(key => hasPlace(key) && isCoord(places[key].coord))
+      && (fallback.description == null || typeof fallback.description === "string");
     for (const [i,day] of days.entries()) {
       const label = `第 ${i + 1} 天`;
       if (!isId(day?.id) || ids.has(day.id) || !isDate(day.date)
@@ -373,6 +447,13 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       if (day.map != null && (!Array.isArray(day.map) || (day.map.length > 0 && day.map.length < 2)
           || !day.map.every(key => hasPlace(key) && isCoord(places[key].coord)))) {
         throw new Error(`${label}的高德路线需要至少两个带坐标的地点。`);
+      }
+      if (day.traffic != null && (!isObject(day.traffic)
+          || !validStringList(day.traffic.regions)
+          || !validStringList(day.traffic.keywords)
+          || (day.traffic.fallbacks != null && (!Array.isArray(day.traffic.fallbacks)
+            || !day.traffic.fallbacks.every(validFallback))))) {
+        throw new Error(`${label}的路况匹配或备选路线配置有误。`);
       }
       for (const [j,row] of day.rows.entries()) {
         const validPlace = row?.from == null ? hasPlace(row?.at) : hasPlace(row.from) && hasPlace(row.to);
@@ -410,6 +491,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   const cover = config.cover ?? {};
   const overview = config.overview ?? {};
   const itineraryDates = dayPlans.map(day => day.date);
+  const trafficURL = new URL("traffic.json",configURL);
   const weekdayFormat = new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"UTC"});
   const shortDate = date => date.slice(5).split("-").map(Number).join("/");
   const chineseDate = date => shortDate(date).replace("/","月") + "日";
@@ -455,6 +537,9 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   let currentPage = defaultPage(observedDate);
   let screen = "cover";
   let loadedMapURL = "";
+  let trafficData = null;
+  let trafficState = "loading";
+  let trafficError = "";
 
   function point(place) {
     return [place.coord,place.mapName || place.query || place.name];
@@ -511,6 +596,166 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   function currentLocationRouteURL(destination, waypoints = []) {
     if (isWeChat) return universalRouteURL(destination,waypoints);
     return appRouteURL(destination,waypoints) || universalRouteURL(destination,waypoints);
+  }
+
+  const trafficTimeFormat = new Intl.DateTimeFormat("zh-CN", {
+    timeZone:config.timeZone ?? "Asia/Shanghai",
+    month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false
+  });
+  const trafficDateFormat = new Intl.DateTimeFormat("zh-CN", {
+    timeZone:config.timeZone ?? "Asia/Shanghai",month:"2-digit",day:"2-digit"
+  });
+  const trafficClock = value => trafficTimeFormat.format(new Date(value)).replaceAll("/",".");
+  const trafficDay = value => {
+    const tripYear = itineraryDates[0].slice(0,4);
+    const date = trafficDateFormat.format(new Date(value + "T12:00:00+08:00")).replaceAll("/",".");
+    return value.startsWith(tripYear) ? date : value.slice(0,4) + "." + date;
+  };
+
+  function trafficSource(id) {
+    return trafficData?.sources?.find(source => source.id === id) ?? null;
+  }
+
+  function eventMatchesDay(event,day) {
+    if (event?.validFrom && event.validFrom > day.date) return false;
+    if (event?.validThrough && event.validThrough < day.date) return false;
+    if (Array.isArray(event?.appliesTo)) return event.appliesTo.includes(day.id);
+    const haystack = [event?.title,event?.summary,event?.level,event?.severity].filter(Boolean).join(" ");
+    const regions = day.traffic?.regions ?? [];
+    const keywords = day.traffic?.keywords ?? [];
+    return regions.some(region => haystack.includes(region))
+      || keywords.some(keyword => haystack.includes(keyword));
+  }
+
+  function fallbackURL(fallback) {
+    const destinations = fallback.map.map(key => places[key]);
+    const appHref = currentLocationRouteURL(destinations.at(-1),destinations.slice(1,-1));
+    return {
+      href:appHref || "https://uri.amap.com/navigation?" + new URLSearchParams({
+        to:point(destinations.at(-1)).join(","),mode:"car",policy:"0",
+        src:"travel_journal",callnative:"1"
+      }),
+      external:!appHref
+    };
+  }
+
+  function trafficFallbackLink(fallback) {
+    const {href,external} = fallbackURL(fallback);
+    const label = fallback.kind === "official" ? "导航官方绕行" : "导航备选路线";
+    return `<a href="${escape(href)}" class="text-nav cursor-interaction" target="${external ? "_blank" : "_self"}" rel="noopener noreferrer" data-map${external ? "" : " data-amap-app"}>${label}</a>`;
+  }
+
+  function trafficCard(event,day) {
+    const fallback = day.traffic?.fallbacks?.find(item => item.id === event.fallbackId);
+    const source = trafficSource(event.sourceId);
+    const period = event.validThrough
+      ? `${trafficDay(event.validFrom)}–${trafficDay(event.validThrough)}`
+      : `自 ${trafficDay(event.validFrom)} 起`;
+    const updated = event.effectiveAt ? `官方更新 ${trafficClock(event.effectiveAt)}` : "";
+    return `<article class="traffic-card" data-severity="${escape(event.severity || "info")}">
+      <div class="traffic-card-head">
+        <span class="traffic-level">${escape(event.level || "提醒")}</span>
+        <strong class="traffic-name">${escape(event.title)}</strong>
+      </div>
+      <p class="traffic-copy">${escape(event.summary || "")}</p>
+      <p class="traffic-time">${escape(period)}${updated ? " · " + escape(updated) : ""}</p>
+      <div class="traffic-actions">
+        ${event.sourceUrl && isText(source?.name) ? `<a href="${escape(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(source.name)}原文</a>` : ""}
+        ${fallback ? trafficFallbackLink(fallback) : ""}
+      </div>
+    </article>`;
+  }
+
+  function trafficFallbacks(day) {
+    const fallbacks = day.traffic?.fallbacks ?? [];
+    if (!fallbacks.length) return "";
+    return `<details class="traffic-route">
+      <summary><span>路线备选</span><span>${fallbacks.length} 条</span></summary>
+      ${fallbacks.map(fallback => `<div class="traffic-card" data-severity="info">
+        <strong class="traffic-name">${escape(fallback.title)}</strong>
+        ${fallback.description ? `<p class="traffic-copy">${escape(fallback.description)}</p>` : ""}
+        <div class="traffic-actions">${trafficFallbackLink(fallback)}</div>
+      </div>`).join("")}
+    </details>`;
+  }
+
+  function renderTrafficPanel() {
+    const day = dayPlans[currentPage];
+    const panel = find("traffic-panel");
+    if (!day?.traffic) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    const stamp = find("traffic-refresh");
+    const generated = trafficData?.generatedAt ? Date.parse(trafficData.generatedAt) : NaN;
+    const stale = !Number.isFinite(generated)
+      || Date.now() - generated > Math.max(60,Number(trafficData?.refreshMinutes) || 30) * 60000 * 2;
+    stamp.dataset.stale = String(stale || trafficState === "error");
+    stamp.title = trafficState === "error" ? `上次刷新失败：${trafficError}` : "点击重新核验";
+    stamp.textContent = trafficState === "loading" ? "正在核验"
+      : trafficState === "error" ? "路况重试"
+      : Number.isFinite(generated) ? `${trafficClock(trafficData.generatedAt)} ${stale ? "上次" : "同步"}`
+      : "路况重试";
+
+    let body = "";
+    if (trafficState === "loading") {
+      body = `<p class="traffic-state">正在核验当天行程相关官方信息…</p>`;
+    } else if (trafficState === "error") {
+      body = `<div class="traffic-state" data-state="error">
+        <strong>官方路况暂不可达。</strong>
+        <a href="https://www.abazhou.gov.cn/abazhou/c109697/bmxxgk_list.shtml" target="_blank" rel="noopener noreferrer">查阿坝</a>
+        <a href="https://www.ganzitv.com/search/%E4%BA%A4%E9%80%9A%E7%AE%A1%E5%88%B6" target="_blank" rel="noopener noreferrer">查甘孜</a>
+      </div>`;
+    } else {
+      const events = (trafficData.events ?? []).filter(event => eventMatchesDay(event,day));
+      if (stale) {
+        body += `<p class="traffic-state" data-state="error">官方快照已有较长时间未更新，出发前请以原文和现场指挥为准。</p>`;
+      }
+      if (events.length) body += `<div class="traffic-list">${events.map(event => trafficCard(event,day)).join("")}</div>`;
+      const failedSources = (trafficData.sources ?? []).filter(source => source.status !== "ok");
+      if (!events.length && !failedSources.length) {
+        body += `<p class="traffic-state">未发现本日行程相关官方阻断。</p>`;
+      }
+      if (failedSources.length) {
+        body += `<div class="traffic-state" data-state="error">
+          部分官方源暂不可达；已保留最近一次成功检索结果。
+          ${failedSources.map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.name)}</a>`).join("")}
+        </div>`;
+      }
+      body += trafficFallbacks(day);
+    }
+    find("traffic-body").innerHTML = body;
+  }
+
+  async function loadTraffic() {
+    trafficState = "loading";
+    trafficError = "";
+    if (currentPage >= 0 && screen === "journey") renderTrafficPanel();
+    try {
+      const response = await fetch(trafficURL,{cache:"no-store"});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const raw = await response.json();
+      const validSource = source => isId(source?.id) && isText(source?.name)
+        && isText(source?.url) && ["ok","error"].includes(source?.status);
+      const validEvent = event => isId(event?.id) && isText(event?.title) && isText(event?.summary)
+        && ["closed","restricted","weather","ok","info"].includes(event?.severity)
+        && isDate(event?.validFrom) && (event?.validThrough == null || isDate(event.validThrough))
+        && (event?.appliesTo == null || (Array.isArray(event.appliesTo) && event.appliesTo.every(isId)))
+        && (event?.sourceUrl == null || isText(event.sourceUrl))
+        && (event?.fallbackId == null || isId(event.fallbackId));
+      if (!Array.isArray(raw?.events) || !raw.events.every(validEvent)
+          || !Array.isArray(raw?.sources) || !raw.sources.every(validSource)
+          || !isText(raw?.generatedAt) || !Number.isFinite(Date.parse(raw.generatedAt))) {
+        throw new Error("traffic.json 格式有误");
+      }
+      trafficData = raw;
+      trafficState = "ready";
+    } catch (error) {
+      trafficError = error.message;
+      trafficState = "error";
+    }
+    if (currentPage >= 0 && screen === "journey") renderTrafficPanel();
   }
 
   function endpointLink(place,caption = "导航终点") {
@@ -643,6 +888,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
       <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${day.rows.map((row,j)=>eventRow(row,currentPage,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>
       ${day.stay ? lodgingEntry(day.stay,currentPage,hotel) : ""}`;
+    renderTrafficPanel();
     mapCTA(day,hotel,replacesDriveEnd);
   }
 
@@ -740,6 +986,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (control.id === "wsc-picker-close") setPicker(false,true);
     if (control.hasAttribute("data-route")) openPage(Number(control.dataset.route),true);
     if (control.id === "wsc-close-copy") find("copy-fallback").hidden = true;
+    if (control.id === "wsc-traffic-refresh") void loadTraffic();
     if (control.hasAttribute("data-map") && !embeddedMap) {
       event.preventDefault();
       void copyMapURL(control);
@@ -896,6 +1143,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   fitPhone();
   renderScreen();
   find("load-status").hidden = true;
+  void loadTraffic();
   window.addEventListener("resize",fitPhone);
   document.addEventListener("visibilitychange",()=>{ if (!document.hidden) refreshToday(); });
   window.addEventListener("focus",refreshToday);
