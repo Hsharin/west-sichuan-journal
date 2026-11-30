@@ -368,7 +368,7 @@
     {
       "id": "day-3",
       "date": "2026-12-05",
-      "start": "09:00",
+      "start": "09:30",
       "title": "理小路 → 毕棚沟口",
       "route": "理小路",
       "overview": {
@@ -607,12 +607,12 @@
     {
       "id": "day-5",
       "date": "2026-12-07",
-      "start": "08:35",
-      "title": "墨石公园 · 塔公 · 姑弄村",
-      "route": "墨石 · 塔公",
+      "start": "09:30",
+      "title": "墨石公园 · 姑弄村",
+      "route": "墨石 · 姑弄村",
       "overview": {
         "title": "把傍晚留给雅拉",
-        "description": "上午逛八美的墨石公园，下午看塔公草原和木雅金塔。傍晚在姑弄村等雅拉日照金山，夜宿新都桥。"
+        "description": "上午逛八美的墨石公园，中午在塔公吃饭休整。傍晚进姑弄村等雅拉日照金山，夜宿新都桥。"
       },
       "stay": {
         "area": "新都桥",
@@ -630,7 +630,6 @@
         "tagong",
         "moshi",
         "tagong",
-        "grass",
         "gunong",
         "xinduqiao"
       ],
@@ -648,7 +647,7 @@
         },
         {
           "at": "moshi",
-          "minutes": 165,
+          "minutes": 150,
           "kind": "停留",
           "details": "游石林核心路线，含景区接驳。"
         },
@@ -660,37 +659,13 @@
         },
         {
           "at": "tagong",
-          "minutes": 55,
-          "label": "塔公午餐",
+          "minutes": 130,
+          "label": "塔公午餐与休整",
           "kind": "停留",
-          "note": "午餐地点待确认"
+          "note": "餐馆或咖啡馆待确认，不另排草原和金塔"
         },
         {
           "from": "tagong",
-          "to": "grass",
-          "minutes": 10,
-          "kind": "自驾",
-          "details": "当地交通预留，午餐地点待确认。"
-        },
-        {
-          "at": "grass",
-          "minutes": 90,
-          "kind": "停留"
-        },
-        {
-          "from": "grass",
-          "to": "goldtower",
-          "minutes": 10,
-          "kind": "步行",
-          "details": "相邻。"
-        },
-        {
-          "at": "goldtower",
-          "minutes": 50,
-          "kind": "停留"
-        },
-        {
-          "from": "goldtower",
           "to": "gunong",
           "minutes": 35,
           "kind": "自驾",
@@ -698,7 +673,7 @@
         },
         {
           "at": "gunong",
-          "minutes": 60,
+          "minutes": 105,
           "label": "姑弄村找机位、拍雪山",
           "kind": "停留"
         },
@@ -726,7 +701,7 @@
     {
       "id": "day-6",
       "date": "2026-12-08",
-      "start": "09:00",
+      "start": "09:30",
       "title": "新都桥 → 红海子 → 康定",
       "route": "红海子",
       "overview": {
@@ -800,7 +775,7 @@
     {
       "id": "day-7",
       "date": "2026-12-09",
-      "start": "08:30",
+      "start": "09:30",
       "title": "康定 → 乐山 → 重庆",
       "route": "乐山回重庆",
       "overview": {
@@ -991,21 +966,6 @@
       "query": "墨石公园景区游客中心停车场",
       "address": "四川省甘孜藏族自治州道孚县八美镇墨石公园游客中心停车场",
       "coord": "101.538935,30.431189",
-      "city": "甘孜藏族自治州"
-    },
-    "grass": {
-      "name": "塔公草原",
-      "query": "塔公草原木雅金塔",
-      "address": "四川省甘孜藏族自治州康定市塔公镇塔公草原",
-      "coord": "101.526346,30.320949",
-      "city": "甘孜藏族自治州",
-      "mapName": "塔公草原停车场"
-    },
-    "goldtower": {
-      "name": "木雅金塔",
-      "query": "塔公草原木雅金塔",
-      "address": "四川省甘孜藏族自治州康定市塔公镇塔公草原木雅金塔",
-      "coord": "101.528106,30.320579",
       "city": "甘孜藏族自治州"
     },
     "gunong": {
