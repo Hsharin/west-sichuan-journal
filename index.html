@@ -155,18 +155,62 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
-#wsc-journal .traffic-panel{
-  position:relative;margin:1px 0 12px;padding:13px 12px 12px;
-  border:1px solid var(--line);border-radius:9px;background:var(--blank);
+#wsc-journal .traffic-fab{
+  position:absolute;z-index:8;top:104px;right:5px;width:58px;height:58px;
+  display:grid;place-items:center;padding:6px 4px 4px;border:1px dashed var(--rust);
+  border-radius:50%;background:var(--peach);color:var(--rust);
+  box-shadow:0 5px 12px light-dark(#3f281e38,#0c070871);
+  font:760 .78rem/1.08 var(--serif);letter-spacing:.03em;
 }
-#wsc-journal .traffic-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#wsc-journal .traffic-title{font:730 1rem/1.3 var(--serif);letter-spacing:.01em}
+#wsc-journal .traffic-fab::after{
+  content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--rust) 28%,transparent);
+  border-radius:50%;pointer-events:none;
+}
+#wsc-journal .traffic-fab-count{
+  position:absolute;right:-5px;top:-6px;z-index:1;min-width:25px;height:25px;
+  display:grid;place-items:center;padding:0 5px;border-radius:999px;
+  background:var(--rust);color:var(--paper);font:760 .72rem/1 var(--sans);
+  box-shadow:0 2px 5px light-dark(#3f281e33,#0008);
+}
+#wsc-journal .traffic-fab[data-state="clear"]{border-style:solid;background:var(--leaf);color:var(--pine)}
+#wsc-journal .traffic-fab[data-state="clear"] .traffic-fab-count{background:var(--pine);color:var(--paper)}
+#wsc-journal .traffic-fab[data-state="error"]{border-style:solid;background:#fae5bf;color:#754109}
+#wsc-journal .traffic-fab[data-state="error"] .traffic-fab-count{background:#754109}
+#wsc-journal .traffic-sheet{
+  position:absolute;inset:0;z-index:20;display:grid;place-items:center;
+  padding:15px 12px calc(15px + env(safe-area-inset-bottom,0px));
+  background:light-dark(#24140d66,#040202a6);backdrop-filter:blur(3px);
+}
+#wsc-journal .traffic-sheet-card{
+  position:relative;width:100%;max-height:calc(var(--phone-height) - 30px);
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  box-shadow:0 18px 45px light-dark(#2c170d55,#000b);
+  transform:rotate(-.35deg);
+}
+#wsc-journal .traffic-sheet-card::before{
+  content:"";position:absolute;z-index:2;left:50%;top:-6px;width:74px;height:17px;
+  transform:translateX(-50%) rotate(1.5deg);
+  background:color-mix(in srgb,var(--gold) 76%,transparent);
+}
+#wsc-journal .traffic-sheet-head{
+  flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:17px 14px 11px;border-bottom:1px dashed var(--line);
+}
+#wsc-journal .traffic-title{font:740 clamp(22px,7vw,29px)/1.15 var(--serif);letter-spacing:-.02em}
 #wsc-journal .traffic-kicker{
   display:block;margin-bottom:2px;color:var(--rust);font-size:.75rem;
   font-weight:760;letter-spacing:.13em;
 }
+#wsc-journal .traffic-sheet-date{display:block;margin-top:4px;color:var(--muted);font-size:.78rem}
+#wsc-journal .traffic-sheet-close{
+  flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+  background:var(--blank);color:var(--rust);font:700 1.25rem/1 var(--sans);
+}
+#wsc-journal .traffic-sheet-scroll{min-height:0;overflow-y:auto;padding:0 14px 14px;overscroll-behavior:contain}
+#wsc-journal .traffic-sync{display:flex;justify-content:flex-end;padding-top:9px}
 #wsc-journal .traffic-stamp{
-  flex:none;min-height:44px;padding:5px 8px;border:1px dashed var(--rust);border-radius:5px;
+  min-height:44px;padding:5px 9px;border:1px dashed var(--rust);border-radius:5px;
   background:var(--peach);color:var(--rust);font-size:.75rem;font-weight:730;
   font-variant-numeric:tabular-nums;line-height:1.25;
 }
@@ -293,17 +337,6 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       </section>
       <article id="wsc-day" aria-labelledby="wsc-active-title" hidden>
         <header class="day-heading" id="wsc-day-head"></header>
-        <section class="traffic-panel" id="wsc-traffic-panel" aria-labelledby="wsc-traffic-title" hidden>
-          <header class="traffic-head">
-            <div>
-              <span class="traffic-kicker">当日路况</span>
-              <h3 class="traffic-title" id="wsc-traffic-title">官方交通提醒</h3>
-            </div>
-            <button type="button" class="traffic-stamp cursor-interaction" id="wsc-traffic-refresh">正在核验</button>
-          </header>
-          <div id="wsc-traffic-body"></div>
-          <p class="traffic-note">每 30 分钟核验官方公开信息；临时封路以现场交警指挥为准。</p>
-        </section>
         <section class="route-map" id="wsc-route-map" aria-label="当日高德驾车路线">
           <div id="wsc-map-container" hidden></div>
           <a class="map-cta cursor-interaction" id="wsc-map-link" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer" data-map>去导航</a>
@@ -316,6 +349,30 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       <div class="copy-row"><label for="wsc-copy-value">长按复制高德链接</label><button type="button" id="wsc-close-copy" class="ink-button">关闭</button></div>
       <input id="wsc-copy-value" readonly>
     </div>
+  </div>
+
+  <button type="button" class="traffic-fab cursor-interaction" id="wsc-traffic-fab" aria-haspopup="dialog" aria-controls="wsc-traffic-sheet" aria-expanded="false" hidden>
+    <span>路况</span>
+    <span class="traffic-fab-count" id="wsc-traffic-fab-count">0</span>
+  </button>
+  <div class="traffic-sheet" id="wsc-traffic-sheet" hidden>
+    <section class="traffic-sheet-card" role="dialog" aria-modal="true" aria-labelledby="wsc-traffic-title">
+      <header class="traffic-sheet-head">
+        <div>
+          <span class="traffic-kicker">当日路况手账</span>
+          <h3 class="traffic-title" id="wsc-traffic-title">官方交通提醒</h3>
+          <span class="traffic-sheet-date" id="wsc-traffic-sheet-date"></span>
+        </div>
+        <button type="button" class="traffic-sheet-close cursor-interaction" id="wsc-traffic-sheet-close" aria-label="关闭交通提醒">×</button>
+      </header>
+      <div class="traffic-sheet-scroll">
+        <div class="traffic-sync">
+          <button type="button" class="traffic-stamp cursor-interaction" id="wsc-traffic-refresh">正在核验</button>
+        </div>
+        <div id="wsc-traffic-body"></div>
+        <p class="traffic-note">每 30 分钟核验官方公开信息；临时封路以现场交警指挥为准。</p>
+      </div>
+    </section>
   </div>
 
   <nav class="day-dock" id="wsc-dock" aria-label="旅行手账分页" hidden>
@@ -679,36 +736,72 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     </details>`;
   }
 
+  function trafficEventsForDay(day) {
+    return (trafficData?.events ?? []).filter(event => eventMatchesDay(event,day));
+  }
+
+  function trafficSnapshotStale() {
+    const generated = trafficData?.generatedAt ? Date.parse(trafficData.generatedAt) : NaN;
+    return !Number.isFinite(generated)
+      || Date.now() - generated > Math.max(60,Number(trafficData?.refreshMinutes) || 30) * 60000 * 2;
+  }
+
+  function setTrafficSheet(open, returnFocus = false) {
+    const sheet = find("traffic-sheet");
+    const fab = find("traffic-fab");
+    if (open && fab.hidden) return;
+    sheet.hidden = !open;
+    fab.setAttribute("aria-expanded",String(open));
+    find("scroll").toggleAttribute("inert",open);
+    find("dock").toggleAttribute("inert",open);
+    fab.toggleAttribute("inert",open);
+    if (open) {
+      find("traffic-sheet-close").focus({preventScroll:true});
+    } else {
+      if (returnFocus && !fab.hidden) fab.focus({preventScroll:true});
+    }
+  }
+
   function renderTrafficPanel() {
     const day = dayPlans[currentPage];
-    const panel = find("traffic-panel");
-    if (!day?.traffic) {
-      panel.hidden = true;
+    const fab = find("traffic-fab");
+    if (!day?.traffic || screen !== "journey") {
+      fab.hidden = true;
+      setTrafficSheet(false);
       return;
     }
-    panel.hidden = false;
+    const events = trafficEventsForDay(day);
+    const alertCount = events.filter(event => event.severity !== "ok").length;
+    const stale = trafficSnapshotStale();
+    const error = trafficState === "error";
+    fab.hidden = false;
+    fab.dataset.state = error ? "error" : alertCount ? "alert" : "clear";
+    find("traffic-fab-count").textContent = trafficState === "loading" ? "…" : error ? "!" : String(alertCount);
+    fab.title = trafficState === "loading" ? "正在核验当天官方路况"
+      : error ? "官方路况暂不可达，点击查看"
+      : alertCount ? `${alertCount} 条当天官方交通提醒`
+      : "当天暂无官方交通阻断提醒";
+    fab.setAttribute("aria-label",fab.title + "，打开交通提醒");
+    find("traffic-sheet-date").textContent = `${shortDate(day.date)} · ${day.title}`;
     const stamp = find("traffic-refresh");
     const generated = trafficData?.generatedAt ? Date.parse(trafficData.generatedAt) : NaN;
-    const stale = !Number.isFinite(generated)
-      || Date.now() - generated > Math.max(60,Number(trafficData?.refreshMinutes) || 30) * 60000 * 2;
-    stamp.dataset.stale = String(stale || trafficState === "error");
-    stamp.title = trafficState === "error" ? `上次刷新失败：${trafficError}` : "点击重新核验";
+    stamp.dataset.stale = String(stale || error);
+    stamp.title = error ? `上次刷新失败：${trafficError}` : "点击重新核验";
     stamp.textContent = trafficState === "loading" ? "正在核验"
-      : trafficState === "error" ? "路况重试"
+      : error ? "路况重试"
       : Number.isFinite(generated) ? `${trafficClock(trafficData.generatedAt)} ${stale ? "上次" : "同步"}`
       : "路况重试";
 
     let body = "";
     if (trafficState === "loading") {
       body = `<p class="traffic-state">正在核验当天行程相关官方信息…</p>`;
-    } else if (trafficState === "error") {
+    } else if (error) {
       body = `<div class="traffic-state" data-state="error">
         <strong>官方路况暂不可达。</strong>
         <a href="https://www.abazhou.gov.cn/abazhou/c109697/bmxxgk_list.shtml" target="_blank" rel="noopener noreferrer">查阿坝</a>
         <a href="https://www.ganzitv.com/search/%E4%BA%A4%E9%80%9A%E7%AE%A1%E5%88%B6" target="_blank" rel="noopener noreferrer">查甘孜</a>
       </div>`;
     } else {
-      const events = (trafficData.events ?? []).filter(event => eventMatchesDay(event,day));
       if (stale) {
         body += `<p class="traffic-state" data-state="error">官方快照已有较长时间未更新，出发前请以原文和现场指挥为准。</p>`;
       }
@@ -921,16 +1014,26 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     find("cover").hidden = inJourney;
     find("journey").hidden = !inJourney;
     find("dock").hidden = !inJourney;
-    if (!inJourney) return;
+    if (!inJourney) {
+      find("traffic-fab").hidden = true;
+      setTrafficSheet(false);
+      return;
+    }
     find("intro").hidden = currentPage !== -1;
     find("day").hidden = currentPage === -1;
-    if (currentPage >= 0) renderDay();
-    else delete find("day").dataset.day;
+    if (currentPage >= 0) {
+      renderDay();
+    } else {
+      find("traffic-fab").hidden = true;
+      setTrafficSheet(false);
+      delete find("day").dataset.day;
+    }
     updateDock();
   }
 
   function openPage(index, returnFocus=false) {
     if (index < -1 || index >= dayPlans.length) return;
+    setTrafficSheet(false);
     currentPage = index;
     setPicker(false,returnFocus);
     find("copy-fallback").hidden = true;
@@ -977,6 +1080,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 
   root.addEventListener("click",event => {
     if (!event.target.closest(".day-dock")) setPicker(false);
+    if (event.target.id === "wsc-traffic-sheet") {
+      setTrafficSheet(false,true);
+      return;
+    }
     const control = event.target.closest("button,a");
     if (!control) return;
     if (control.id === "wsc-enter") enterJourney();
@@ -986,6 +1093,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (control.id === "wsc-picker-close") setPicker(false,true);
     if (control.hasAttribute("data-route")) openPage(Number(control.dataset.route),true);
     if (control.id === "wsc-close-copy") find("copy-fallback").hidden = true;
+    if (control.id === "wsc-traffic-fab") setTrafficSheet(true);
+    if (control.id === "wsc-traffic-sheet-close") setTrafficSheet(false,true);
     if (control.id === "wsc-traffic-refresh") void loadTraffic();
     if (control.hasAttribute("data-map") && !embeddedMap) {
       event.preventDefault();
@@ -994,6 +1103,28 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   });
 
   root.addEventListener("keydown",event => {
+    if (!find("traffic-sheet").hidden) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setTrafficSheet(false,true);
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = [...find("traffic-sheet-card").querySelectorAll(
+          'a[href],button:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'
+        )].filter(element => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+      return;
+    }
     if (event.key === "Escape" && !find("day-picker").hidden) {
       event.preventDefault();
       setPicker(false,true);
