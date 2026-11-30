@@ -43,11 +43,11 @@
     ]
   },
   "overview": {
-    "description": "从重庆出发，去等四姑娘山清晨的第一束光，再把一个傍晚留给雅拉。沿途走过雪山、林海和冬日草原，最后循着红海子回家。",
+    "description": "从重庆出发，去等四姑娘山清晨的第一束光，再把一个傍晚留给雅拉。沿途走过雪山、林海和冬日草原，经过红海子后去乐山吃顿午饭，再回重庆。",
     "map": {
       "image": "assets/winter-route.webp",
       "badge": "环线示意",
-      "description": "重庆往返川西环线示意。去程经都江堰、四姑娘山、双桥沟、理小路和毕棚沟，再经丹巴到塔公。玩墨石公园和姑弄村后去新都桥，经红海子、康定、雅安和成都回重庆。",
+      "description": "重庆往返川西环线示意。去程经都江堰、四姑娘山、双桥沟、理小路和毕棚沟，再经丹巴到塔公。玩墨石公园和姑弄村后去新都桥，经红海子、康定到乐山，最后回重庆。",
       "labels": [
         {
           "name": "重庆",
@@ -415,8 +415,9 @@
         },
         {
           "at": "daerpu",
-          "minutes": 55,
-          "kind": "停留"
+          "minutes": 70,
+          "kind": "停留",
+          "details": "冬季以雪山、河谷和雪后草甸为主，给拍照和适应海拔留时间。"
         },
         {
           "from": "daerpu",
@@ -440,8 +441,9 @@
         },
         {
           "at": "fall",
-          "minutes": 45,
-          "kind": "停留"
+          "minutes": 60,
+          "kind": "停留",
+          "details": "冬季可能出现蓝冰，先确认步道和冰面安全。"
         },
         {
           "from": "fall",
@@ -451,9 +453,9 @@
         },
         {
           "at": "redstone",
-          "minutes": 70,
+          "minutes": 40,
           "kind": "停留",
-          "details": "含小憩与拍照。"
+          "details": "雪后红石可能被覆盖，按当天能见度和步道情况短停。"
         },
         {
           "from": "redstone",
@@ -472,12 +474,12 @@
     {
       "id": "day-4",
       "date": "2026-12-06",
-      "start": "08:10",
+      "start": "07:00",
       "title": "毕棚沟 → 塔公",
       "route": "毕棚沟",
       "overview": {
         "title": "毕棚沟的雪与湖",
-        "description": "早上进毕棚沟，在上海子换乘去磐羊湖。下午沿理小路返回，经小金、丹巴和八美到塔公住下。"
+        "description": "早上进毕棚沟，经上海子上燕子岩窝，再下行游磐羊湖。午后沿理小路返回，经小金、丹巴和八美到塔公住下。"
       },
       "stay": {
         "area": "塔公",
@@ -538,6 +540,20 @@
         },
         {
           "from": "shanghaizi",
+          "to": "yanziyanwo",
+          "minutes": 25,
+          "kind": "景区接驳",
+          "note": "景区电瓶车",
+          "details": "先上最高处的燕子岩窝，再往下游。"
+        },
+        {
+          "at": "yanziyanwo",
+          "minutes": 60,
+          "kind": "停留",
+          "details": "看雪山群峰和雪后峡谷，动作放缓。"
+        },
+        {
+          "from": "yanziyanwo",
           "to": "panyang",
           "minutes": 15,
           "kind": "景区接驳",
@@ -546,8 +562,9 @@
         },
         {
           "at": "panyang",
-          "minutes": 75,
-          "kind": "停留"
+          "minutes": 45,
+          "kind": "停留",
+          "details": "沿湖短走，优先选背风、安全的栈道。"
         },
         {
           "from": "panyang",
@@ -555,7 +572,7 @@
           "minutes": 20,
           "kind": "景区接驳",
           "note": "景区电瓶车",
-          "details": "景区电瓶车。"
+          "details": "下山换乘。"
         },
         {
           "from": "shanghaizi",
@@ -567,7 +584,7 @@
         },
         {
           "at": "bipeng",
-          "minutes": 15,
+          "minutes": 20,
           "label": "出园、简餐与取车",
           "kind": "停留"
         },
@@ -752,8 +769,9 @@
         },
         {
           "at": "honghai",
-          "minutes": 75,
-          "kind": "停留"
+          "minutes": 90,
+          "kind": "停留",
+          "details": "多留一些时间等湖面、雪山和云层变化，风大时回车内休息。"
         },
         {
           "from": "honghai",
@@ -783,21 +801,20 @@
       "id": "day-7",
       "date": "2026-12-09",
       "start": "08:30",
-      "title": "康定 → 雅安 → 成都 → 重庆",
-      "route": "回重庆",
+      "title": "康定 → 乐山 → 重庆",
+      "route": "乐山回重庆",
       "overview": {
-        "title": "绕完一圈，回重庆",
-        "description": "从康定经雅安返程，在成都附近吃午饭，再开回重庆。"
+        "title": "在乐山吃过午饭再回重庆",
+        "description": "从康定经雅安前往乐山，留出时间吃午饭，再沿高速返回重庆。"
       },
       "map": [
         "kangding",
-        "yaan",
-        "chengdu",
+        "leshan",
         "chongqing"
       ],
       "traffic": {
-        "regions": ["康定市", "泸定县"],
-        "keywords": ["雅康高速", "G4218", "康定", "泸定"],
+        "regions": ["康定市", "泸定县", "乐山市"],
+        "keywords": ["雅康高速", "G4218", "康定", "泸定", "乐山"],
         "fallbacks": [
           {
             "id": "day-7-yakang-official",
@@ -805,33 +822,33 @@
             "description": "按官方公告走 G318 到泸定收费站，再进入雅康高速。",
             "kind": "official",
             "verified": true,
-            "map": ["kangding", "luding", "chongqing"]
+            "map": ["kangding", "luding", "leshan", "chongqing"]
           }
         ]
       },
       "rows": [
         {
           "from": "kangding",
-          "to": "chengdu",
-          "minutes": 240,
+          "to": "leshan",
+          "minutes": 210,
           "kind": "自驾",
-          "note": "经雅安",
-          "details": "途经雅安，按成都附近午餐时段排车程。"
+          "note": "经雅安、乐山",
+          "details": "按高德当前路况约 3 小时，另计入山区缓行、在乐山找停车场和从停车场到餐馆的时间。"
         },
         {
-          "at": "chengdu",
-          "minutes": 55,
-          "label": "成都附近午餐",
+          "at": "leshan",
+          "minutes": 90,
+          "label": "乐山午餐与休整",
           "kind": "停留",
-          "note": "餐厅或服务区待确认"
+          "note": "具体餐厅、停车场待确认"
         },
         {
-          "from": "chengdu",
+          "from": "leshan",
           "to": "chongqing",
-          "minutes": 235,
+          "minutes": 245,
           "kind": "自驾",
           "note": "返家地址待确认",
-          "details": "具体返家地址待确认。"
+          "details": "按高德当前路况约 3 小时 37 分，另计入乐山市区驶出和高速服务区休息余量。"
         },
         {
           "at": "chongqing",
@@ -1030,6 +1047,13 @@
       "coord": "104.028822,30.574797",
       "mapName": "成都绕城白家立交"
     },
+    "leshan": {
+      "name": "乐山市区",
+      "address": "四川省乐山市市中区",
+      "city": "乐山市",
+      "coord": "103.761329,29.555374",
+      "mapName": "乐山市市中区"
+    },
     "balang": {
       "name": "巴朗山隧道",
       "coord": "102.893278,30.933235",
@@ -1078,6 +1102,13 @@
       "name": "雅安",
       "coord": "103.041538,30.009998",
       "mapName": "雅安"
+    },
+    "yanziyanwo": {
+      "name": "燕子岩窝",
+      "address": "四川省阿坝藏族羌族自治州理县毕棚沟景区",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "102.839108,31.226654",
+      "mapName": "毕棚沟燕子岩窝"
     }
   }
 }

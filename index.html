@@ -1215,7 +1215,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     try {
       cached = JSON.parse(localStorage.getItem(weatherStorageKey) || "null");
     } catch {}
-    if (cached?.departureDate === departureDate && cached?.locations) {
+    const pointIds = weatherPointIds();
+    const cachedLocationsComplete = Boolean(cached?.locations)
+      && pointIds.every(id => cached.locations[id]);
+    if (cached?.departureDate === departureDate && cachedLocationsComplete) {
       weatherData = cached;
       weatherState = Date.now() - Date.parse(cached.fetchedAt) <= weatherRefreshMs ? "ready" : "refreshing";
     } else {
@@ -1237,7 +1240,6 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return;
     }
 
-    const pointIds = weatherPointIds();
     const points = pointIds.map(id => places[id].coord.split(",").map(Number));
     const requestStart = itineraryDates[0] < today ? today : itineraryDates[0];
     const requestEnd = itineraryDates.at(-1) > forecastEnd ? forecastEnd : itineraryDates.at(-1);
