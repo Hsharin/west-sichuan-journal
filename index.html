@@ -156,7 +156,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
 #wsc-journal .traffic-fab{
-  position:absolute;z-index:8;top:104px;right:5px;width:58px;height:58px;
+  position:absolute;z-index:8;right:9px;bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  width:58px;height:58px;
   display:grid;place-items:center;padding:6px 4px 4px;border:1px dashed var(--rust);
   border-radius:50%;background:var(--peach);color:var(--rust);
   box-shadow:0 5px 12px light-dark(#3f281e38,#0c070871);
