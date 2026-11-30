@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-src https://www.amap.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.open-meteo.com; frame-src https://www.amap.com; base-uri 'none'; form-action 'none'">
 <title>旅行手账</title>
 <style>
 html{color-scheme:light dark;background:light-dark(#fffbf3,#1b1715)}
@@ -88,6 +88,15 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 #wsc-journal .print-right{width:53%;top:49%;right:0;transform:rotate(8deg)}
 #wsc-journal .print-right img{aspect-ratio:1.62}
 #wsc-journal .print-right::before{background:color-mix(in srgb,var(--leaf) 86%,transparent)}
+#wsc-journal .cover-departure{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(142px,.9fr);gap:9px;align-items:center;
+  padding:9px 10px;border:1px dashed var(--line);border-radius:7px;background:var(--blank);
+}
+#wsc-journal .cover-departure label{font:700 .86rem/1.3 var(--serif);color:var(--rust)}
+#wsc-journal .cover-departure input{
+  min-width:0;min-height:44px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-size:16px;font-weight:650;
+}
 #wsc-journal .cover-action{
   min-height:49px;display:flex;align-items:center;justify-content:center;width:100%;
   color:var(--paper);background:var(--rust);border:0;border-radius:7px;
@@ -155,6 +164,16 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
+#wsc-journal .weather-strip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;
+  margin:1px 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;
+  background:color-mix(in srgb,var(--leaf) 46%,var(--blank));
+}
+#wsc-journal .weather-strip-icon{font-size:1.68rem;line-height:1}
+#wsc-journal .weather-strip-title{display:block;font:720 .9rem/1.3 var(--serif)}
+#wsc-journal .weather-strip-meta{display:block;margin-top:2px;color:var(--muted);font-size:.76rem;line-height:1.35}
+#wsc-journal .weather-strip[data-state="loading"],
+#wsc-journal .weather-strip[data-state="error"]{background:var(--paper)}
 #wsc-journal .traffic-fab{
   position:absolute;z-index:8;right:9px;bottom:calc(78px + env(safe-area-inset-bottom,0px));
   width:58px;height:58px;
@@ -265,6 +284,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 #wsc-journal .event-time{color:var(--muted);font-size:.83rem;font-weight:650;font-variant-numeric:tabular-nums}
 #wsc-journal .event-duration{color:var(--muted);font-size:.78rem;white-space:nowrap}
 #wsc-journal .event-title{display:block;font-size:.95rem;font-weight:720;line-height:1.35;overflow-wrap:anywhere}
+#wsc-journal .event-title-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#wsc-journal .event-weather{
+  flex:none;color:var(--pine);font-size:.76rem;font-weight:690;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
 #wsc-journal .event-note{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
 #wsc-journal .event-links{display:flex;flex-wrap:wrap;gap:0 16px}
 #wsc-journal .text-nav{
@@ -321,6 +345,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       </header>
       <div class="album" id="wsc-cover-album" aria-label="沿途风景" hidden></div>
       <div class="album-more" id="wsc-cover-more" aria-label="更多风景" hidden></div>
+      <div class="cover-departure">
+        <label for="wsc-departure-date">出发日期</label>
+        <input type="date" id="wsc-departure-date" aria-describedby="wsc-cover-dates">
+      </div>
       <button type="button" id="wsc-enter" class="cover-action cursor-interaction">进入旅程</button>
     </section>
 
@@ -338,6 +366,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       </section>
       <article id="wsc-day" aria-labelledby="wsc-active-title" hidden>
         <header class="day-heading" id="wsc-day-head"></header>
+        <section class="weather-strip" id="wsc-weather-strip" aria-label="当日天气" aria-live="polite" hidden></section>
         <section class="route-map" id="wsc-route-map" aria-label="当日高德驾车路线">
           <div id="wsc-map-container" hidden></div>
           <a class="map-cta cursor-interaction" id="wsc-map-link" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer" data-map>去导航</a>
@@ -429,10 +458,17 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       throw new Error("需要填写旅程标题、每日行程和地点。");
     }
 
-    const {cover,days,places,overview,timeZone} = config;
+    const {cover,days,places,overview,timeZone,weather} = config;
     const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
     if ((cover != null && !isObject(cover)) || (overview != null && !isObject(overview))) {
       throw new Error("封面和全景配置应填写为对象。");
+    }
+    if (weather != null && (!isObject(weather)
+        || (weather.provider != null && weather.provider !== "open-meteo")
+        || (weather.model != null && !isText(weather.model))
+        || (weather.refreshMinutes != null && (!Number.isInteger(weather.refreshMinutes)
+          || weather.refreshMinutes < 5 || weather.refreshMinutes > 180)))) {
+      throw new Error("天气配置有误。");
     }
     if (timeZone != null) {
       try {
@@ -548,7 +584,18 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   const {days:dayPlans,places} = config;
   const cover = config.cover ?? {};
   const overview = config.overview ?? {};
-  const itineraryDates = dayPlans.map(day => day.date);
+  const baseDates = dayPlans.map(day => day.date);
+  const departureStorageKey = "wsc-departure-date:" + configURL.pathname;
+  const weatherStorageKey = "wsc-weather:" + configURL.pathname;
+  const addDays = (value,days) => new Date(Date.parse(value) + days * 86400000).toISOString().slice(0,10);
+  let savedDeparture = "";
+  try {
+    savedDeparture = localStorage.getItem(departureStorageKey) ?? "";
+  } catch {}
+  let departureDate = isDate(savedDeparture) ? savedDeparture : baseDates[0];
+  const initialDayOffset = Math.round((Date.parse(departureDate) - Date.parse(baseDates[0])) / 86400000);
+  let itineraryDates = baseDates.map(value => addDays(value,initialDayOffset));
+  dayPlans.forEach((day,index) => { day.date = itineraryDates[index]; });
   const trafficURL = new URL("traffic.json",configURL);
   const weekdayFormat = new Intl.DateTimeFormat("zh-CN", {weekday:"short",timeZone:"UTC"});
   const shortDate = date => date.slice(5).split("-").map(Number).join("/");
@@ -598,6 +645,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   let trafficData = null;
   let trafficState = "loading";
   let trafficError = "";
+  let weatherData = null;
+  let weatherState = "idle";
+  let weatherError = "";
+  let lastWeatherAttemptAt = 0;
 
   function point(place) {
     return [place.coord,place.mapName || place.query || place.name];
@@ -910,7 +961,299 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return {start,end,offset,rows};
     });
   }
-  const schedules = buildSchedule();
+  let schedules = buildSchedule();
+
+  function renderCoverDate() {
+    const first = itineraryDates[0];
+    const last = itineraryDates.at(-1);
+    const shortEnd = first.slice(0,7) === last.slice(0,7) ? last.slice(8)
+      : first.slice(0,4) === last.slice(0,4) ? last.slice(5).replace("-",".") : last.replaceAll("-",".");
+    find("cover-dates").textContent = first.replaceAll("-",".") + (first === last ? "" : "–" + shortEnd);
+    find("departure-date").value = departureDate;
+  }
+
+  function applyDepartureDate(value) {
+    if (!isDate(value)) {
+      find("departure-date").value = departureDate;
+      return;
+    }
+    const offset = Math.round((Date.parse(value) - Date.parse(baseDates[0])) / 86400000);
+    departureDate = value;
+    itineraryDates = baseDates.map(date => addDays(date,offset));
+    dayPlans.forEach((day,index) => { day.date = itineraryDates[index]; });
+    schedules = buildSchedule();
+    try {
+      localStorage.setItem(departureStorageKey,departureDate);
+    } catch {}
+    observedDate = todayKey();
+    currentPage = defaultPage(observedDate);
+    weatherData = null;
+    weatherState = "idle";
+    renderCoverDate();
+    renderOverview();
+    if (screen === "journey") {
+      openPage(currentPage);
+      void loadWeather();
+    }
+  }
+
+  const weatherEnabled = config.weather != null;
+  const weatherConfig = config.weather ?? {};
+  const weatherRefreshMs = Math.max(5,Number(weatherConfig.refreshMinutes) || 30) * 60000;
+  const hourlyWeatherFields = [
+    "temperature_2m","apparent_temperature","precipitation_probability","precipitation",
+    "rain","showers","snowfall","weather_code","cloud_cover","cloud_cover_low",
+    "cloud_cover_mid","cloud_cover_high","visibility","wind_speed_10m","wind_gusts_10m"
+  ];
+  const dailyWeatherFields = [
+    "weather_code","temperature_2m_max","temperature_2m_min","precipitation_sum",
+    "precipitation_probability_max","snowfall_sum","wind_speed_10m_max","wind_gusts_10m_max",
+    "sunrise","sunset","sunshine_duration"
+  ];
+  let weatherRequestId = 0;
+
+  function weatherInfo(code) {
+    const known = new Map([
+      [0,["☀️","晴"]], [1,["🌤️","大部晴朗"]], [2,["⛅","局部多云"]], [3,["☁️","阴"]],
+      [45,["🌫️","有雾"]], [48,["🌫️","雾凇"]], [51,["🌦️","小毛毛雨"]],
+      [53,["🌦️","毛毛雨"]], [55,["🌧️","较强毛毛雨"]], [56,["🌧️","冻毛毛雨"]],
+      [57,["🌧️","强冻毛毛雨"]], [61,["🌦️","小雨"]], [63,["🌧️","中雨"]],
+      [65,["🌧️","大雨"]], [66,["🌧️","冻雨"]], [67,["🌧️","强冻雨"]],
+      [71,["🌨️","小雪"]], [73,["🌨️","中雪"]], [75,["❄️","大雪"]], [77,["🌨️","米雪"]],
+      [80,["🌦️","阵雨"]], [81,["🌧️","较强阵雨"]], [82,["⛈️","强阵雨"]],
+      [85,["🌨️","阵雪"]], [86,["❄️","强阵雪"]], [95,["⛈️","雷暴"]],
+      [96,["⛈️","雷暴伴冰雹"]], [99,["⛈️","强雷暴伴冰雹"]]
+    ]);
+    return known.get(Number(code)) ?? ["○","天气待确认"];
+  }
+
+  function weatherShortLabel(code) {
+    const numeric = Number(code);
+    if (numeric <= 1) return "晴";
+    if (numeric === 2) return "多云";
+    if (numeric === 3) return "阴";
+    if ([45,48].includes(numeric)) return "雾";
+    if ([71,73,75,77,85,86].includes(numeric)) return "雪";
+    if ([95,96,99].includes(numeric)) return "雷暴";
+    if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(numeric)) return "雨";
+    return "";
+  }
+
+  function weatherNumber(value,digits = 0) {
+    return typeof value === "number" && Number.isFinite(value) ? value.toFixed(digits) : null;
+  }
+
+  function weatherPointIds() {
+    const ids = new Set();
+    for (const day of dayPlans) {
+      for (const row of day.rows) {
+        if (row.from != null) {
+          ids.add(row.from);
+          ids.add(row.to);
+        } else {
+          ids.add(row.at);
+        }
+      }
+    }
+    return [...ids].filter(id => isCoord(places[id]?.coord));
+  }
+
+  function weatherMoment(total) {
+    const dayOffset = Math.floor(total / dayMinutes);
+    const minutes = ((total % dayMinutes) + dayMinutes) % dayMinutes;
+    const date = addDays(itineraryDates[0],dayOffset);
+    const hour = String(Math.floor(minutes / 60)).padStart(2,"0");
+    return {date,time:`${date}T${hour}:00`};
+  }
+
+  function weatherReading(placeId,total) {
+    const location = weatherData?.locations?.[placeId];
+    if (!location) return null;
+    const moment = weatherMoment(total);
+    const hourly = location.hourly?.[moment.time] ?? null;
+    return {
+      location,
+      date:moment.date,
+      hourly,
+      daily:location.daily?.[moment.date] ?? null
+    };
+  }
+
+  function weatherUpdatedText() {
+    if (!weatherData?.fetchedAt) return "";
+    const stamp = trafficClock(weatherData.fetchedAt);
+    if (weatherState === "refreshing") return ` · ${stamp} 数据，正在更新`;
+    if (weatherState === "stale" || weatherState === "error") return ` · 上次 ${stamp}`;
+    return ` · 预报更新 ${stamp}`;
+  }
+
+  function weatherChip(placeId,total) {
+    if (!weatherEnabled) return "";
+    const reading = weatherReading(placeId,total);
+    if (!reading?.hourly) {
+      if (weatherState === "unavailable" || weatherState === "error") return "";
+      return `<span class="event-weather" aria-label="天气读取中">天气…</span>`;
+    }
+    const [icon,condition] = weatherInfo(reading.hourly.weather_code);
+    const temperature = weatherNumber(reading.hourly.temperature_2m);
+    const apparent = weatherNumber(reading.hourly.apparent_temperature);
+    const wind = weatherNumber(reading.hourly.wind_speed_10m);
+    const gust = weatherNumber(reading.hourly.wind_gusts_10m);
+    const cloudLow = weatherNumber(reading.hourly.cloud_cover_low);
+    const cloudMid = weatherNumber(reading.hourly.cloud_cover_mid);
+    const cloudHigh = weatherNumber(reading.hourly.cloud_cover_high);
+    const visibility = weatherNumber(reading.hourly.visibility == null ? null : reading.hourly.visibility / 1000,1);
+    const detail = [
+      condition,
+      temperature == null ? null : `${temperature}°C`,
+      apparent == null ? null : `体感 ${apparent}°C`,
+      wind == null ? null : `风 ${wind} km/h`,
+      gust == null ? null : `阵风 ${gust} km/h`,
+      cloudLow == null || cloudMid == null || cloudHigh == null ? null : `云量低/中/高 ${cloudLow}/${cloudMid}/${cloudHigh}%`,
+      visibility == null ? null : `能见度 ${visibility} km`
+    ].filter(Boolean).join("，");
+    const shortLabel = weatherShortLabel(reading.hourly.weather_code);
+    return `<span class="event-weather" title="${escape(places[placeId].name + "，" + detail)}" aria-label="${escape(places[placeId].name + "，" + detail)}">${icon} ${escape(shortLabel)} ${temperature == null ? "--" : temperature}°</span>`;
+  }
+
+  function renderWeatherStrip(day,plan) {
+    const strip = find("weather-strip");
+    if (!weatherEnabled || !day) {
+      strip.hidden = true;
+      return;
+    }
+    strip.hidden = false;
+    const firstRow = day.rows[0];
+    const startPlaceId = firstRow.from ?? firstRow.at;
+    const reading = weatherReading(startPlaceId,plan.start);
+    if (!reading?.hourly) {
+      strip.dataset.state = weatherState === "error" || weatherState === "unavailable" ? "error" : "loading";
+      strip.innerHTML = `
+        <span class="weather-strip-icon" aria-hidden="true">${strip.dataset.state === "error" ? "○" : "◌"}</span>
+        <span>
+          <strong class="weather-strip-title">${strip.dataset.state === "error" ? "天气暂不可用" : "正在读取各行程点天气"}</strong>
+          <span class="weather-strip-meta">${escape(weatherError || "按设定出发日期查询 Open-Meteo 预报")}</span>
+        </span>`;
+      return;
+    }
+    const [icon,condition] = weatherInfo(reading.hourly.weather_code);
+    const low = weatherNumber(reading.daily?.temperature_2m_min);
+    const high = weatherNumber(reading.daily?.temperature_2m_max);
+    const precipitation = weatherNumber(reading.daily?.precipitation_probability_max);
+    const snow = weatherNumber(reading.daily?.snowfall_sum,1);
+    const cloud = weatherNumber(reading.hourly.cloud_cover);
+    const visibility = weatherNumber(reading.hourly.visibility == null ? null : reading.hourly.visibility / 1000,1);
+    const metrics = [
+      low == null || high == null ? null : `${low}–${high}°C`,
+      precipitation == null ? null : `降水 ${precipitation}%`,
+      snow == null ? null : `降雪 ${snow} cm`,
+      cloud == null ? null : `云量 ${cloud}%`,
+      visibility == null ? null : `能见度 ${visibility} km`
+    ].filter(Boolean).join(" · ");
+    strip.dataset.state = weatherState === "stale" || weatherState === "error" ? "error" : "ready";
+    strip.innerHTML = `
+      <span class="weather-strip-icon" aria-hidden="true">${icon}</span>
+      <span>
+        <strong class="weather-strip-title">${escape(places[startPlaceId].name)} · ${escape(condition)}</strong>
+        <span class="weather-strip-meta">${escape(metrics)}${escape(weatherUpdatedText())}</span>
+      </span>`;
+  }
+
+  function renderWeatherViews() {
+    if (screen !== "journey" || currentPage < 0) return;
+    renderDay();
+  }
+
+  async function loadWeather() {
+    if (!weatherEnabled) return;
+    const requestId = ++weatherRequestId;
+    lastWeatherAttemptAt = Date.now();
+    let cached = null;
+    try {
+      cached = JSON.parse(localStorage.getItem(weatherStorageKey) || "null");
+    } catch {}
+    if (cached?.departureDate === departureDate && cached?.locations) {
+      weatherData = cached;
+      weatherState = Date.now() - Date.parse(cached.fetchedAt) <= weatherRefreshMs ? "ready" : "refreshing";
+    } else {
+      weatherData = null;
+      weatherState = "loading";
+    }
+    weatherError = "";
+    renderWeatherViews();
+    if (weatherState === "ready") return;
+
+    const today = todayKey();
+    const forecastEnd = addDays(today,15);
+    if (itineraryDates[0] > forecastEnd || itineraryDates.at(-1) < today) {
+      weatherState = "unavailable";
+      weatherError = itineraryDates[0] > forecastEnd
+        ? "所选出发日期超出 16 天预报范围，临近出发时再更新。"
+        : "所选日期已经过去，无法读取行程天气预报。";
+      renderWeatherViews();
+      return;
+    }
+
+    const pointIds = weatherPointIds();
+    const points = pointIds.map(id => places[id].coord.split(",").map(Number));
+    const requestStart = itineraryDates[0] < today ? today : itineraryDates[0];
+    const requestEnd = itineraryDates.at(-1) > forecastEnd ? forecastEnd : itineraryDates.at(-1);
+    const params = new URLSearchParams({
+      latitude:points.map(point => point[1]).join(","),
+      longitude:points.map(point => point[0]).join(","),
+      timezone:config.timeZone ?? "Asia/Shanghai",
+      models:weatherConfig.model ?? "best_match",
+      start_date:requestStart,
+      end_date:requestEnd,
+      temperature_unit:"celsius",
+      wind_speed_unit:"kmh",
+      precipitation_unit:"mm",
+      hourly:hourlyWeatherFields.join(","),
+      daily:dailyWeatherFields.join(",")
+    });
+    try {
+      const response = await fetch("https://api.open-meteo.com/v1/forecast?" + params,{cache:"no-store"});
+      if (!response.ok) throw new Error(`Open-Meteo HTTP ${response.status}`);
+      const raw = await response.json();
+      if (raw?.error) throw new Error(raw.reason || "Open-Meteo 返回错误");
+      const payloads = Array.isArray(raw) ? raw : [raw];
+      if (payloads.length !== pointIds.length) throw new Error("天气点位数量不匹配");
+      if (requestId !== weatherRequestId) return;
+      const locations = {};
+      payloads.forEach((payload,index) => {
+        const placeId = pointIds[index];
+        const hourlyTimes = payload.hourly?.time ?? [];
+        const dailyTimes = payload.daily?.time ?? [];
+        locations[placeId] = {
+          name:places[placeId].name,
+          elevation:payload.elevation ?? null,
+          hourly:Object.fromEntries(hourlyTimes.map((time,timeIndex) => [time,Object.fromEntries(
+            hourlyWeatherFields.map(field => [field,payload.hourly?.[field]?.[timeIndex] ?? null])
+          )])),
+          daily:Object.fromEntries(dailyTimes.map((time,timeIndex) => [time,Object.fromEntries(
+            dailyWeatherFields.map(field => [field,payload.daily?.[field]?.[timeIndex] ?? null])
+          )]))
+        };
+      });
+      weatherData = {
+        version:1,
+        departureDate,
+        fetchedAt:new Date().toISOString(),
+        source:"Open-Meteo",
+        model:weatherConfig.model ?? "best_match",
+        locations
+      };
+      weatherState = "ready";
+      try {
+        localStorage.setItem(weatherStorageKey,JSON.stringify(weatherData));
+      } catch {}
+    } catch (error) {
+      if (requestId !== weatherRequestId) return;
+      weatherError = error.message;
+      weatherState = weatherData ? "stale" : "error";
+    }
+    renderWeatherViews();
+  }
 
   function isDriving(row) {
     return Boolean(row.from) && (row.kind ?? "自驾") === "自驾";
@@ -923,11 +1266,16 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const length = times.duration ? (transit ? "" : "停留 ") + minuteText(times.duration) : "";
     const interval = atTime(times.from,offset) + (times.end === times.from ? "" : " → " + atTime(times.end,offset));
     const destination = !arrivesAtHotel && isDriving(row) ? places[row.to] : null;
+    const weatherPlace = transit ? row.to : row.at;
+    const weatherTime = transit ? times.end : times.from;
     return `<li class="event" data-event="${index}-${j}" data-transit="${transit}">
       <span class="event-mark" aria-hidden="true"></span>
       <div class="event-content">
         <div class="event-head"><span class="event-time">${interval}</span>${length ? `<span class="event-duration">${length}</span>` : ""}</div>
-        <strong class="event-title">${escape(name)}</strong>
+        <div class="event-title-line">
+          <strong class="event-title">${escape(name)}</strong>
+          ${weatherChip(weatherPlace,weatherTime)}
+        </div>
         ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
         ${destination ? `<div class="event-links">
           ${endpointLink(destination)}
@@ -958,7 +1306,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       <h3>${stay.area ? "当晚住宿 · " + escape(stay.area) : "当晚住宿"}</h3>
       ${stay.name?.trim() ? `<p class="lodging-name">${escape(stay.name)}</p>` : ""}
       ${stay.address?.trim() ? `<p>${escape(stay.address)}</p>` : ""}
-      ${stay.status?.trim() ? `<p>${escape(stay.status)}</p>` : ""}
+      ${stay.status?.trim() ? `<p>${escape(stay.status)}${departureDate === baseDates[0] ? "" : " · 出发日期已调整，房态需重新确认"}</p>` : ""}
       ${hotel ? endpointLink(hotel,isCoord(hotel.coord) ? "导航酒店" : "高德查找酒店")
         : "<p>酒店导航待确认</p>"}
     </section>`;
@@ -978,6 +1326,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         <h2 class="day-title" id="wsc-active-title" tabindex="-1">${escape(day.title)}</h2>
         <span class="day-summary-time">${atTime(plan.start,plan.offset)} – ${atTime(plan.end,plan.offset)}</span>
       </div>`;
+    renderWeatherStrip(day,plan);
     find("day-entries").innerHTML = `
       ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
       <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${day.rows.map((row,j)=>eventRow(row,currentPage,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>
@@ -1005,8 +1354,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   function setPicker(open, returnFocus = false) {
     find("day-picker").hidden = !open;
     find("picker-toggle").setAttribute("aria-expanded",String(open));
+    find("traffic-fab").hidden = open;
     if (open) find("route").querySelector(`[data-route="${currentPage}"]`)?.focus({preventScroll:true});
     else if(returnFocus) find("picker-toggle").focus({preventScroll:true});
+    if (!open && screen === "journey" && currentPage >= 0) renderTrafficPanel();
   }
 
   function renderScreen() {
@@ -1044,9 +1395,12 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   }
 
   function enterJourney() {
+    const chosenDate = find("departure-date").value;
+    if (isDate(chosenDate) && chosenDate !== departureDate) applyDepartureDate(chosenDate);
     screen = "journey";
     observedDate = todayKey();
     openPage(defaultPage(observedDate));
+    void loadWeather();
     (currentPage === -1 ? find("intro-title") : find("active-title")).focus({preventScroll:true});
   }
 
@@ -1055,6 +1409,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (observedDate === key) return;
     observedDate = key;
     if (screen === "journey" && key >= itineraryDates[0]) openPage(defaultPage(key));
+  }
+
+  function refreshWeatherIfDue() {
+    if (screen === "journey" && !document.hidden
+        && Date.now() - lastWeatherAttemptAt >= weatherRefreshMs) void loadWeather();
   }
 
   async function copyMapURL(anchor) {
@@ -1132,6 +1491,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     }
   });
 
+  root.addEventListener("change",event => {
+    if (event.target.id === "wsc-departure-date") applyDepartureDate(event.target.value);
+  });
+
   function renderCover() {
     const name = [config.title,cover.edition].filter(Boolean).join(" · ");
     document.title = name;
@@ -1167,11 +1530,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       (styles[index] ? album : more).append(figure);
     });
 
-    const first = itineraryDates[0];
-    const last = itineraryDates.at(-1);
-    const shortEnd = first.slice(0,7) === last.slice(0,7) ? last.slice(8)
-      : first.slice(0,4) === last.slice(0,4) ? last.slice(5).replace("-",".") : last.replaceAll("-",".");
-    find("cover-dates").textContent = first.replaceAll("-",".") + (first === last ? "" : "–" + shortEnd);
+    renderCoverDate();
     const nights = dayPlans.filter(day => day.stay).length;
     find("cover-summary").textContent = [cover.subtitle,`${dayPlans.length}天${nights}晚`].filter(Boolean).join(" · ");
   }
@@ -1277,9 +1636,18 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   find("load-status").hidden = true;
   void loadTraffic();
   window.addEventListener("resize",fitPhone);
-  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) refreshToday(); });
-  window.addEventListener("focus",refreshToday);
+  document.addEventListener("visibilitychange",()=>{
+    if (!document.hidden) {
+      refreshToday();
+      refreshWeatherIfDue();
+    }
+  });
+  window.addEventListener("focus",()=>{
+    refreshToday();
+    refreshWeatherIfDue();
+  });
   window.setInterval(refreshToday,30000);
+  window.setInterval(refreshWeatherIfDue,Math.min(weatherRefreshMs,300000));
 })();
 </script>
 
