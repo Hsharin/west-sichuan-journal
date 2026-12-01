@@ -927,7 +927,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   function renderTrafficPanel() {
     const day = dayPlans[currentPage];
     const fab = find("traffic-fab");
-    if (!day?.traffic || screen !== "journey") {
+    if (!day?.traffic || screen !== "journey" || !find("day-picker").hidden) {
       fab.hidden = true;
       setTrafficSheet(false);
       return;
@@ -1293,8 +1293,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return;
     }
     strip.hidden = false;
-    const firstRow = effectiveRows(day,currentPage)[0];
+    const rows = effectiveRows(day,currentPage);
+    const firstRow = rows[0];
+    const lastRow = rows.at(-1);
     const startPlaceId = firstRow.from ?? firstRow.at;
+    const endPlaceId = lastRow.at ?? lastRow.to;
     const reading = weatherReading(startPlaceId,plan.start);
     if (!reading?.hourly) {
       strip.dataset.state = weatherState === "error" || weatherState === "unavailable" ? "error" : "loading";
@@ -1322,17 +1325,17 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     ].filter(Boolean).join(" · ");
     const localTime = value => typeof value === "string" && /T\d{2}:\d{2}/.test(value) ? value.slice(11,16) : "--:--";
     const sunrise = localTime(reading.daily?.sunrise);
-    const sunset = localTime(reading.daily?.sunset);
+    const sunset = localTime(weatherData?.locations?.[endPlaceId]?.daily?.[reading.date]?.sunset);
     const compact = [
       cloud == null ? "云量 --" : `云量 ${cloud}%`,
       snow != null && snow > 0 ? `降雪 ${snow}cm` : precipitation == null ? "降水 --" : `降水 ${precipitation}%`
     ];
     strip.dataset.state = weatherState === "stale" || weatherState === "error" ? "error" : "ready";
-    strip.setAttribute("aria-label",ariaMetrics + ` · 日出 ${sunrise} · 日落 ${sunset}` + weatherUpdatedText());
+    strip.setAttribute("aria-label",ariaMetrics + ` · 出发地日出 ${sunrise} · ${places[endPlaceId]?.name ?? "目的地"}日落 ${sunset}` + weatherUpdatedText());
     strip.innerHTML = `
       <span class="weather-strip-main"><span class="weather-strip-icon" aria-hidden="true">${icon}</span>${escape(condition)} ${temperature == null ? "--" : temperature}°</span>
       <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
-      <span class="weather-strip-sun"><span>出发地 · 日出 ${sunrise}</span><span>日落 ${sunset}</span></span>`;
+      <span class="weather-strip-sun"><span>出发地日出 ${sunrise}</span><span>目的地日落 ${sunset}</span></span>`;
   }
 
   function renderWeatherViews() {
@@ -1647,10 +1650,13 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   function setPicker(open, returnFocus = false) {
     find("day-picker").hidden = !open;
     find("picker-toggle").setAttribute("aria-expanded",String(open));
-    find("traffic-fab").hidden = open;
-    if (open) find("route").querySelector(`[data-route="${currentPage}"]`)?.focus({preventScroll:true});
-    else if(returnFocus) find("picker-toggle").focus({preventScroll:true});
-    if (!open && screen === "journey" && currentPage >= 0) renderTrafficPanel();
+    if (open) {
+      find("traffic-fab").hidden = true;
+      find("route").querySelector(`[data-route="${currentPage}"]`)?.focus({preventScroll:true});
+    } else {
+      if (returnFocus) find("picker-toggle").focus({preventScroll:true});
+      renderTrafficPanel();
+    }
   }
 
   function renderScreen() {
