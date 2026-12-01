@@ -334,12 +334,12 @@
     {
       "id": "day-3",
       "date": "2026-12-05",
-      "start": "09:00",
+      "start": "09:30",
       "title": "理小路 → 毕棚沟 → {currentStay}",
       "route": "理小路 · 毕棚沟",
       "overview": {
         "title": "理小路 · 毕棚沟",
-        "description": "沿理小路到毕棚沟，游上海子、燕子岩窝和磐羊湖，18:00闭园后前往当晚营地。"
+        "description": "由四姑娘山沿理小路不停留直达毕棚沟，游上海子、燕子岩窝和磐羊湖，出园后前往当晚营地。"
       },
       "stay": {
         "area": "第三晚车宿",
@@ -355,7 +355,7 @@
             "route": ["$previousStay", "daerpu", "bipeng", "macaogou-camp"],
             "approach": {"minutes": 44, "note": "毕棚沟 / 28公里 / 约44分钟"},
             "nextTravel": {
-              "day-4": {"minutes": 310, "note": "245公里 / 约5小时10分到塔公"}
+              "day-4": {"minutes": 29, "note": "18.6公里 / 约29分钟至大二普"}
             },
             "status": "观星优先 · 水/厕 · 自备电"
           },
@@ -370,7 +370,7 @@
             "route": ["$previousStay", "daerpu", "bipeng", "hongshitan-camp"],
             "approach": {"minutes": 44, "note": "毕棚沟 / 29公里 / 约44分钟"},
             "nextTravel": {
-              "day-4": {"minutes": 304, "note": "242公里 / 约5小时04分到塔公"}
+              "day-4": {"minutes": 23, "note": "15.1公里 / 约23分钟至大二普"}
             },
             "status": "快充 · 厕所 · 观星次选"
           }
@@ -403,17 +403,11 @@
           "note": "按前一日所选酒店计算"
         },
         {
-          "at": "daerpu",
-          "minutes": 35,
-          "label": "理小路 · 大二普",
-          "kind": "停留"
-        },
-        {
           "from": "daerpu",
           "to": "bipeng",
           "minutes": 66,
           "kind": "自驾",
-          "note": "45公里 / 约1小时06分"
+          "note": "沿理小路直接前往毕棚沟 / 约1小时06分"
         },
         {
           "at": "bipeng",
@@ -509,7 +503,7 @@
       "route": "理小路 · 姑弄村",
       "overview": {
         "title": "理小路 → 姑弄村·雅拉雪山",
-        "description": "经理小路、小金、丹巴和八美进入塔公，沿途看雪山与草原，下午到姑弄村。"
+        "description": "从营地沿理小路向小金方向行驶，在大二普欣赏雪山草甸，再经丹巴、八美到姑弄村。理小路冬季管制，需确认当天通行。"
       },
       "stay": {
         "area": "第四晚酒店",
@@ -522,7 +516,7 @@
             "address": "康定市塔公镇姑弄村村民委员会",
             "arrival": "gunong-hotel",
             "coord": "101.516968,30.358708",
-            "route": ["$previousStay", "tagong", "gunong-hotel"],
+            "route": ["$previousStay", "daerpu", "tagong", "gunong-hotel"],
             "approach": {"minutes": 15, "note": "塔公 / 约15分钟"},
             "nextTravel": {
               "day-5": {"minutes": 30, "note": "森屿宿 → 墨石公园 / 约30分钟"}
@@ -537,7 +531,7 @@
             "address": "康定市塔公镇文化街2号附1号",
             "arrival": "tagong-hotel",
             "coord": "101.524725,30.315775",
-            "route": ["$previousStay", "tagong", "tagong-hotel"],
+            "route": ["$previousStay", "daerpu", "tagong", "tagong-hotel"],
             "approach": {"minutes": 5, "note": "塔公镇内 / 约5分钟"},
             "nextTravel": {
               "day-5": {"minutes": 25, "note": "塔公酒店 → 墨石公园 / 约25分钟"}
@@ -567,11 +561,23 @@
       "rows": [
         {
           "from": "$previousStay",
-          "to": "tagong",
-          "minutes": 310,
+          "to": "daerpu",
+          "minutes": 29,
           "kind": "自驾",
-          "note": "按前一日所选车宿点计算",
-          "details": ""
+          "note": "沿理小路向四姑娘山、小金方向"
+        },
+        {
+          "at": "daerpu",
+          "minutes": 30,
+          "label": "理小路 · 大二普雪山草甸",
+          "kind": "停留"
+        },
+        {
+          "from": "daerpu",
+          "to": "tagong",
+          "minutes": 278,
+          "kind": "自驾",
+          "note": "沿理小路经小金、丹巴、八美 / 约227公里、4小时38分"
         },
         {
           "at": "tagong",
