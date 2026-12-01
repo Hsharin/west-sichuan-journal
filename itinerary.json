@@ -584,13 +584,6 @@
           "to": "$currentStay",
           "minutes": 15,
           "kind": "自驾"
-        },
-        {
-          "at": "$currentStay",
-          "minutes": 30,
-          "label": "到店办理入住",
-          "kind": "停留",
-          "details": ""
         }
       ]
     },
@@ -687,12 +680,6 @@
           "to": "xinduqiao",
           "minutes": 87,
           "kind": "自驾"
-        },
-        {
-          "at": "xinduqiao",
-          "minutes": 30,
-          "label": "到康定云天假日酒店、办理入住",
-          "kind": "停留"
         }
       ]
     },
@@ -769,13 +756,6 @@
           "minutes": 195,
           "kind": "自驾",
           "note": "约232公里 / 高德当前约2小时58分，另留城市道路余量"
-        },
-        {
-          "at": "leshan",
-          "minutes": 30,
-          "label": "到被梦叫醒江景酒店、办理入住",
-          "kind": "停留",
-          "details": ""
         }
       ]
     },
