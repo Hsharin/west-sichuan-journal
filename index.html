@@ -153,7 +153,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   display:flex;align-items:center;justify-content:center;
   background:var(--leaf);color:var(--pine);border-radius:7px;font-weight:700;
 }
-#wsc-journal .day-top{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:start;padding-top:13px}
+#wsc-journal .day-top{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:13px 0 10px}
 #wsc-journal .day-heading{display:grid;grid-template-columns:46px minmax(0,1fr);gap:9px;align-items:start;padding:0 0 9px;min-width:0}
 #wsc-journal .date-stamp{
   display:grid;place-items:center;min-width:46px;min-height:39px;border:1px dashed var(--rust);
@@ -162,20 +162,21 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 #wsc-journal .day-meta,#wsc-journal .day-summary-time{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
 #wsc-journal .day-summary-time{display:block;margin-top:3px}
 #wsc-journal .today-label{color:var(--pine);background:var(--leaf);padding:2px 5px;border-radius:4px;margin-left:4px}
-#wsc-journal .day-title{font-size:clamp(20px,5.6vw,27px);line-height:1.17;text-wrap:balance}
+#wsc-journal .day-title{font-size:clamp(20px,5.6vw,27px);line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
 #wsc-journal .gold-note{
   margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
 #wsc-journal .weather-strip{
-  display:flex;gap:4px;align-items:flex-start;justify-content:flex-end;
-  min-height:0;margin:2px 0 0;padding:0;border:0;background:none;text-align:end;
+  display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:5px;
+  margin:0;padding:9px 0 0;border-top:1px solid var(--line);background:none;
+  color:var(--muted);font-size:.78rem;line-height:1.4;font-variant-numeric:tabular-nums;
 }
-#wsc-journal .weather-strip-icon{flex:none;margin-top:1px;font-size:1.08rem;line-height:1}
-#wsc-journal .weather-strip-copy{min-width:0;text-align:end}
-#wsc-journal .weather-strip-title{display:block;font:720 .78rem/1.25 var(--serif);overflow-wrap:anywhere}
-#wsc-journal .weather-strip-meta{display:block;margin-top:2px;color:var(--muted);font-size:.72rem;line-height:1.28;font-variant-numeric:tabular-nums}
-#wsc-journal .weather-strip-meta span{display:block;white-space:nowrap}
+#wsc-journal .weather-strip-main{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:700}
+#wsc-journal .weather-strip-icon{font-size:1.05rem;line-height:1}
+#wsc-journal .weather-strip-meta{display:contents}
+#wsc-journal .weather-strip-meta span{white-space:nowrap}
+#wsc-journal .weather-strip-sun{display:inline-flex;gap:10px;color:var(--pine);font-weight:600;white-space:nowrap}
 #wsc-journal .weather-strip[data-state="loading"],
 #wsc-journal .weather-strip[data-state="error"]{background:none}
 #wsc-journal .traffic-fab{
@@ -366,7 +367,6 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   #wsc-journal .cover-head h1{font-size:33px}
   #wsc-journal .date-ticket{font-size:.7rem}
   #wsc-journal .route-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #wsc-journal .day-top{grid-template-columns:minmax(0,1fr) 92px;gap:7px}
   #wsc-journal .day-heading{grid-template-columns:42px minmax(0,1fr);gap:7px}
   #wsc-journal .day-title{font-size:18px}
 }
@@ -1053,11 +1053,13 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const url = fullMapURL(destinations);
     const name = chineseDate(day.date) + "路线";
     const action = find("map-link");
-    const appHref = currentLocationRouteURL(destinations.at(-1),destinations.slice(1,-1));
+    const waypoints = destinations.slice(1,-1);
+    const fullRouteRequired = waypoints.length > 1 && (isWeChat || !appRouteBase || !embeddedMap);
+    const appHref = fullRouteRequired ? "" : currentLocationRouteURL(destinations.at(-1),waypoints);
     action.href = appHref || url;
     action.target = appHref ? "_self" : "_blank";
     action.toggleAttribute("data-amap-app",Boolean(appHref));
-    action.textContent = hasHotelEnd ? "去导航" : "查看驾车路线";
+    action.textContent = fullRouteRequired ? "查看完整路线" : hasHotelEnd ? "去导航" : "查看驾车路线";
     action.setAttribute("aria-label",action.textContent + "：" + name);
     if (mapFrame && updatePreview) {
       mapFrame.title = "高德地图 · " + name;
@@ -1296,12 +1298,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const reading = weatherReading(startPlaceId,plan.start);
     if (!reading?.hourly) {
       strip.dataset.state = weatherState === "error" || weatherState === "unavailable" ? "error" : "loading";
-      strip.innerHTML = `
-        <span class="weather-strip-icon" aria-hidden="true">${strip.dataset.state === "error" ? "○" : "◌"}</span>
-        <span class="weather-strip-copy">
-          <strong class="weather-strip-title">${strip.dataset.state === "error" ? "天气不可用" : "天气读取中"}</strong>
-          <span class="weather-strip-meta">${strip.dataset.state === "error" ? "稍后重试" : "Open-Meteo"}</span>
-        </span>`;
+      strip.setAttribute("aria-label",strip.dataset.state === "error" ? "天气暂不可用" : "天气读取中");
+      strip.innerHTML = `<span class="weather-strip-main">${strip.dataset.state === "error" ? "天气暂不可用" : "天气读取中"}</span>`;
       return;
     }
     const [icon,condition] = weatherInfo(reading.hourly.weather_code);
@@ -1322,18 +1320,19 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       cloud == null ? null : `云量 ${cloud}%`,
       visibility == null ? null : `能见度 ${visibility} km`
     ].filter(Boolean).join(" · ");
+    const localTime = value => typeof value === "string" && /T\d{2}:\d{2}/.test(value) ? value.slice(11,16) : "--:--";
+    const sunrise = localTime(reading.daily?.sunrise);
+    const sunset = localTime(reading.daily?.sunset);
     const compact = [
-      low == null || high == null ? null : `${low}–${high}°`,
-      precipitation == null ? null : `降水${precipitation}%`
-    ].filter(Boolean);
+      cloud == null ? "云量 --" : `云量 ${cloud}%`,
+      snow != null && snow > 0 ? `降雪 ${snow}cm` : precipitation == null ? "降水 --" : `降水 ${precipitation}%`
+    ];
     strip.dataset.state = weatherState === "stale" || weatherState === "error" ? "error" : "ready";
-    strip.setAttribute("aria-label",ariaMetrics + weatherUpdatedText());
+    strip.setAttribute("aria-label",ariaMetrics + ` · 日出 ${sunrise} · 日落 ${sunset}` + weatherUpdatedText());
     strip.innerHTML = `
-      <span class="weather-strip-icon" aria-hidden="true">${icon}</span>
-      <span class="weather-strip-copy">
-        <strong class="weather-strip-title">${escape(condition)} ${temperature == null ? "--" : temperature}°</strong>
-        <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
-      </span>`;
+      <span class="weather-strip-main"><span class="weather-strip-icon" aria-hidden="true">${icon}</span>${escape(condition)} ${temperature == null ? "--" : temperature}°</span>
+      <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
+      <span class="weather-strip-sun"><span>出发地 · 日出 ${sunrise}</span><span>日落 ${sunset}</span></span>`;
   }
 
   function renderWeatherViews() {

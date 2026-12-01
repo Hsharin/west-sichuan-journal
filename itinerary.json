@@ -278,7 +278,7 @@
             "route": ["$previousStay", "bridge", "siguniang-hotel"],
             "approach": {"minutes": 20, "note": "双桥沟 / 约20分钟"},
             "nextTravel": {
-              "day-3": {"minutes": 106, "note": "81公里 / 约1小时46分到理小路大二普"}
+              "day-3": {"minutes": 172, "note": "经理小路直达毕棚沟 / 约2小时52分"}
             },
             "status": "12/4 · 供氧 · 雪山景 · 可看日照金山"
           },
@@ -293,7 +293,7 @@
             "route": ["$previousStay", "bridge", "siguniang-hotel-alt"],
             "approach": {"minutes": 20, "note": "双桥沟 / 约20分钟"},
             "nextTravel": {
-              "day-3": {"minutes": 94, "note": "75公里 / 约1小时34分到理小路大二普"}
+              "day-3": {"minutes": 160, "note": "经理小路直达毕棚沟 / 约2小时40分"}
             },
             "status": "备选 · 地暖 · 含供氧"
           }
@@ -397,17 +397,10 @@
       "rows": [
         {
           "from": "$previousStay",
-          "to": "daerpu",
-          "minutes": 106,
-          "kind": "自驾",
-          "note": "按前一日所选酒店计算"
-        },
-        {
-          "from": "daerpu",
           "to": "bipeng",
-          "minutes": 66,
+          "minutes": 172,
           "kind": "自驾",
-          "note": "沿理小路直接前往毕棚沟 / 约1小时06分"
+          "note": "经理小路直达毕棚沟 / 约2小时52分"
         },
         {
           "at": "bipeng",
@@ -822,24 +815,18 @@
           "details": "需提前通过“大佛旅游”实名预约；游山按 3–4 小时预留，九曲栈道若维护则按现场指引走凌云栈道。"
         },
         {
-          "from": "dafo",
-          "to": "leshan",
-          "minutes": 20,
-          "kind": "自驾"
-        },
-        {
-          "at": "leshan",
+          "at": "dafo",
           "minutes": 60,
-          "label": "乐山午饭",
+          "label": "大佛景区附近午饭",
           "kind": "停留",
           "note": "具体餐厅与停车场待确认"
         },
         {
-          "from": "leshan",
+          "from": "dafo",
           "to": "chongqing",
           "minutes": 245,
           "kind": "自驾",
-          "note": "约309公里 / 高德当前约3小时48分",
+          "note": "约308公里 / 高德当前约3小时44分，另留余量",
           "details": "返家地址待确认，按市区最终地址增加导航时间。"
         },
         {
@@ -1066,11 +1053,11 @@
       "note": "未开发景点；现场可能收取清洁费，冬季以当地临时管控为准"
     },
     "kangding": {
-      "name": "康定YeKe野可民宿（康定城区情歌广场店）",
-      "address": "康定市光明路276号附1号1栋1楼",
+      "name": "康定市区（情歌广场）",
+      "address": "康定市东大街156号",
       "city": "甘孜藏族自治州",
-      "coord": "101.961703,30.047254",
-      "mapName": "康定YeKe野可民宿（康定城区情歌广场店）"
+      "coord": "101.963946,30.050514",
+      "mapName": "康定情歌广场"
     },
     "chengdu": {
       "name": "成都附近",
