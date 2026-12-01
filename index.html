@@ -1335,7 +1335,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     strip.innerHTML = `
       <span class="weather-strip-main"><span class="weather-strip-icon" aria-hidden="true">${icon}</span>${escape(condition)} ${temperature == null ? "--" : temperature}°</span>
       <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
-      <span class="weather-strip-sun"><span>出发地日出 ${sunrise}</span><span>目的地日落 ${sunset}</span></span>`;
+      <span class="weather-strip-sun"><span>日出 ${sunrise}</span><span>日落 ${sunset}</span></span>`;
   }
 
   function renderWeatherViews() {
