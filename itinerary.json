@@ -43,11 +43,11 @@
     ]
   },
   "overview": {
-    "description": "从重庆出发，先在卧龙低海拔车宿，第二天住四姑娘山并游双桥沟；第三天走完理小路、游毕棚沟后在马槽沟车宿，再前往姑弄村的森屿宿等雅拉日出与日落。沿途经过雪山、林海和冬日草原，最后经红海子、乐山回重庆。",
+    "description": "",
     "map": {
       "image": "assets/winter-route.webp",
       "badge": "环线示意",
-      "description": "重庆往返川西环线示意。去程经都江堰、卧龙车宿、四姑娘山和双桥沟，再走理小路到毕棚沟，马槽沟车宿后经丹巴到塔公。随后住姑弄村的森屿宿等雅拉日出与日落，白天玩墨石公园、再去新都桥，经红海子、康定到乐山，最后回重庆。",
+      "description": "重庆往返川西环线示意。去程经都江堰到四姑娘山海子沟车宿，第二天游双桥沟，再走理小路到毕棚沟。马槽沟车宿后经丹巴到塔公，随后住姑弄村的森屿宿等雅拉日出与日落，最后经红海子、乐山回重庆。",
       "labels": [
         {
           "name": "重庆",
@@ -62,7 +62,7 @@
           "offsetY": -125
         },
         {
-          "name": "卧龙车宿",
+          "name": "海子沟车宿",
           "x": 51,
           "y": 34,
           "offsetY": -110
@@ -195,34 +195,33 @@
       "id": "day-1",
       "date": "2026-12-03",
       "start": "07:00",
-      "title": "重庆 → 卧龙镇车宿",
-      "route": "卧龙车宿",
+      "title": "重庆 → 海子沟车宿",
+      "route": "海子沟车宿",
       "overview": {
-        "title": "先在低海拔过第一晚",
-        "description": "从重庆出发，在都江堰吃午饭，到卧龙镇车宿。为第一次上高原留出适应时间，第二天再到四姑娘山酒店和双桥沟。"
+        "title": "重庆 → 海子沟车宿"
       },
       "stay": {
         "area": "第一晚车宿",
         "options": [
           {
-            "badge": "主选 · 低海拔",
-            "area": "卧龙镇",
-            "name": "转经楼村综合便民服务站旁停车区",
-            "address": "汶川县卧龙镇 G350 / 303省道旁",
-            "arrival": "wolong-camp",
-            "coord": "103.204112,31.046528",
-            "route": ["chongqing", "dujiangyan", "wolong-camp"],
-            "status": "车宿 · 海拔约2200米 · 公共厕所和亭子 · 到双桥沟约85公里 / 1小时44分；非正式营地，到场确认能否过夜"
-          },
-          {
-            "badge": "备选 · 更近景区",
+            "badge": "主选 · 更近景区",
             "area": "四姑娘山镇",
             "name": "海子沟风景区停车点（肯德基对面）",
             "address": "小金县四姑娘山镇长坪街",
             "arrival": "siguniang-camp",
             "coord": "102.843634,30.997500",
             "route": ["chongqing", "dujiangyan", "siguniang-camp"],
-            "status": "车宿 · 海拔约3200米 · 到双桥沟约10公里 / 20分钟；高反风险较高，仅在装备充分且身体适应时选"
+            "status": "车宿 · 海拔约3200米"
+          },
+          {
+            "badge": "备选 · 低海拔",
+            "area": "卧龙镇",
+            "name": "转经楼村综合便民服务站旁停车区",
+            "address": "汶川县卧龙镇 G350 / 303省道旁",
+            "arrival": "wolong-camp",
+            "coord": "103.204112,31.046528",
+            "route": ["chongqing", "dujiangyan", "wolong-camp"],
+            "status": "车宿 · 海拔约2200米"
           }
         ]
       },
@@ -232,15 +231,15 @@
       ],
       "traffic": {
         "regions": ["汶川县", "小金县", "理县"],
-        "keywords": ["G350", "卧龙", "巴朗山", "都江堰"],
+        "keywords": ["G350", "巴朗山", "四姑娘山", "都江堰"],
         "fallbacks": [
           {
             "id": "day-1-via-lixian",
             "title": "巴朗山受阻时",
-            "description": "卧龙或巴朗山方向受阻时，改经理县、小金方向绕行；出发前必须用高德再次确认开放。",
+            "description": "巴朗山方向受阻时，改经理县、小金方向绕行；出发前必须用高德再次确认开放。",
             "kind": "alternative",
             "verified": false,
-            "map": ["dujiangyan", "lixian", "wolong-camp"]
+            "map": ["dujiangyan", "lixian", "siguniang", "siguniang-camp"]
           }
         ]
       },
@@ -261,30 +260,29 @@
         },
         {
           "from": "dujiangyan",
-          "to": "wolong-camp",
-          "minutes": 120,
+          "to": "siguniang-camp",
+          "minutes": 225,
           "kind": "自驾",
-          "note": "经中国熊猫大道",
-          "details": "高德约1小时45分；日程另计山区会车和补给余量。"
+          "note": "经中国熊猫大道与巴朗山隧道",
+          "details": ""
         },
         {
-          "at": "wolong-camp",
+          "at": "siguniang-camp",
           "minutes": 60,
           "label": "停车、确认过夜与车内布置",
           "kind": "停留",
-          "details": "停在划定车位，不占公共通道；确认卫生间和夜间管理要求。"
+          "details": ""
         }
       ]
     },
     {
       "id": "day-2",
       "date": "2026-12-04",
-      "start": "07:30",
-      "title": "卧龙 → 四姑娘山酒店 · 双桥沟",
+      "start": "09:30",
+      "title": "海子沟 → 四姑娘山酒店 · 双桥沟",
       "route": "四姑娘山 · 双桥沟",
       "overview": {
-        "title": "回到酒店再把白天留给双桥沟",
-        "description": "07:30从卧龙车宿点出发，约1小时45分到四姑娘山。放好行李后进双桥沟，坐景区车去红杉林、布达拉峰和四姑娜措，晚上回到仰望星空酒店。"
+        "title": "四姑娘山 · 双桥沟"
       },
       "stay": {
         "area": "第二晚酒店",
@@ -297,7 +295,7 @@
             "arrival": "siguniang-hotel",
             "coord": "102.866106,31.017108",
             "route": ["$previousStay", "siguniang-hotel", "bridge", "siguniang-hotel"],
-            "status": "12/4一晚 · 供氧设施 · 雪山景 · 原木风 · 长坪沟景区内；具体房型与房态需确认"
+            "status": "12/4 · 供氧 · 雪山景"
           },
           {
             "badge": "备选",
@@ -307,7 +305,7 @@
             "arrival": "siguniang-hotel-alt",
             "coord": "102.829799,30.992372",
             "route": ["$previousStay", "siguniang-hotel-alt", "bridge", "siguniang-hotel-alt"],
-            "status": "备选酒店 · 全屋地暖 · 房型含供氧 · 充电车位 · 免费停车；价格和房态需重新确认"
+            "status": "备选 · 地暖 · 含供氧"
           }
         ]
       },
@@ -321,19 +319,19 @@
       },
       "rows": [
         {
-          "from": "wolong-camp",
+          "from": "siguniang-camp",
           "to": "siguniang-hotel",
-          "minutes": 106,
+          "minutes": 16,
           "kind": "自驾",
-          "note": "85公里 / 约1小时45分",
-          "details": "从卧龙出发，经巴朗山隧道到长坪沟；按1小时45分另留停车余量。"
+          "note": "4.9公里 / 约16分钟",
+          "details": ""
         },
         {
           "at": "siguniang-hotel",
           "minutes": 30,
           "label": "到店寄存行李、确认房态",
           "kind": "停留",
-          "details": "若房间尚未准备好，先寄存行李和露营装备。"
+          "details": ""
         },
         {
           "from": "siguniang-hotel",
@@ -379,7 +377,7 @@
         },
         {
           "at": "lakeSG",
-          "minutes": 75,
+          "minutes": 65,
           "kind": "停留"
         },
         {
@@ -401,19 +399,18 @@
           "minutes": 60,
           "label": "晚餐、加油与次日补给",
           "kind": "停留",
-          "details": "在四姑娘山镇加满油，准备次日理小路和毕棚沟所需食物、饮水和保暖装备。"
+          "details": ""
         }
       ]
     },
     {
       "id": "day-3",
       "date": "2026-12-05",
-      "start": "09:00",
+      "start": "09:30",
       "title": "理小路 → 毕棚沟 → 马槽沟车宿",
       "route": "理小路 · 毕棚沟",
       "overview": {
-        "title": "把理小路当风景公路，把时间留给毕棚沟",
-        "description": "09:00从四姑娘山出发，整段理小路基本不停靠，约12:10到毕棚沟。正常游览到傍晚，再退到马槽沟车宿，为次日去姑弄村缩短回程。"
+        "title": "理小路 · 毕棚沟 · 马槽沟车宿"
       },
       "stay": {
         "area": "第三晚车宿",
@@ -426,7 +423,7 @@
             "arrival": "macaogou-camp",
             "coord": "102.819575,31.320125",
             "route": ["$previousStay", "bipeng", "macaogou-camp"],
-            "status": "车宿 · 海拔约3370米 · 有水和卫生间 · 停车约22元 · 毕棚沟返回约28公里 / 44分；到姑弄村约247公里 / 5小时18分"
+            "status": "车宿 · 海拔约3370米 · 停车约22元"
           },
           {
             "badge": "备选 · 设施营",
@@ -436,7 +433,7 @@
             "arrival": "biesman-camp",
             "coord": "102.571725,31.195375",
             "route": ["$previousStay", "bipeng", "biesman-camp"],
-            "status": "备选 · 海拔约3198米 · 24小时营业 / 参考价185元 · 毕棚沟返回约65公里 / 1小时27分；完整游完再到这里会接近天黑"
+            "status": "车宿 · 海拔约3198米 · 参考价185元"
           }
         ]
       },
@@ -465,14 +462,14 @@
           "minutes": 185,
           "kind": "自驾",
           "note": "128公里 / 约3小时05分",
-          "details": "整段理小路基本不停车；若增加观景停留，后面的毕棚沟时间要相应缩短。"
+          "details": ""
         },
         {
           "at": "bipeng",
           "minutes": 30,
           "label": "停车、午饭、检票与候车",
           "kind": "停留",
-          "details": "午饭尽量简单，确保12:30前进入景区。"
+          "details": ""
         },
         {
           "from": "bipeng",
@@ -498,7 +495,7 @@
         },
         {
           "at": "yanziyanwo",
-          "minutes": 45,
+          "minutes": 60,
           "kind": "停留",
           "details": "看雪山群峰和雪后峡谷。"
         },
@@ -511,7 +508,7 @@
         },
         {
           "at": "panyang",
-          "minutes": 40,
+          "minutes": 45,
           "kind": "停留",
           "details": "沿湖短走，按风雪情况取舍。"
         },
@@ -547,21 +544,20 @@
         {
           "at": "macaogou-camp",
           "minutes": 30,
-          "label": "确认车宿、停车与保暖",
+          "label": "停车与简单恢复车内布置",
           "kind": "停留",
-          "details": "不占公共通道，不搭帐篷占车位；确认卫生间和收费后布置车内。"
+          "details": ""
         }
       ]
     },
     {
       "id": "day-4",
       "date": "2026-12-06",
-      "start": "07:30",
+      "start": "09:30",
       "title": "马槽沟 → 森屿宿姑弄村",
       "route": "理小路 · 姑弄村",
       "overview": {
-        "title": "从车宿点直奔雅拉雪山",
-        "description": "07:30从马槽沟出发，沿理小路经小金、丹巴和八美到塔公，午饭补给后进入姑弄村，下午到森屿宿。"
+        "title": "马槽沟 → 森屿宿"
       },
       "stay": {
         "area": "第四晚酒店",
@@ -574,7 +570,7 @@
             "arrival": "gunong-hotel",
             "coord": "101.516968,30.358708",
             "route": ["$previousStay", "tagong", "gunong-hotel"],
-            "status": "12/6一晚 · 2026年开业 · 全屋暖气 · 供氧设施 · 影音房 · 距塔公镇驾车约5.1公里"
+            "status": "12/6 · 暖气 · 供氧"
           },
           {
             "badge": "备选 · 塔公镇",
@@ -584,7 +580,7 @@
             "arrival": "tagong-hotel",
             "coord": "101.524725,30.315775",
             "route": ["$previousStay", "tagong", "tagong-hotel"],
-            "status": "备选酒店 · 塔公镇内 · 高德4.8分 · 房态、供氧与停车需重新确认"
+            "status": "备选 · 塔公镇"
           }
         ]
       },
@@ -613,14 +609,14 @@
           "minutes": 310,
           "kind": "自驾",
           "note": "经理小路、小金、丹巴、八美",
-          "details": "马槽沟到塔公约245公里、5小时10分；按当前高德数据为山区驾驶留足时间。"
+          "details": ""
         },
         {
           "at": "tagong",
           "minutes": 55,
           "label": "塔公午饭、加油与补给",
           "kind": "停留",
-          "details": "进姑弄村前完成午饭和补给，减少村内采购。"
+          "details": ""
         },
         {
           "from": "tagong",
@@ -633,7 +629,7 @@
           "minutes": 30,
           "label": "到店办理入住",
           "kind": "停留",
-          "details": "确认供氧、暖气和停车；若身体不适，切到塔公镇酒店备选。"
+          "details": ""
         }
       ]
     },

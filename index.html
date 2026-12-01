@@ -310,7 +310,6 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   border:1px solid var(--line);border-radius:50%;background:var(--blank);color:var(--pine);
 }
 #wsc-journal .lodging-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#wsc-journal .lodging-hint{margin:-2px 0 8px;color:var(--muted);font-size:.78rem}
 #wsc-journal .lodging-rail{
   display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;
   scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:2px 34px 8px 2px;
@@ -1464,8 +1463,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       <div class="lodging-rail" tabindex="0" role="region" aria-roledescription="住宿选项卡片" aria-label="${count > 1 ? "住宿选项，可左右滑动" : "住宿信息"}">
         ${cards}
       </div>
-      ${count > 1 ? `<p class="lodging-hint">左右滑动切换；路线随卡片更新，时间轴按主选计算。</p>
-        <span class="sr-only" data-lodging-status aria-live="polite">当前住宿选项 ${selected + 1}，共 ${count} 项：${escape(activeChoice.name || activeChoice.address || "待确认")}</span>` : ""}
+      ${count > 1 ? `<span class="sr-only" data-lodging-status aria-live="polite">当前住宿选项 ${selected + 1}，共 ${count} 项：${escape(activeChoice.name || activeChoice.address || "待确认")}。使用左右方向键或相邻按钮切换。</span>` : ""}
     </section>`;
   }
 
