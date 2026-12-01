@@ -324,7 +324,7 @@
           "at": "bridge",
           "minutes": 360,
           "label": "双桥沟游览 · 红杉林 / 布达拉峰 / 四姑娜措",
-          "ticketLinks": [{"label": "携程购票", "url": "https://you.ctrip.com/sight/xiaojin3110/136693.html"}, {"label": "闲鱼搜门票", "url": "https://www.goofish.com/search?q=%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F%E9%97%A8%E7%A5%A8"}],
+          "ticketLinks": [{"label": "携程购票", "url": "https://you.ctrip.com/sight/xiaojin3110/136693.html"}, {"label": "闲鱼门票", "url": "https://m.tb.cn/h.jrLzCng?tk=k2o76iDeSNB"}],
           "kind": "停留",
           "details": ""
         },
@@ -412,7 +412,7 @@
           "at": "bipeng",
           "minutes": 30,
           "label": "停车、午饭、检票与候车",
-          "ticketLinks": [{"label": "携程购票", "url": "https://you.ctrip.com/sight/licounty1445566/78031.html"}, {"label": "闲鱼搜门票", "url": "https://www.goofish.com/search?q=%E6%AF%95%E6%A3%9A%E6%B2%9F%E9%97%A8%E7%A5%A8"}],
+          "ticketLinks": [{"label": "携程购票", "url": "https://you.ctrip.com/sight/licounty1445566/78031.html"}, {"label": "闲鱼门票", "url": "https://m.tb.cn/h.jrpY0Vo?tk=kOUu6iDUEWi"}],
           "kind": "停留",
           "details": ""
         },
@@ -654,7 +654,7 @@
           "at": "moshi",
           "minutes": 120,
           "label": "墨石公园",
-          "ticketLinks": [{"label": "携程购票", "url": "https://gs.ctrip.com/html5/you/sight/daofu1446234/1416437.html"}, {"label": "闲鱼搜门票", "url": "https://www.goofish.com/search?q=%E5%A2%A8%E7%9F%B3%E5%85%AC%E5%9B%AD%E9%97%A8%E7%A5%A8"}],
+          "ticketLinks": [{"label": "携程购票", "url": "https://gs.ctrip.com/html5/you/sight/daofu1446234/1416437.html"}, {"label": "闲鱼门票", "url": "https://m.tb.cn/h.jKQF0AY?tk=8G3p6iDUGeu"}],
           "kind": "停留",
           "details": "游核心石林路线，含景区接驳。"
         },
