@@ -26,6 +26,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   --pine:light-dark(#194f42,#b5eed7);
   --leaf:light-dark(#d6ebda,#274438);
   --gold:light-dark(#f2cb6c,#6d5225);
+  --card-active:light-dark(#edf6ee,#20322c);
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   --phone-height:min(clamp(540px,180vw,680px),var(--screen-limit,680px));
@@ -294,9 +295,48 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 #wsc-journal .text-nav{
   display:inline-flex;align-items:center;min-height:44px;color:var(--pine);font-size:.82rem;font-weight:650;
 }
-#wsc-journal .lodging-entry{margin:9px 0;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#wsc-journal .lodging-entry{margin:12px 0 4px;padding:12px 0 4px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#wsc-journal .lodging-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px;
+}
 #wsc-journal .lodging-entry h3{font-size:.92rem}
-#wsc-journal .lodging-entry p{margin-top:3px;color:var(--muted);font-size:.87rem}
+#wsc-journal .lodging-controls{display:flex;align-items:center;gap:4px}
+#wsc-journal .lodging-position{
+  min-width:42px;color:var(--muted);font-size:.78rem;font-weight:680;
+  font-variant-numeric:tabular-nums;text-align:center;
+}
+#wsc-journal .lodging-nav{
+  width:44px;height:44px;display:grid;place-items:center;padding:0;
+  border:1px solid var(--line);border-radius:50%;background:var(--blank);color:var(--pine);
+}
+#wsc-journal .lodging-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#wsc-journal .lodging-hint{margin:-2px 0 8px;color:var(--muted);font-size:.78rem}
+#wsc-journal .lodging-rail{
+  display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:2px 34px 8px 2px;
+  margin-inline:-2px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#wsc-journal .lodging-rail::-webkit-scrollbar{display:none}
+#wsc-journal .lodging-card{
+  flex:0 0 calc(100% - 34px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--blank);
+  transition:border-color .16s ease-out,background-color .16s ease-out;
+}
+#wsc-journal .lodging-card[data-active="true"]{
+  border-color:var(--pine);
+  background:var(--card-active);
+}
+#wsc-journal .lodging-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#wsc-journal .lodging-badge{
+  display:inline-flex;align-items:center;min-height:24px;padding:2px 7px;
+  border:1px solid color-mix(in srgb,var(--rust) 58%,var(--line));border-radius:4px;
+  color:var(--rust);font-size:.75rem;font-weight:720;
+}
+#wsc-journal .lodging-area{color:var(--muted);font-size:.76rem}
+#wsc-journal .lodging-name{margin:8px 0 0;font:720 .98rem/1.4 var(--serif)}
+#wsc-journal .lodging-entry .lodging-card p{margin-top:4px;color:var(--muted);font-size:.83rem;line-height:1.48}
+#wsc-journal .lodging-entry .lodging-card .text-nav{margin-top:5px}
 #wsc-journal .copy-fallback input{
   width:100%;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--line);
   border-radius:6px;background:var(--blank);color:var(--ink);font-size:16px;
@@ -529,17 +569,24 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       if (!Array.isArray(day.rows) || day.rows.length === 0) {
         throw new Error(`${label}缺少行程明细。`);
       }
+      const validStay = stay => isObject(stay)
+        && ["badge","area","name","address","status"].some(key => isText(stay[key]))
+        && ["badge","area","name","address","status"].every(key => stay[key] == null || typeof stay[key] === "string")
+        && (stay.arrival == null || hasPlace(stay.arrival))
+        && (stay.coord == null || stay.coord === "" || isCoord(stay.coord))
+        && (stay.route == null || (Array.isArray(stay.route) && stay.route.length >= 2
+          && stay.route.every(key => key === "$previousStay" || (hasPlace(key) && isCoord(places[key].coord)))));
+      const stayChoices = day.stay?.options ?? (day.stay == null ? [] : [day.stay]);
       if (day.stay != null && (!isObject(day.stay)
-          || ["area","name","address","status"].some(key => day.stay[key] != null && typeof day.stay[key] !== "string")
-          || (day.stay.arrival != null && !hasPlace(day.stay.arrival))
-          || (day.stay.coord != null && day.stay.coord !== "" && !isCoord(day.stay.coord)))) {
+          || !Array.isArray(stayChoices) || stayChoices.length === 0 || !stayChoices.every(validStay))) {
         throw new Error(`${label}的住宿信息有误。`);
       }
       if (day.light != null && (!isText(day.light?.name) || !isClock(day.light.time))) {
         throw new Error(`${label}的观景时间有误。`);
       }
-      if (day.map != null && (!Array.isArray(day.map) || (day.map.length > 0 && day.map.length < 2)
-          || !day.map.every(key => hasPlace(key) && isCoord(places[key].coord)))) {
+      if (day.map != null && (!Array.isArray(day.map) || day.map.length === 0
+          || !day.map.every(key => hasPlace(key) && isCoord(places[key].coord))
+          || (day.map.length === 1 && !stayChoices.some(stay => isCoord(stay.coord) || stay.arrival != null)))) {
         throw new Error(`${label}的高德路线需要至少两个带坐标的地点。`);
       }
       if (day.traffic != null && (!isObject(day.traffic)
@@ -554,6 +601,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         if (!validPlace || !Number.isInteger(row?.minutes) || row.minutes < 0 || row.minutes > 1440) {
           throw new Error(`${label}第 ${j + 1} 段的地点或分钟数有误。`);
         }
+      }
+      const lastRow = day.rows.at(-1);
+      const endPlace = lastRow?.from == null ? lastRow?.at : lastRow?.to;
+      if (stayChoices[0]?.arrival != null && stayChoices[0].arrival !== endPlace) {
+        throw new Error(`${label}的末段行程与住宿地点不一致。`);
       }
     }
     return config;
@@ -959,30 +1011,46 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="${appRouteBase ? "_self" : "_blank"}" rel="noopener noreferrer" data-map${appHref ? " data-amap-app" : ""}>${caption}</a>`;
   }
 
-  function mapCTA(day,hotel,replacesDriveEnd) {
-    const keys = day.map;
+  function mapCTA(day,hotel,updatePreview=true,restoreFocus=null) {
+    const dayIndex = dayPlans.indexOf(day);
+    const keys = hotel?.route?.length ? hotel.route : day.map;
     const hasRoute = Boolean(keys?.length);
     find("route-map").hidden = !hasRoute;
     if (!hasRoute) return;
-    const destinations = keys.map(key => places[key]);
+    const destinations = keys.map(key => {
+      if (key !== "$previousStay") return places[key];
+      const previousDay = dayPlans[dayIndex - 1];
+      const previousStay = selectedStayOption(previousDay,dayIndex - 1);
+      return stayDestination(previousStay,previousDay);
+    }).filter(Boolean);
     const hasHotelEnd = isCoord(hotel?.coord);
     if (hasHotelEnd) {
-      if (replacesDriveEnd && keys.at(-1) === day.stay.arrival) destinations.pop();
-      destinations.push(hotel);
+      if (destinations.at(-1)?.coord !== hotel.coord) destinations.push(hotel);
     }
     const url = fullMapURL(destinations);
-    const name = chineseDate(dayPlans[currentPage].date) + "路线";
+    const name = chineseDate(day.date) + "路线";
     const action = find("map-link");
     const appHref = currentLocationRouteURL(destinations.at(-1),destinations.slice(1,-1));
     action.href = appHref || url;
     action.target = appHref ? "_self" : "_blank";
     action.toggleAttribute("data-amap-app",Boolean(appHref));
-    action.textContent = day.stay && !hasHotelEnd ? "查看驾车路线" : "去导航";
+    action.textContent = hasHotelEnd ? "去导航" : "查看驾车路线";
     action.setAttribute("aria-label",action.textContent + "：" + name);
-    if (mapFrame) {
+    if (mapFrame && updatePreview) {
       mapFrame.title = "高德地图 · " + name;
       if (loadedMapURL !== url) {
+        const nextURL = url;
         loadedMapURL = url;
+        const restoreMapFocus = () => {
+          const focusWasMovedByFrame = document.activeElement === mapFrame || document.activeElement === document.body;
+          if (loadedMapURL === nextURL && focusWasMovedByFrame
+              && restoreFocus?.isConnected && !restoreFocus.disabled) {
+            restoreFocus.focus({preventScroll:true});
+          }
+        };
+        mapFrame.addEventListener("load", restoreMapFocus, {once:true});
+        setTimeout(restoreMapFocus, 250);
+        setTimeout(restoreMapFocus, 1200);
         mapFrame.src = url;
       }
     }
@@ -1005,6 +1073,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     });
   }
   let schedules = buildSchedule();
+  const lodgingSelections = new Map();
 
   function renderCoverDate() {
     const first = itineraryDates[0];
@@ -1330,8 +1399,19 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     </li>`;
   }
 
-  function hotelDestination(day) {
-    const stay = day.stay;
+  function stayOptions(stay) {
+    if (!stay) return [];
+    return stay.options?.length ? stay.options : [stay];
+  }
+
+  function selectedStayOption(day,dayIndex) {
+    const options = stayOptions(day?.stay);
+    if (options.length === 0) return null;
+    const saved = lodgingSelections.get(day.id);
+    return options[Number.isInteger(saved) && saved >= 0 && saved < options.length ? saved : 0];
+  }
+
+  function stayDestination(stay,day) {
     if (!stay) return null;
     const name = stay.name?.trim();
     const address = stay.address?.trim();
@@ -1341,28 +1421,115 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return {
       name: name || address || [stay.area,"酒店"].filter(Boolean).join(" "),
       coord,
+      route: stay.route,
       city: area?.city,
       query: coord ? "" : [name,address].filter(Boolean).join(" ")
     };
   }
 
-  function lodgingEntry(stay,index,hotel) {
-    return `<section class="lodging-entry" data-night="${index}">
-      <h3>${stay.area ? "当晚住宿 · " + escape(stay.area) : "当晚住宿"}</h3>
-      ${stay.name?.trim() ? `<p class="lodging-name">${escape(stay.name)}</p>` : ""}
-      ${stay.address?.trim() ? `<p>${escape(stay.address)}</p>` : ""}
-      ${stay.status?.trim() ? `<p>${escape(stay.status)}${departureDate === baseDates[0] ? "" : " · 出发日期已调整，房态需重新确认"}</p>` : ""}
-      ${hotel ? endpointLink(hotel,isCoord(hotel.coord) ? "导航酒店" : "高德查找酒店")
-        : "<p>酒店导航待确认</p>"}
+  function lodgingEntry(day,index) {
+    const choices = stayOptions(day.stay);
+    const selected = Math.max(0,choices.indexOf(selectedStayOption(day,index)));
+    const count = choices.length;
+    const activeChoice = choices[selected];
+    const titleArea = activeChoice?.area || day.stay?.area;
+    const cards = choices.map((choice,choiceIndex) => {
+      const hotel = stayDestination(choice,day);
+      const active = choiceIndex === selected;
+      const navCaption = hotel && isCoord(hotel.coord) ? "导航到这里" : "在高德查找";
+      return `<article class="lodging-card" data-lodging-card="${choiceIndex}" data-active="${active}" aria-label="住宿选项 ${choiceIndex + 1}，${escape(choice.name || choice.address || "待确认")}">
+        <div class="lodging-card-top">
+          ${choice.badge?.trim() ? `<span class="lodging-badge">${escape(choice.badge)}</span>` : "<span></span>"}
+          <span class="lodging-area">${escape(choice.area || "")}</span>
+        </div>
+        ${choice.name?.trim() ? `<p class="lodging-name">${escape(choice.name)}</p>` : ""}
+        ${choice.address?.trim() ? `<p>${escape(choice.address)}</p>` : ""}
+        ${choice.status?.trim() ? `<p>${escape(choice.status)}${departureDate === baseDates[0] ? "" : " · 出发日期已调整，房态需重新确认"}</p>` : ""}
+        ${hotel ? endpointLink(hotel,navCaption) : "<p>导航位置待确认</p>"}
+      </article>`;
+    }).join("");
+    return `<section class="lodging-entry" data-night="${index}" data-lodging-entry data-day-index="${index}">
+      <div class="lodging-head">
+        <h3 data-lodging-title>${titleArea ? "当晚住宿 · " + escape(titleArea) : "当晚住宿"}</h3>
+        ${count > 1 ? `<div class="lodging-controls">
+          <button type="button" class="lodging-nav cursor-interaction" data-lodging-step="-1" aria-label="查看上一处住宿" ${selected === 0 ? "disabled" : ""}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="lodging-position" data-lodging-position>${selected + 1} / ${count}</span>
+          <button type="button" class="lodging-nav cursor-interaction" data-lodging-step="1" aria-label="查看下一处住宿" ${selected === count - 1 ? "disabled" : ""}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>` : ""}
+      </div>
+      <div class="lodging-rail" tabindex="0" role="region" aria-roledescription="住宿选项卡片" aria-label="${count > 1 ? "住宿选项，可左右滑动" : "住宿信息"}">
+        ${cards}
+      </div>
+      ${count > 1 ? `<p class="lodging-hint">左右滑动切换；路线随卡片更新，时间轴按主选计算。</p>
+        <span class="sr-only" data-lodging-status aria-live="polite">当前住宿选项 ${selected + 1}，共 ${count} 项：${escape(activeChoice.name || activeChoice.address || "待确认")}</span>` : ""}
     </section>`;
+  }
+
+  function syncLodgingSelection(entry,nextIndex,scroll=false,preferredFocus=null) {
+    const dayIndex = Number(entry.dataset.dayIndex);
+    const day = dayPlans[dayIndex];
+    const choices = stayOptions(day?.stay);
+    if (choices.length < 2) return;
+    const index = Math.max(0,Math.min(choices.length - 1,nextIndex));
+    lodgingSelections.set(day.id,index);
+    const cards = [...entry.querySelectorAll("[data-lodging-card]")];
+    cards.forEach((card,cardIndex) => { card.dataset.active = String(cardIndex === index); });
+    const position = entry.querySelector("[data-lodging-position]");
+    if (position) position.textContent = `${index + 1} / ${choices.length}`;
+    const title = entry.querySelector("[data-lodging-title]");
+    const activeChoice = choices[index];
+    if (title) title.textContent = activeChoice.area ? "当晚住宿 · " + activeChoice.area : "当晚住宿";
+    const previous = entry.querySelector('[data-lodging-step="-1"]');
+    const next = entry.querySelector('[data-lodging-step="1"]');
+    if (previous) previous.disabled = index === 0;
+    if (next) next.disabled = index === choices.length - 1;
+    let restoreFocus = preferredFocus;
+    if (!restoreFocus && entry.contains(document.activeElement)) restoreFocus = document.activeElement;
+    if (restoreFocus?.disabled) restoreFocus = entry.querySelector(".lodging-nav:not([disabled])") || entry.querySelector(".lodging-rail");
+    const status = entry.querySelector("[data-lodging-status]");
+    if (status) status.textContent = `当前住宿选项 ${index + 1}，共 ${choices.length} 项：${activeChoice.name || activeChoice.address || "待确认"}`;
+    if (scroll) {
+      const rail = entry.querySelector(".lodging-rail");
+      const card = cards[index];
+      if (rail && card) {
+        const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        rail.scrollTo({left:card.offsetLeft - rail.offsetLeft,behavior});
+      }
+    }
+    const selected = selectedStayOption(day,dayIndex);
+    const hotel = stayDestination(selected,day);
+    const lastDrive = day.rows.findLastIndex(isDriving);
+    const replacesDriveEnd = Boolean(selected?.arrival && day.rows[lastDrive]?.to === selected.arrival);
+    mapCTA(day,hotel,true,restoreFocus);
+  }
+
+  function nearestLodgingIndex(entry) {
+    const rail = entry.querySelector(".lodging-rail");
+    const cards = [...entry.querySelectorAll("[data-lodging-card]")];
+    if (!rail || cards.length === 0) return 0;
+    let closest = 0;
+    let distance = Infinity;
+    cards.forEach((card,index) => {
+      const nextDistance = Math.abs(card.offsetLeft - rail.scrollLeft);
+      if (nextDistance < distance) {
+        closest = index;
+        distance = nextDistance;
+      }
+    });
+    return closest;
   }
 
   function renderDay() {
     const day = dayPlans[currentPage];
     const plan = schedules[currentPage];
-    const hotel = hotelDestination(day);
+    const selected = selectedStayOption(day,currentPage);
+    const hotel = stayDestination(selected,day);
     const lastDrive = day.rows.findLastIndex(isDriving);
-    const replacesDriveEnd = Boolean(day.stay?.arrival && day.rows[lastDrive]?.to === day.stay.arrival);
+    const replacesDriveEnd = Boolean(selected?.arrival && day.rows[lastDrive]?.to === selected.arrival);
     find("day").dataset.day = currentPage;
     find("day-head").innerHTML = `
       <span class="date-stamp">${shortDate(day.date)}</span>
@@ -1375,9 +1542,16 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     find("day-entries").innerHTML = `
       ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
       <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${day.rows.map((row,j)=>eventRow(row,currentPage,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>
-      ${day.stay ? lodgingEntry(day.stay,currentPage,hotel) : ""}`;
+      ${day.stay ? lodgingEntry(day,currentPage) : ""}`;
+    const lodgingEntryNode = find("day-entries").querySelector("[data-lodging-entry]");
+    const selectedIndex = Number(lodgingSelections.get(day.id)) || 0;
+    const lodgingRail = lodgingEntryNode?.querySelector(".lodging-rail");
+    const selectedCard = lodgingEntryNode?.querySelector(`[data-lodging-card="${selectedIndex}"]`);
+    if (lodgingRail && selectedCard && selectedIndex > 0) {
+      lodgingRail.scrollLeft = selectedCard.offsetLeft - lodgingRail.offsetLeft;
+    }
     renderTrafficPanel();
-    mapCTA(day,hotel,replacesDriveEnd);
+    mapCTA(day,hotel);
   }
 
   function option(index,date,label, isToday=false) {
@@ -1501,6 +1675,13 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (control.id === "wsc-traffic-fab") setTrafficSheet(true);
     if (control.id === "wsc-traffic-sheet-close") setTrafficSheet(false,true);
     if (control.id === "wsc-traffic-refresh") void loadTraffic();
+    if (control.hasAttribute("data-lodging-step")) {
+      const entry = control.closest("[data-lodging-entry]");
+      const dayIndex = Number(entry?.dataset.dayIndex);
+      const day = dayPlans[dayIndex];
+      const current = Number(lodgingSelections.get(day?.id)) || 0;
+      syncLodgingSelection(entry,current + Number(control.dataset.lodgingStep),true,control);
+    }
     if (control.hasAttribute("data-map") && !embeddedMap) {
       event.preventDefault();
       void copyMapURL(control);
@@ -1533,8 +1714,37 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (event.key === "Escape" && !find("day-picker").hidden) {
       event.preventDefault();
       setPicker(false,true);
+      return;
+    }
+    const rail = event.target.closest?.(".lodging-rail");
+    if (rail && event.target === rail) {
+      const entry = rail.closest("[data-lodging-entry]");
+      const current = nearestLodgingIndex(entry);
+      const next = event.key === "ArrowLeft" ? current - 1
+        : event.key === "ArrowRight" ? current + 1
+        : event.key === "Home" ? 0
+        : event.key === "End" ? entry.querySelectorAll("[data-lodging-card]").length - 1
+        : null;
+      if (next != null) {
+        event.preventDefault();
+        syncLodgingSelection(entry,next,true,rail);
+      }
     }
   });
+
+  let lodgingScrollFrame = 0;
+  root.addEventListener("scroll",event => {
+    const rail = event.target.closest?.(".lodging-rail");
+    if (!rail) return;
+    cancelAnimationFrame(lodgingScrollFrame);
+    lodgingScrollFrame = requestAnimationFrame(() => {
+      const entry = rail.closest("[data-lodging-entry]");
+      const dayIndex = Number(entry.dataset.dayIndex);
+      const day = dayPlans[dayIndex];
+      const next = nearestLodgingIndex(entry);
+      if ((Number(lodgingSelections.get(day?.id)) || 0) !== next) syncLodgingSelection(entry,next,false);
+    });
+  },true);
 
   root.addEventListener("change",event => {
     if (event.target.id === "wsc-departure-date") applyDepartureDate(event.target.value);
