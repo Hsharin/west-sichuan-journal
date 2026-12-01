@@ -54,7 +54,9 @@
       "validThrough": null,
       "effectiveAt": "2026-11-27T11:40:00+08:00",
       "appliesTo": [
-        "day-1"
+        "day-1",
+        "day-3",
+        "day-4"
       ],
       "timeWindows": [
         {
@@ -105,7 +107,9 @@
       "validFrom": "2026-10-31",
       "validThrough": "2026-12-31",
       "effectiveAt": "2026-10-27T16:22:00+08:00",
-      "appliesTo": [],
+      "appliesTo": [
+        "day-6"
+      ],
       "timeWindows": [
         {
           "start": "22:00",

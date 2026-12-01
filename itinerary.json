@@ -43,11 +43,11 @@
     ]
   },
   "overview": {
-    "description": "核心路线：理小路 → 毕棚沟 → 四姑娘山双桥沟 → 姑弄村 / 雅拉雪山 → 墨石公园 → 八郎生都 → 红海子 → 康定 → 乐山。",
+    "description": "核心路线：四姑娘山双桥沟 → 理小路 → 毕棚沟 → 姑弄村 / 雅拉雪山 → 墨石公园 → 八郎生都 → 红海子 → 康定 → 乐山。",
     "map": {
       "image": "assets/winter-route.webp",
       "badge": "环线示意",
-      "description": "重庆出发，经理小路进入毕棚沟，再游四姑娘山双桥沟；随后经丹巴住姑弄村，看雅拉雪山、墨石公园和八郎生都日落，最后经红海子、康定和乐山返回重庆。",
+      "description": "重庆出发，串联四姑娘山双桥沟、理小路、毕棚沟、姑弄村与雅拉雪山、墨石公园、八郎生都、红海子和康定，经乐山返回重庆。",
       "labels": [
         {
           "name": "重庆",
@@ -62,6 +62,13 @@
           "offsetY": -125
         },
         {
+          "name": "四姑娘山·双桥沟",
+          "x": 37,
+          "y": 41,
+          "offsetX": 25,
+          "offsetY": 31
+        },
+        {
           "name": "理小路",
           "x": 42,
           "y": 24,
@@ -73,13 +80,6 @@
           "x": 59,
           "y": 20,
           "offsetX": 12
-        },
-        {
-          "name": "四姑娘山·双桥沟",
-          "x": 37,
-          "y": 41,
-          "offsetX": 25,
-          "offsetY": 31
         },
         {
           "name": "姑弄村·雅拉雪山",
@@ -124,11 +124,11 @@
       ],
       "paths": [
         {
-          "path": "M360 216 C331 193 303 169 272 151 C254 141 248 120 236 120 C210 110 186 92 168 72 C188 59 214 54 236 60",
+          "path": "M360 216 C331 193 303 169 272 151 C254 141 248 120 236 120 C207 121 176 132 148 123",
           "color": "#a8422c"
         },
         {
-          "path": "M236 60 C210 72 174 94 148 123 C130 140 105 151 80 162 C69 150 60 142 52 135 C60 157 78 174 92 189",
+          "path": "M148 123 C151 107 158 84 168 72 C188 59 214 54 236 60 C215 85 185 109 154 126 C130 142 105 151 80 162 C69 150 60 142 52 135 C60 157 78 174 92 189",
           "color": "#376d5a"
         },
         {
@@ -144,9 +144,9 @@
           0
         ],
         [
-          166,
-          102,
-          145,
+          113,
+          143,
+          150,
           1
         ],
         [
@@ -164,43 +164,43 @@
       "date": "2026-12-03",
       "start": "07:00",
       "title": "重庆 → {currentStay}",
-      "route": "重庆 · 理小路",
+      "route": "重庆 · 四姑娘山",
       "overview": {
-        "title": "重庆 → 理小路营地",
-        "description": "经都江堰、汶川和理县进入理小路，为次日的毕棚沟行程做准备。"
+        "title": "重庆 → 四姑娘山",
+        "description": "经都江堰与巴朗山隧道进入四姑娘山镇，为次日的双桥沟行程做准备。"
       },
       "stay": {
         "area": "第一晚车宿",
         "options": [
           {
-            "badge": "主选 · 观星优先",
-            "area": "理小路",
-            "shortName": "马槽沟",
-            "name": "马槽沟停车场 / 马槽沟营地",
-            "address": "理小路马槽沟露营地旁",
-            "arrival": "macaogou-camp",
-            "coord": "102.819575,31.320125",
-            "route": ["chongqing", "dujiangyan", "macaogou-camp"],
-            "approach": {"minutes": 171, "note": "经蓉昌高速与理小路 / 约2小时51分"},
+            "badge": "主选 · 更近景区",
+            "area": "四姑娘山镇",
+            "shortName": "海子沟",
+            "name": "海子沟风景区停车点（肯德基对面）",
+            "address": "小金县四姑娘山镇长坪街",
+            "arrival": "siguniang-camp",
+            "coord": "102.843634,30.997500",
+            "route": ["chongqing", "dujiangyan", "siguniang-camp"],
+            "approach": {"minutes": 225, "note": "经巴朗山隧道 / 约3小时45分"},
             "nextTravel": {
-              "day-2": {"minutes": 36, "note": "25公里 / 约36分钟到毕棚沟"}
+              "day-2": {"minutes": 14, "note": "8公里 / 约14分钟"}
             },
-            "status": "观星优先 · 水/厕 · 自备电"
+            "status": "车宿 · 海拔约3200米"
           },
           {
-            "badge": "备选 · 快充驿站",
-            "area": "理小路红石滩",
-            "shortName": "红石滩",
-            "name": "理小路红石滩营地",
-            "address": "理县凉台沟红石滩停车场 / 营地",
-            "arrival": "hongshitan-camp",
-            "coord": "102.800862,31.294241",
-            "route": ["chongqing", "dujiangyan", "hongshitan-camp"],
-            "approach": {"minutes": 179, "note": "经蓉昌高速与理小路 / 约2小时59分"},
+            "badge": "备选 · 低海拔",
+            "area": "卧龙镇",
+            "shortName": "卧龙",
+            "name": "转经楼村综合便民服务站旁停车区",
+            "address": "汶川县卧龙镇 G350 / 303省道旁",
+            "arrival": "wolong-camp",
+            "coord": "103.204112,31.046528",
+            "route": ["chongqing", "dujiangyan", "wolong-camp"],
+            "approach": {"minutes": 120, "note": "经中国熊猫大道 / 约2小时"},
             "nextTravel": {
-              "day-2": {"minutes": 44, "note": "29公里 / 约44分钟到毕棚沟"}
+              "day-2": {"minutes": 104, "note": "85公里 / 约1小时44分"}
             },
-            "status": "快充 · 厕所 · 观星次选"
+            "status": "车宿 · 海拔约2200米"
           }
         ]
       },
@@ -209,16 +209,16 @@
         "dujiangyan"
       ],
       "traffic": {
-        "regions": ["汶川县", "理县"],
-        "keywords": ["G4217", "汶川", "理县", "理小路", "毕棚沟"],
+        "regions": ["汶川县", "小金县", "理县"],
+        "keywords": ["G350", "巴朗山", "四姑娘山", "都江堰"],
         "fallbacks": [
           {
             "id": "day-1-via-lixian",
-            "title": "汶马高速或理小路受阻时",
-            "description": "按交警实时管制绕行或等待放行；出发前必须用高德再次确认开放。",
+            "title": "巴朗山受阻时",
+            "description": "巴朗山方向受阻时，改经理县、小金方向绕行；出发前必须用高德再次确认开放。",
             "kind": "alternative",
             "verified": false,
-            "map": ["dujiangyan", "lixian", "bipeng", "macaogou-camp"]
+            "map": ["dujiangyan", "lixian", "siguniang", "siguniang-camp"]
           }
         ]
       },
@@ -240,9 +240,9 @@
         {
           "from": "dujiangyan",
           "to": "$currentStay",
-          "minutes": 171,
+          "minutes": 225,
           "kind": "自驾",
-          "note": "经蓉昌高速与理小路",
+          "note": "经中国熊猫大道与巴朗山隧道",
           "details": ""
         },
         {
@@ -257,12 +257,12 @@
     {
       "id": "day-2",
       "date": "2026-12-04",
-      "start": "08:00",
-      "title": "毕棚沟 → {currentStay}",
-      "route": "理小路 · 毕棚沟",
+      "start": "08:30",
+      "title": "双桥沟 → {currentStay}",
+      "route": "四姑娘山 · 双桥沟",
       "overview": {
-        "title": "理小路 · 毕棚沟",
-        "description": "从理小路营地进入毕棚沟，游上海子、燕子岩窝和磐羊湖，随后沿理小路到四姑娘山酒店。"
+        "title": "四姑娘山 · 双桥沟",
+        "description": "08:30从车宿点直达双桥沟，游玩6小时后前往当晚酒店，看红杉林、布达拉峰和四姑娜措。"
       },
       "stay": {
         "area": "第二晚酒店",
@@ -275,10 +275,10 @@
             "address": "小金县四姑娘山镇长坪村1组14号",
             "arrival": "siguniang-hotel",
             "coord": "102.866106,31.017108",
-            "route": ["$previousStay", "bipeng", "siguniang-hotel"],
-            "approach": {"minutes": 178, "note": "毕棚沟 / 125公里 / 约2小时58分"},
+            "route": ["$previousStay", "bridge", "siguniang-hotel"],
+            "approach": {"minutes": 20, "note": "双桥沟 / 约20分钟"},
             "nextTravel": {
-              "day-3": {"minutes": 20, "note": "酒店 → 双桥沟游客中心 / 约20分钟"}
+              "day-3": {"minutes": 106, "note": "81公里 / 约1小时46分到理小路大二普"}
             },
             "status": "12/4 · 供氧 · 雪山景 · 可看日照金山"
           },
@@ -290,37 +290,135 @@
             "address": "小金县四姑娘山镇金锋村一组51号",
             "arrival": "siguniang-hotel-alt",
             "coord": "102.829799,30.992372",
-            "route": ["$previousStay", "bipeng", "siguniang-hotel-alt"],
-            "approach": {"minutes": 160, "note": "毕棚沟 / 119公里 / 约2小时40分"},
+            "route": ["$previousStay", "bridge", "siguniang-hotel-alt"],
+            "approach": {"minutes": 20, "note": "双桥沟 / 约20分钟"},
             "nextTravel": {
-              "day-3": {"minutes": 20, "note": "酒店 → 双桥沟游客中心 / 约20分钟"}
+              "day-3": {"minutes": 94, "note": "75公里 / 约1小时34分到理小路大二普"}
             },
             "status": "备选 · 地暖 · 含供氧"
           }
         ]
       },
       "map": [
-        "$previousStay",
-        "bipeng",
-        "siguniang-hotel"
+        "wolong-camp"
       ],
       "traffic": {
-        "regions": ["理县", "小金县"],
-        "keywords": ["理小路", "G662", "毕棚沟", "四姑娘山"],
+        "regions": ["小金县", "四姑娘山"],
+        "keywords": ["G350", "四姑娘山", "双桥沟"],
         "fallbacks": []
       },
       "rows": [
         {
           "from": "$previousStay",
-          "to": "bipeng",
-          "minutes": 36,
+          "to": "bridge",
+          "minutes": 14,
           "kind": "自驾",
-          "note": "按前一晚所选营地计算"
+          "note": "按前一晚所选车宿点计算"
+        },
+        {
+          "at": "bridge",
+          "minutes": 360,
+          "label": "双桥沟游览 · 红杉林 / 布达拉峰 / 四姑娜措",
+          "kind": "停留",
+          "details": ""
+        },
+        {
+          "from": "bridge",
+          "to": "$currentStay",
+          "minutes": 20,
+          "kind": "自驾",
+          "details": "取车前往当晚酒店；雪山景房天气晴好时可在酒店看日照金山。"
+        }
+      ]
+    },
+    {
+      "id": "day-3",
+      "date": "2026-12-05",
+      "start": "09:00",
+      "title": "理小路 → 毕棚沟 → {currentStay}",
+      "route": "理小路 · 毕棚沟",
+      "overview": {
+        "title": "理小路 · 毕棚沟",
+        "description": "沿理小路到毕棚沟，游上海子、燕子岩窝和磐羊湖，18:00闭园后前往当晚营地。"
+      },
+      "stay": {
+        "area": "第三晚车宿",
+        "options": [
+          {
+            "badge": "主选 · 观星优先",
+            "area": "理小路",
+            "shortName": "马槽沟",
+            "name": "马槽沟停车场 / 马槽沟营地",
+            "address": "理小路马槽沟露营地旁",
+            "arrival": "macaogou-camp",
+            "coord": "102.819575,31.320125",
+            "route": ["$previousStay", "daerpu", "bipeng", "macaogou-camp"],
+            "approach": {"minutes": 44, "note": "毕棚沟 / 28公里 / 约44分钟"},
+            "nextTravel": {
+              "day-4": {"minutes": 310, "note": "245公里 / 约5小时10分到塔公"}
+            },
+            "status": "观星优先 · 水/厕 · 自备电"
+          },
+          {
+            "badge": "备选 · 快充驿站",
+            "area": "理小路红石滩",
+            "shortName": "红石滩",
+            "name": "理小路红石滩营地",
+            "address": "理县凉台沟红石滩停车场 / 营地",
+            "arrival": "hongshitan-camp",
+            "coord": "102.800862,31.294241",
+            "route": ["$previousStay", "daerpu", "bipeng", "hongshitan-camp"],
+            "approach": {"minutes": 44, "note": "毕棚沟 / 29公里 / 约44分钟"},
+            "nextTravel": {
+              "day-4": {"minutes": 304, "note": "242公里 / 约5小时04分到塔公"}
+            },
+            "status": "快充 · 厕所 · 观星次选"
+          }
+        ]
+      },
+      "map": [
+        "siguniang-hotel",
+        "bipeng"
+      ],
+      "traffic": {
+        "regions": ["小金县", "理县"],
+        "keywords": ["理小路", "G662", "毕棚沟", "马槽沟", "红石滩"],
+        "fallbacks": [
+          {
+            "id": "day-3-via-lixian",
+            "title": "理小路受阻时",
+            "description": "理小路受阻时改经理县方向前往毕棚沟；路程更长，出发前请用高德确认开放。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["siguniang-hotel", "lixian", "bipeng"]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "from": "$previousStay",
+          "to": "daerpu",
+          "minutes": 106,
+          "kind": "自驾",
+          "note": "按前一日所选酒店计算"
+        },
+        {
+          "at": "daerpu",
+          "minutes": 35,
+          "label": "理小路 · 大二普",
+          "kind": "停留"
+        },
+        {
+          "from": "daerpu",
+          "to": "bipeng",
+          "minutes": 66,
+          "kind": "自驾",
+          "note": "45公里 / 约1小时06分"
         },
         {
           "at": "bipeng",
           "minutes": 30,
-          "label": "停车、检票与候车",
+          "label": "停车、午饭、检票与候车",
           "kind": "停留",
           "details": ""
         },
@@ -389,96 +487,10 @@
         {
           "from": "bipeng",
           "to": "$currentStay",
-          "minutes": 178,
+          "minutes": 44,
           "kind": "自驾",
-          "details": "沿理小路前往当晚酒店。"
-        },
-        {
-          "at": "$currentStay",
-          "minutes": 30,
-          "label": "到酒店办理入住",
-          "kind": "停留",
-          "details": "雪山景房天气晴好时可在酒店看日照金山。"
-        }
-      ]
-    },
-    {
-      "id": "day-3",
-      "date": "2026-12-05",
-      "start": "08:10",
-      "title": "双桥沟 → {currentStay}",
-      "route": "四姑娘山 · 双桥沟 · 丹巴",
-      "overview": {
-        "title": "四姑娘山 · 双桥沟 · 丹巴",
-        "description": "08:10从酒店前往双桥沟，游玩6小时后沿 G350 前往丹巴甲居片区车宿。"
-      },
-      "stay": {
-        "area": "第三晚车宿",
-        "options": [
-          {
-            "badge": "主选 · 顺路车宿",
-            "area": "丹巴甲居",
-            "shortName": "甲居游客中心",
-            "name": "甲居藏寨游客中心停车场",
-            "address": "丹巴县章谷镇甲居藏寨东南角",
-            "arrival": "jiaju-camp",
-            "coord": "101.879851,30.902535",
-            "route": ["$previousStay", "bridge", "jiaju-camp"],
-            "approach": {"minutes": 139, "note": "双桥沟 / 107公里 / 约2小时19分"},
-            "nextTravel": {
-              "day-4": {"minutes": 136, "note": "111公里 / 约2小时16分到塔公"}
-            },
-            "status": "24小时 · 厕所/热水 · 车宿"
-          },
-          {
-            "badge": "备选 · 24小时",
-            "area": "丹巴甲居",
-            "shortName": "德吉花园",
-            "name": "德吉花园露营基地",
-            "address": "丹巴县248国道",
-            "arrival": "danba-deji-camp",
-            "coord": "101.875752,30.937851",
-            "route": ["$previousStay", "bridge", "danba-deji-camp"],
-            "approach": {"minutes": 150, "note": "双桥沟 / 112公里 / 约2小时30分"},
-            "nextTravel": {
-              "day-4": {"minutes": 144, "note": "117公里 / 约2小时24分到塔公"}
-            },
-            "status": "24小时 · 营地 · 参考价161元"
-          }
-        ]
-      },
-      "map": [
-        "$previousStay",
-        "bridge",
-        "jiaju-camp"
-      ],
-      "traffic": {
-        "regions": ["小金县", "丹巴县"],
-        "keywords": ["G350", "双桥沟", "丹巴", "甲居"],
-        "fallbacks": []
-      },
-      "rows": [
-        {
-          "from": "$previousStay",
-          "to": "bridge",
-          "minutes": 20,
-          "kind": "自驾",
-          "note": "按前一日所选酒店计算"
-        },
-        {
-          "at": "bridge",
-          "minutes": 360,
-          "label": "双桥沟游览 6 小时 · 红杉林 / 布达拉峰 / 四姑娜措",
-          "kind": "停留",
-          "details": "含检票、景区接驳与核心景点游览。"
-        },
-        {
-          "from": "bridge",
-          "to": "$currentStay",
-          "minutes": 149,
-          "kind": "自驾",
-          "note": "按当晚所选丹巴营地计算",
-          "details": "沿 G350 前往丹巴甲居片区。"
+          "note": "28公里 / 约44分",
+          "details": "按当晚所选营地继续沿理小路行驶。"
         },
         {
           "at": "$currentStay",
@@ -492,12 +504,12 @@
     {
       "id": "day-4",
       "date": "2026-12-06",
-      "start": "08:30",
-      "title": "丹巴 → {currentStay}",
-      "route": "丹巴 · 塔公 · 姑弄村",
+      "start": "07:30",
+      "title": "理小路 → {currentStay}",
+      "route": "理小路 · 姑弄村",
       "overview": {
-        "title": "丹巴 → 姑弄村·雅拉雪山",
-        "description": "从丹巴甲居片区出发，经八美进入塔公，午后到达姑弄村森屿宿。"
+        "title": "理小路 → 姑弄村·雅拉雪山",
+        "description": "经理小路、小金、丹巴和八美进入塔公，沿途看雪山与草原，下午到姑弄村。"
       },
       "stay": {
         "area": "第四晚酒店",
@@ -535,21 +547,24 @@
         ]
       },
       "map": [
-        "jiaju-camp",
+        "macaogou-camp",
         "tagong"
       ],
       "traffic": {
-        "regions": ["丹巴县", "道孚县", "康定市"],
-        "keywords": ["丹巴", "八美", "塔公", "姑弄村"],
-        "fallbacks": []
+        "regions": ["理县", "小金县", "丹巴县", "道孚县", "康定市"],
+        "keywords": ["理小路", "G662", "小金", "丹巴", "八美", "塔公"],
+        "fallbacks": [
+          {
+            "id": "day-4-via-wenchuan",
+            "title": "理小路返程受阻时",
+            "description": "理小路返程受阻时改经汶川、小金、丹巴方向去塔公；路程明显增加，出发前请用高德确认。",
+            "kind": "alternative",
+            "verified": false,
+            "map": ["macaogou-camp", "wenchuan", "tagong"]
+          }
+        ]
       },
       "rows": [
-        {
-          "at": "$previousStay",
-          "minutes": 60,
-          "label": "丹巴藏寨早餐与晨景",
-          "kind": "停留"
-        },
         {
           "from": "$previousStay",
           "to": "tagong",
@@ -885,22 +900,6 @@
       "city": "阿坝藏族羌族自治州",
       "coord": "102.819575,31.320125",
       "mapName": "马槽沟-西南侧地上停车场"
-    },
-    "jiaju-camp": {
-      "name": "甲居藏寨游客中心停车场",
-      "address": "丹巴县章谷镇甲居藏寨东南角",
-      "city": "甘孜藏族自治州",
-      "coord": "101.879851,30.902535",
-      "mapName": "甲居藏寨游客中心停车场",
-      "note": "山脚游客中心，车宿不必额外盘山进寨；出发前复核冬季开放状态"
-    },
-    "danba-deji-camp": {
-      "name": "德吉花园露营基地",
-      "address": "丹巴县248国道",
-      "city": "甘孜藏族自治州",
-      "coord": "101.875752,30.937851",
-      "mapName": "德吉花园露营基地",
-      "note": "高德显示24小时营业、参考价161元"
     },
     "gunong-hotel": {
       "name": "森屿宿（姑弄里店）",
