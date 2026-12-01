@@ -714,8 +714,17 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return nextDay === -1 ? dayPlans.length - 1 : nextDay - 1;
   }
   let observedDate = todayKey();
-  let currentPage = defaultPage(observedDate);
-  let screen = "cover";
+  const returnStateKey = "wsc-ticket-return:" + configURL.pathname;
+  let returnPage = null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(returnStateKey) || "null");
+    sessionStorage.removeItem(returnStateKey);
+    if (saved?.departureDate === departureDate && Number.isInteger(saved.page)
+        && saved.page >= -1 && saved.page < dayPlans.length) returnPage = saved.page;
+  } catch {}
+  const inTrip = observedDate >= itineraryDates[0] && observedDate <= itineraryDates.at(-1);
+  let currentPage = returnPage ?? defaultPage(observedDate);
+  let screen = returnPage !== null || inTrip ? "journey" : "cover";
   let loadedMapURL = "";
   let trafficData = null;
   let trafficState = "loading";
@@ -1460,7 +1469,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
           ${weatherChip(weatherPlace,weatherTime)}
         </div>
         ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
-        ${ticketLinks.length ? `<div class="event-links">${ticketLinks.map(link => `<a class="text-nav cursor-interaction" href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>`).join("")}</div>` : ""}
+        ${ticketLinks.length ? `<div class="event-links">${ticketLinks.map(link => `<a class="text-nav cursor-interaction" href="${escape(link.url)}" data-ticket-link rel="noopener noreferrer">${escape(link.label)}</a>`).join("")}</div>` : ""}
         ${destination ? `<div class="event-links">
           ${row.kind === "步行" ? endpointLink(destination,"步行导航","walk") : endpointLink(destination)}
           ${(destination.alternateNavigation ?? []).map(alt => endpointLink(alt,"备选停车场")).join("")}
@@ -1748,6 +1757,9 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     }
     const control = event.target.closest("button,a");
     if (!control) return;
+    if (control.hasAttribute("data-ticket-link")) {
+      try { sessionStorage.setItem(returnStateKey,JSON.stringify({page:currentPage,departureDate})); } catch {}
+    }
     if (control.id === "wsc-enter") enterJourney();
     if (control.id === "wsc-prev") openPage(currentPage-1,currentPage === 0);
     if (control.id === "wsc-next") openPage(currentPage+1,currentPage === dayPlans.length-2);
@@ -1969,6 +1981,10 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   renderScreen();
   find("load-status").hidden = true;
   void loadTraffic();
+  if (screen === "journey") void loadWeather();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) { try { sessionStorage.removeItem(returnStateKey); } catch {} }
+  });
   window.addEventListener("resize",fitPhone);
   document.addEventListener("visibilitychange",()=>{
     if (!document.hidden) {
