@@ -153,28 +153,30 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   display:flex;align-items:center;justify-content:center;
   background:var(--leaf);color:var(--pine);border-radius:7px;font-weight:700;
 }
-#wsc-journal .day-heading{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;padding:13px 0 10px}
+#wsc-journal .day-top{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:start;padding-top:13px}
+#wsc-journal .day-heading{display:grid;grid-template-columns:46px minmax(0,1fr);gap:9px;align-items:start;padding:0 0 9px;min-width:0}
 #wsc-journal .date-stamp{
-  display:grid;place-items:center;min-width:50px;min-height:43px;border:1px dashed var(--rust);
-  border-radius:5px;background:var(--peach);color:var(--rust);font-size:.84rem;font-weight:720;
+  display:grid;place-items:center;min-width:46px;min-height:39px;border:1px dashed var(--rust);
+  border-radius:5px;background:var(--peach);color:var(--rust);font-size:.78rem;font-weight:720;
 }
 #wsc-journal .day-meta,#wsc-journal .day-summary-time{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
 #wsc-journal .day-summary-time{display:block;margin-top:3px}
 #wsc-journal .today-label{color:var(--pine);background:var(--leaf);padding:2px 5px;border-radius:4px;margin-left:4px}
+#wsc-journal .day-title{font-size:clamp(20px,5.6vw,27px);line-height:1.17;text-wrap:balance}
 #wsc-journal .gold-note{
   margin:1px 0 9px;padding:6px 9px;background:var(--gold);border-radius:5px;
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
 #wsc-journal .weather-strip{
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;
-  margin:1px 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;
-  background:color-mix(in srgb,var(--leaf) 46%,var(--blank));
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:start;
+  min-height:0;margin:2px 0 0;padding:0;border:0;background:none;text-align:end;
 }
-#wsc-journal .weather-strip-icon{font-size:1.68rem;line-height:1}
-#wsc-journal .weather-strip-title{display:block;font:720 .9rem/1.3 var(--serif)}
-#wsc-journal .weather-strip-meta{display:block;margin-top:2px;color:var(--muted);font-size:.76rem;line-height:1.35}
+#wsc-journal .weather-strip-icon{font-size:1.18rem;line-height:1}
+#wsc-journal .weather-strip-title{display:block;font:720 .78rem/1.25 var(--serif);overflow-wrap:anywhere}
+#wsc-journal .weather-strip-meta{display:block;margin-top:2px;color:var(--muted);font-size:.72rem;line-height:1.28;font-variant-numeric:tabular-nums}
+#wsc-journal .weather-strip-meta span{display:block;white-space:nowrap}
 #wsc-journal .weather-strip[data-state="loading"],
-#wsc-journal .weather-strip[data-state="error"]{background:var(--paper)}
+#wsc-journal .weather-strip[data-state="error"]{background:none}
 #wsc-journal .traffic-fab{
   position:absolute;z-index:8;right:9px;bottom:calc(78px + env(safe-area-inset-bottom,0px));
   width:58px;height:58px;
@@ -363,6 +365,9 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   #wsc-journal .cover-head h1{font-size:33px}
   #wsc-journal .date-ticket{font-size:.7rem}
   #wsc-journal .route-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #wsc-journal .day-top{grid-template-columns:minmax(0,1fr) 92px;gap:7px}
+  #wsc-journal .day-heading{grid-template-columns:42px minmax(0,1fr);gap:7px}
+  #wsc-journal .day-title{font-size:18px}
 }
 </style>
 <section id="wsc-journal" aria-label="旅行手账" lang="zh-CN">
@@ -398,13 +403,18 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         <ol class="story-list" id="wsc-overview-days" aria-label="路线记事"></ol>
       </section>
       <article id="wsc-day" aria-labelledby="wsc-active-title" hidden>
-        <header class="day-heading" id="wsc-day-head"></header>
-        <section class="weather-strip" id="wsc-weather-strip" aria-label="当日天气" aria-live="polite" hidden></section>
+        <div class="day-top">
+          <header class="day-heading" id="wsc-day-head"></header>
+          <section class="weather-strip" id="wsc-weather-strip" aria-label="当日天气" aria-live="polite" hidden></section>
+        </div>
         <section class="route-map" id="wsc-route-map" aria-label="当日高德驾车路线">
           <div id="wsc-map-container" hidden></div>
           <a class="map-cta cursor-interaction" id="wsc-map-link" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer" data-map>去导航</a>
         </section>
-        <div id="wsc-day-entries"></div>
+        <div id="wsc-day-entries">
+          <div id="wsc-day-timeline"></div>
+          <div id="wsc-day-stay"></div>
+        </div>
       </article>
     </main>
     <div id="wsc-notice" class="sr-only" role="status"></div>
@@ -565,10 +575,18 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       const validStay = stay => isObject(stay)
         && ["badge","area","name","address","status"].some(key => isText(stay[key]))
         && ["badge","area","name","address","status"].every(key => stay[key] == null || typeof stay[key] === "string")
+        && (stay.shortName == null || isText(stay.shortName))
         && (stay.arrival == null || hasPlace(stay.arrival))
         && (stay.coord == null || stay.coord === "" || isCoord(stay.coord))
         && (stay.route == null || (Array.isArray(stay.route) && stay.route.length >= 2
-          && stay.route.every(key => key === "$previousStay" || (hasPlace(key) && isCoord(places[key].coord)))));
+          && stay.route.every(key => key === "$previousStay" || (hasPlace(key) && isCoord(places[key].coord)))))
+        && (stay.approach == null || (isObject(stay.approach)
+          && Number.isInteger(stay.approach.minutes) && stay.approach.minutes >= 0
+          && (stay.approach.note == null || typeof stay.approach.note === "string")))
+        && (stay.nextTravel == null || (isObject(stay.nextTravel)
+          && Object.entries(stay.nextTravel).every(([dayId,travel]) => days.some(item => item.id === dayId)
+            && isObject(travel) && Number.isInteger(travel.minutes) && travel.minutes >= 0
+            && (travel.note == null || typeof travel.note === "string"))));
       const stayChoices = day.stay?.options ?? (day.stay == null ? [] : [day.stay]);
       if (day.stay != null && (!isObject(day.stay)
           || !Array.isArray(stayChoices) || stayChoices.length === 0 || !stayChoices.every(validStay))) {
@@ -577,8 +595,9 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       if (day.light != null && (!isText(day.light?.name) || !isClock(day.light.time))) {
         throw new Error(`${label}的观景时间有误。`);
       }
+      const validMapKey = key => key === "$previousStay" ? i > 0 : hasPlace(key) && isCoord(places[key].coord);
       if (day.map != null && (!Array.isArray(day.map) || day.map.length === 0
-          || !day.map.every(key => hasPlace(key) && isCoord(places[key].coord))
+          || !day.map.every(validMapKey)
           || (day.map.length === 1 && !stayChoices.some(stay => isCoord(stay.coord) || stay.arrival != null)))) {
         throw new Error(`${label}的高德路线需要至少两个带坐标的地点。`);
       }
@@ -590,13 +609,22 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         throw new Error(`${label}的路况匹配或备选路线配置有误。`);
       }
       for (const [j,row] of day.rows.entries()) {
-        const validPlace = row?.from == null ? hasPlace(row?.at) : hasPlace(row.from) && hasPlace(row.to);
+        const validFrom = row?.from === "$previousStay"
+          ? i > 0 && days[i-1].stay != null
+          : hasPlace(row?.from);
+        const validTo = row?.to === "$currentStay" ? stayChoices.length > 0 : hasPlace(row?.to);
+        const validAt = row?.at === "$currentStay"
+          ? stayChoices.length > 0
+          : row?.at === "$previousStay" ? i > 0 && days[i-1].stay != null : hasPlace(row?.at);
+        const validPlace = row?.from == null ? validAt : validFrom && validTo;
         if (!validPlace || !Number.isInteger(row?.minutes) || row.minutes < 0 || row.minutes > 1440) {
           throw new Error(`${label}第 ${j + 1} 段的地点或分钟数有误。`);
         }
       }
       const lastRow = day.rows.at(-1);
-      const endPlace = lastRow?.from == null ? lastRow?.at : lastRow?.to;
+      const endPlace = lastRow?.from == null
+        ? (lastRow?.at === "$currentStay" ? stayChoices[0]?.arrival : lastRow?.at)
+        : lastRow?.to === "$currentStay" ? stayChoices[0]?.arrival : lastRow?.to;
       if (stayChoices[0]?.arrival != null && stayChoices[0].arrival !== endPlace) {
         throw new Error(`${label}的末段行程与住宿地点不一致。`);
       }
@@ -803,7 +831,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const windows = event.timeWindows ?? [];
     if (!windows.length) return {status:"unspecified",text:"时段待确认",scope:event.routeScope || "全天"};
     const keywordList = event.routeKeywords ?? [];
-    const matchedRows = keywordList.length ? day.rows.flatMap((row,index) => {
+    const rows = effectiveRows(day,dayPlans.indexOf(day));
+    const matchedRows = keywordList.length ? rows.flatMap((row,index) => {
       const rowText = [row.label,row.note,row.details,row.from ? places[row.from]?.name : "",row.to ? places[row.to]?.name : ""]
         .filter(Boolean).join(" ");
       return keywordList.some(keyword => rowText.includes(keyword)) ? [plan.rows[index]] : [];
@@ -1049,14 +1078,47 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     }
   }
 
+  function effectiveRows(day,dayIndex) {
+    const previousDay = dayIndex > 0 ? dayPlans[dayIndex - 1] : null;
+    const previousStay = previousDay ? selectedStayOption(previousDay,dayIndex - 1) : null;
+    const currentStay = selectedStayOption(day,dayIndex);
+    return day.rows.map(row => {
+      let from = row.from;
+      let to = row.to;
+      let at = row.at;
+      let minutes = row.minutes;
+      let note = row.note;
+      if (from === "$previousStay") {
+        from = previousStay?.arrival;
+        const travel = previousStay?.nextTravel?.[day.id];
+        if (travel) {
+          minutes = travel.minutes;
+          note = travel.note ?? note;
+        }
+      }
+      if (at === "$previousStay") at = previousStay?.arrival;
+      const drivesToCurrentStay = to === "$currentStay";
+      if (to === "$currentStay" || at === "$currentStay") {
+        const destination = currentStay?.arrival;
+        if (to === "$currentStay") to = destination;
+        if (at === "$currentStay") at = destination;
+        if (drivesToCurrentStay && currentStay?.approach) {
+          minutes = currentStay.approach.minutes;
+          note = currentStay.approach.note ?? note;
+        }
+      }
+      return {...row,from,to,at,minutes,note};
+    });
+  }
+
   function buildSchedule() {
     const origin = Date.parse(itineraryDates[0]);
     let previousEnd = 0;
-    return dayPlans.map(day => {
+    return dayPlans.map((day,dayIndex) => {
       const offset = (Date.parse(day.date) - origin) / 86400000;
       const start = Math.max(offset * dayMinutes + clock(day.start),previousEnd);
       let end = start;
-      const rows = day.rows.map(row => {
+      const rows = effectiveRows(day,dayIndex).map(row => {
         const from = end;
         end += row.minutes;
         return {from,end,duration:row.minutes};
@@ -1065,8 +1127,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return {start,end,offset,rows};
     });
   }
-  let schedules = buildSchedule();
   const lodgingSelections = new Map();
+  let schedules = buildSchedule();
 
   function renderCoverDate() {
     const first = itineraryDates[0];
@@ -1150,8 +1212,8 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
 
   function weatherPointIds() {
     const ids = new Set();
-    for (const day of dayPlans) {
-      for (const row of day.rows) {
+    for (const [dayIndex,day] of dayPlans.entries()) {
+      for (const row of effectiveRows(day,dayIndex)) {
         if (row.from != null) {
           ids.add(row.from);
           ids.add(row.to);
@@ -1228,7 +1290,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       return;
     }
     strip.hidden = false;
-    const firstRow = day.rows[0];
+    const firstRow = effectiveRows(day,currentPage)[0];
     const startPlaceId = firstRow.from ?? firstRow.at;
     const reading = weatherReading(startPlaceId,plan.start);
     if (!reading?.hourly) {
@@ -1236,31 +1298,40 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       strip.innerHTML = `
         <span class="weather-strip-icon" aria-hidden="true">${strip.dataset.state === "error" ? "○" : "◌"}</span>
         <span>
-          <strong class="weather-strip-title">${strip.dataset.state === "error" ? "天气暂不可用" : "正在读取各行程点天气"}</strong>
-          <span class="weather-strip-meta">${escape(weatherError || "按设定出发日期查询 Open-Meteo 预报")}</span>
+          <strong class="weather-strip-title">${strip.dataset.state === "error" ? "天气不可用" : "天气读取中"}</strong>
+          <span class="weather-strip-meta">${strip.dataset.state === "error" ? "稍后重试" : "Open-Meteo"}</span>
         </span>`;
       return;
     }
     const [icon,condition] = weatherInfo(reading.hourly.weather_code);
+    const temperature = weatherNumber(reading.hourly.temperature_2m);
     const low = weatherNumber(reading.daily?.temperature_2m_min);
     const high = weatherNumber(reading.daily?.temperature_2m_max);
     const precipitation = weatherNumber(reading.daily?.precipitation_probability_max);
     const snow = weatherNumber(reading.daily?.snowfall_sum,1);
     const cloud = weatherNumber(reading.hourly.cloud_cover);
     const visibility = weatherNumber(reading.hourly.visibility == null ? null : reading.hourly.visibility / 1000,1);
-    const metrics = [
+    const ariaMetrics = [
+      places[startPlaceId].name,
+      condition,
+      temperature == null ? null : `${temperature}°C`,
       low == null || high == null ? null : `${low}–${high}°C`,
       precipitation == null ? null : `降水 ${precipitation}%`,
       snow == null ? null : `降雪 ${snow} cm`,
       cloud == null ? null : `云量 ${cloud}%`,
       visibility == null ? null : `能见度 ${visibility} km`
     ].filter(Boolean).join(" · ");
+    const compact = [
+      low == null || high == null ? null : `${low}–${high}°`,
+      precipitation == null ? null : `降水${precipitation}%`
+    ].filter(Boolean);
     strip.dataset.state = weatherState === "stale" || weatherState === "error" ? "error" : "ready";
+    strip.setAttribute("aria-label",ariaMetrics + weatherUpdatedText());
     strip.innerHTML = `
       <span class="weather-strip-icon" aria-hidden="true">${icon}</span>
       <span>
-        <strong class="weather-strip-title">${escape(places[startPlaceId].name)} · ${escape(condition)}</strong>
-        <span class="weather-strip-meta">${escape(metrics)}${escape(weatherUpdatedText())}</span>
+        <strong class="weather-strip-title">${escape(condition)} ${temperature == null ? "--" : temperature}°</strong>
+        <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
       </span>`;
   }
 
@@ -1404,6 +1475,19 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return options[Number.isInteger(saved) && saved >= 0 && saved < options.length ? saved : 0];
   }
 
+  function displayStayName(stay) {
+    return stay?.shortName || stay?.area || stay?.name || "";
+  }
+
+  function dayDisplayTitle(day,dayIndex) {
+    const currentStay = selectedStayOption(day,dayIndex);
+    const previousDay = dayIndex > 0 ? dayPlans[dayIndex - 1] : null;
+    const previousStay = previousDay ? selectedStayOption(previousDay,dayIndex - 1) : null;
+    return day.title
+      .replaceAll("{currentStay}",displayStayName(currentStay) || "当前住宿")
+      .replaceAll("{previousStay}",displayStayName(previousStay) || "前一晚住宿");
+  }
+
   function stayDestination(stay,day) {
     if (!stay) return null;
     const name = stay.name?.trim();
@@ -1448,7 +1532,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       <div class="lodging-rail" tabindex="0" role="region" aria-roledescription="住宿选项卡片" aria-label="${count > 1 ? "住宿选项，可左右滑动" : "住宿信息"}">
         ${cards}
       </div>
-      ${count > 1 ? `<span class="sr-only" data-lodging-status aria-live="polite">当前住宿选项 ${selected + 1}，共 ${count} 项：${escape(activeChoice.name || activeChoice.address || "待确认")}。使用左右方向键或相邻按钮切换。</span>` : ""}
+      ${count > 1 ? `<span class="sr-only" data-lodging-status aria-live="polite">当前住宿选项 ${selected + 1}，共 ${count} 项：${escape(activeChoice.name || activeChoice.address || "待确认")}。使用左右方向键切换。</span>` : ""}
     </section>`;
   }
 
@@ -1459,11 +1543,14 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (choices.length < 2) return;
     const index = Math.max(0,Math.min(choices.length - 1,nextIndex));
     lodgingSelections.set(day.id,index);
+    schedules = buildSchedule();
     const cards = [...entry.querySelectorAll("[data-lodging-card]")];
     cards.forEach((card,cardIndex) => { card.dataset.active = String(cardIndex === index); });
     const title = entry.querySelector("[data-lodging-title]");
     const activeChoice = choices[index];
     if (title) title.textContent = activeChoice.area ? "当晚住宿 · " + activeChoice.area : "当晚住宿";
+    const dayTitle = find("day-head").querySelector(".day-title");
+    if (dayTitle) dayTitle.textContent = dayDisplayTitle(day,dayIndex);
     let restoreFocus = preferredFocus;
     if (!restoreFocus && entry.contains(document.activeElement)) restoreFocus = document.activeElement;
     const status = entry.querySelector("[data-lodging-status]");
@@ -1476,10 +1563,13 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         rail.scrollTo({left:card.offsetLeft - rail.offsetLeft,behavior});
       }
     }
+    if (dayIndex === currentPage) {
+      renderTimeline(day,dayIndex);
+      renderWeatherStrip(day,schedules[dayIndex]);
+      void loadWeather();
+    }
     const selected = selectedStayOption(day,dayIndex);
     const hotel = stayDestination(selected,day);
-    const lastDrive = day.rows.findLastIndex(isDriving);
-    const replacesDriveEnd = Boolean(selected?.arrival && day.rows[lastDrive]?.to === selected.arrival);
     mapCTA(day,hotel,true,restoreFocus);
   }
 
@@ -1499,27 +1589,35 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     return closest;
   }
 
+  function renderTimeline(day,dayIndex) {
+    const plan = schedules[dayIndex];
+    const rows = effectiveRows(day,dayIndex);
+    const selected = selectedStayOption(day,dayIndex);
+    const lastDrive = rows.findLastIndex(isDriving);
+    const replacesDriveEnd = Boolean(selected?.arrival && rows[lastDrive]?.to === selected.arrival);
+    find("day-summary-time").textContent = atTime(plan.start,plan.offset) + " – " + atTime(plan.end,plan.offset);
+    find("day-timeline").innerHTML = `
+      ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
+      <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${rows.map((row,j)=>eventRow(row,dayIndex,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>`;
+  }
+
   function renderDay() {
     const day = dayPlans[currentPage];
     const plan = schedules[currentPage];
     const selected = selectedStayOption(day,currentPage);
     const hotel = stayDestination(selected,day);
-    const lastDrive = day.rows.findLastIndex(isDriving);
-    const replacesDriveEnd = Boolean(selected?.arrival && day.rows[lastDrive]?.to === selected.arrival);
     find("day").dataset.day = currentPage;
     find("day-head").innerHTML = `
       <span class="date-stamp">${shortDate(day.date)}</span>
       <div>
         <p class="day-meta">${weekdayFormat.format(new Date(day.date))} · 第 ${currentPage + 1} 天${itineraryDates[currentPage] === observedDate ? ' <span class="today-label">今天</span>' : ""}</p>
-        <h2 class="day-title" id="wsc-active-title" tabindex="-1">${escape(day.title)}</h2>
-        <span class="day-summary-time">${atTime(plan.start,plan.offset)} – ${atTime(plan.end,plan.offset)}</span>
+        <h2 class="day-title" id="wsc-active-title" tabindex="-1">${escape(dayDisplayTitle(day,currentPage))}</h2>
+        <span class="day-summary-time" id="wsc-day-summary-time">${atTime(plan.start,plan.offset)} – ${atTime(plan.end,plan.offset)}</span>
       </div>`;
     renderWeatherStrip(day,plan);
-    find("day-entries").innerHTML = `
-      ${day.light ? `<p class="gold-note">${escape(day.light.name)} · ${escape(day.light.time)} 参考</p>` : ""}
-      <ol class="timeline" aria-label="${chineseDate(day.date)}行程">${day.rows.map((row,j)=>eventRow(row,currentPage,j,plan.rows[j],plan.offset,replacesDriveEnd && j === lastDrive)).join("")}</ol>
-      ${day.stay ? lodgingEntry(day,currentPage) : ""}`;
-    const lodgingEntryNode = find("day-entries").querySelector("[data-lodging-entry]");
+    renderTimeline(day,currentPage);
+    find("day-stay").innerHTML = day.stay ? lodgingEntry(day,currentPage) : "";
+    const lodgingEntryNode = find("day-stay").querySelector("[data-lodging-entry]");
     const selectedIndex = Number(lodgingSelections.get(day.id)) || 0;
     const lodgingRail = lodgingEntryNode?.querySelector(".lodging-rail");
     const selectedCard = lodgingEntryNode?.querySelector(`[data-lodging-card="${selectedIndex}"]`);
