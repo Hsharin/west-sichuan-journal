@@ -610,6 +610,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         throw new Error(`${label}的路况匹配或备选路线配置有误。`);
       }
       for (const [j,row] of day.rows.entries()) {
+        if (row.ticketLinks != null && (!Array.isArray(row.ticketLinks) || !row.ticketLinks.every(link => isText(link?.label) && typeof link.url === "string" && /^https:\/\//i.test(link.url)))) throw new Error(`${label}的门票链接格式有误。`);
         const validFrom = row?.from === "$previousStay"
           ? i > 0 && days[i-1].stay != null
           : hasPlace(row?.from);
@@ -1447,6 +1448,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const length = times.duration ? (transit ? "" : "停留 ") + minuteText(times.duration) : "";
     const interval = atTime(times.from,offset) + (times.end === times.from ? "" : " → " + atTime(times.end,offset));
     const destination = !arrivesAtHotel && (isDriving(row) || (transit && row.kind === "步行")) ? places[row.to] : null;
+    const ticketLinks = row.ticketLinks ?? [];
     const weatherPlace = transit ? row.to : row.at;
     const weatherTime = transit ? times.end : times.from;
     return `<li class="event" data-event="${index}-${j}" data-transit="${transit}">
@@ -1458,6 +1460,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
           ${weatherChip(weatherPlace,weatherTime)}
         </div>
         ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
+        ${ticketLinks.length ? `<div class="event-links">${ticketLinks.map(link => `<a class="text-nav cursor-interaction" href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>`).join("")}</div>` : ""}
         ${destination ? `<div class="event-links">
           ${row.kind === "步行" ? endpointLink(destination,"步行导航","walk") : endpointLink(destination)}
           ${(destination.alternateNavigation ?? []).map(alt => endpointLink(alt,"备选停车场")).join("")}
