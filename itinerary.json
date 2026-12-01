@@ -701,23 +701,24 @@
       "id": "day-6",
       "date": "2026-12-08",
       "start": "09:30",
-      "title": "新都桥 → 红海子 → 康定",
-      "route": "红海子",
+      "title": "红海子 → 康定 → 乐山",
+      "route": "红海子 · 康定 · 乐山",
       "overview": {
-        "title": "沿红海子到康定",
-        "description": "从新都桥出发，在红海子停一停。下午到康定市区自由活动，住一晚。"
+        "title": "红海子 → 康定休整 → 乐山",
+        "description": "从新都桥出发，在红海子停一停；到康定市区午休后，下午开往乐山，晚上住乐山。"
       },
       "stay": {
-        "area": "康定",
-        "name": "康定YeKe野可民宿（康定城区情歌广场店）",
-        "address": "康定市光明路276号附1号1栋1楼",
-        "coord": "101.961703,30.047254",
-        "status": "12/8 · 全屋暖气 · 充电桩 · 免费停车"
+        "area": "乐山",
+        "name": "乐山市区酒店（待确认）",
+        "address": "乐山市区，优先大佛景区北门附近",
+        "arrival": "leshan",
+        "status": "12/8 · 住宿待确认"
       },
       "map": [
         "xinduqiao",
         "honghai",
-        "kangding"
+        "kangding",
+        "leshan"
       ],
       "traffic": {
         "regions": ["康定市"],
@@ -729,7 +730,7 @@
             "description": "改经折多山方向进康定；若折多山同时冰雪管制，请在原地等待官方放行。",
             "kind": "alternative",
             "verified": false,
-            "map": ["xinduqiao", "zheduo", "kangding"]
+            "map": ["xinduqiao", "zheduo", "kangding", "leshan"]
           }
         ]
       },
@@ -743,7 +744,7 @@
         },
         {
           "at": "honghai",
-          "minutes": 90,
+          "minutes": 60,
           "kind": "停留",
           "details": "多留一些时间等湖面、雪山和云层变化；现场可能收取清洁费，风大时回车内休息。"
         },
@@ -757,72 +758,82 @@
         },
         {
           "at": "kangding",
-          "minutes": 180,
-          "label": "康定市区自由活动",
+          "minutes": 90,
+          "label": "康定市区午饭与休息",
           "kind": "停留",
-          "details": "午餐和市区活动地点待确认。"
+          "details": "稍作休息后继续前往乐山。"
         },
         {
-          "at": "kangding",
+          "from": "kangding",
+          "to": "leshan",
+          "minutes": 195,
+          "kind": "自驾",
+          "note": "约232公里 / 高德当前约2小时58分，另留城市道路余量"
+        },
+        {
+          "at": "leshan",
           "minutes": 30,
-          "label": "办理入住",
+          "label": "到乐山市区、办理入住",
           "kind": "停留",
-          "details": "入住野可民宿，步行约430米到情歌广场。"
+          "details": "优先选择方便次日前往大佛北门的住宿。"
         }
       ]
     },
     {
       "id": "day-7",
       "date": "2026-12-09",
-      "start": "09:30",
-      "title": "康定 → 乐山 → 重庆",
+      "start": "08:00",
+      "title": "乐山大佛 → 重庆",
       "route": "乐山回重庆",
       "overview": {
         "title": "乐山 → 重庆",
-        "description": "从康定经雅安前往乐山，吃午饭后再沿高速返回重庆。"
+        "description": "早上游乐山大佛，午饭后沿高速返回重庆。"
       },
       "map": [
-        "kangding",
         "leshan",
+        "dafo",
         "chongqing"
       ],
       "traffic": {
         "regions": ["康定市", "泸定县", "乐山市"],
-        "keywords": ["雅康高速", "G4218", "康定", "泸定", "乐山"],
-        "fallbacks": [
-          {
-            "id": "day-7-yakang-official",
-            "title": "雅康高速管制时",
-            "description": "按官方公告走 G318 到泸定收费站，再进入雅康高速。",
-            "kind": "official",
-            "verified": true,
-            "map": ["kangding", "luding", "leshan", "chongqing"]
-          }
-        ]
+        "keywords": ["乐山大佛", "乐山", "G93", "G5013"],
+        "fallbacks": []
       },
       "rows": [
         {
-          "from": "kangding",
-          "to": "leshan",
-          "minutes": 210,
+          "from": "leshan",
+          "to": "dafo",
+          "minutes": 25,
           "kind": "自驾",
-          "note": "经雅安、乐山",
-          "details": "按高德当前路况约 3 小时，另计入山区缓行、在乐山找停车场和从停车场到餐馆的时间。"
+          "note": "乐山市区 → 大佛景区北门 / 约23分钟"
+        },
+        {
+          "at": "dafo",
+          "minutes": 210,
+          "label": "乐山大佛",
+          "kind": "停留",
+          "details": "需提前通过“大佛旅游”实名预约；游山按 3–4 小时预留，九曲栈道若维护则按现场指引走凌云栈道。"
+        },
+        {
+          "from": "dafo",
+          "to": "leshan",
+          "minutes": 20,
+          "kind": "自驾"
         },
         {
           "at": "leshan",
-          "minutes": 90,
-          "label": "乐山午餐与休整",
+          "minutes": 60,
+          "label": "乐山午饭",
           "kind": "停留",
-          "note": "具体餐厅、停车场待确认"
+          "note": "具体餐厅与停车场待确认"
         },
         {
           "from": "leshan",
           "to": "chongqing",
           "minutes": 245,
           "kind": "自驾",
-          "note": "返家地址待确认",
-          "details": "按高德当前路况约 3 小时 37 分，另计入乐山市区驶出和高速服务区休息余量。"
+          "note": "约309公里 / 高德当前约3小时48分",
+          "details": "返家地址待确认，按市区最终地址增加导航时间。"
         },
         {
           "at": "chongqing",
@@ -1068,6 +1079,13 @@
       "city": "乐山市",
       "coord": "103.761329,29.555374",
       "mapName": "乐山市市中区"
+    },
+    "dafo": {
+      "name": "乐山大佛景区北门",
+      "address": "乐山市市中区凌云路2435号",
+      "city": "乐山市",
+      "coord": "103.773303,29.547029",
+      "mapName": "乐山大佛(北入口)"
     },
     "balang": {
       "name": "巴朗山隧道",
