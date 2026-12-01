@@ -703,7 +703,7 @@
       "route": "红海子 · 康定 · 乐山",
       "overview": {
         "title": "红海子 → 康定休整 → 乐山",
-        "description": "从新都桥出发，在红海子停一停；到康定市区午休后，下午开往乐山，晚上住乐山。"
+        "description": "从新都桥出发，在红海子停一停；到康定市区午休后，下午开往乐山，先吃晚饭再去酒店。"
       },
       "stay": {
         "area": "乐山",
@@ -717,6 +717,7 @@
         "xinduqiao",
         "honghai",
         "kangding",
+        "xuewangzi",
         "leshan"
       ],
       "traffic": {
@@ -729,7 +730,7 @@
             "description": "改经折多山方向进康定；若折多山同时冰雪管制，请在原地等待官方放行。",
             "kind": "alternative",
             "verified": false,
-            "map": ["xinduqiao", "zheduo", "kangding", "leshan"]
+            "map": ["xinduqiao", "zheduo", "kangding", "xuewangzi", "leshan"]
           }
         ]
       },
@@ -764,17 +765,10 @@
         },
         {
           "from": "kangding",
-          "to": "leshan",
+          "to": "xuewangzi",
           "minutes": 195,
           "kind": "自驾",
-          "note": "约232公里 / 高德当前约2小时58分，另留城市道路余量"
-        },
-        {
-          "from": "leshan",
-          "to": "xuewangzi",
-          "minutes": 11,
-          "kind": "步行",
-          "note": "约800米 / 前往叮咚街"
+          "note": "约232公里 / 约3小时15分，含行车与停车余量"
         },
         {
           "at": "xuewangzi",
@@ -785,9 +779,9 @@
         {
           "from": "xuewangzi",
           "to": "leshan",
-          "minutes": 11,
-          "kind": "步行",
-          "note": "饭后步行回酒店"
+          "minutes": 10,
+          "kind": "自驾",
+          "note": "约900米 / 含停车余量"
         }
       ]
     },
