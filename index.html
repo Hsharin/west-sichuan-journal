@@ -1095,7 +1095,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const previousDay = dayIndex > 0 ? dayPlans[dayIndex - 1] : null;
     const previousStay = previousDay ? selectedStayOption(previousDay,dayIndex - 1) : null;
     const currentStay = selectedStayOption(day,dayIndex);
-    return day.rows.map(row => {
+    return day.rows.filter(row => !row.stayOnly || row.stayOnly === currentStay?.arrival).map(row => {
       let from = row.from;
       let to = row.to;
       let at = row.at;

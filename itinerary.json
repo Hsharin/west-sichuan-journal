@@ -192,8 +192,8 @@
             "address": "小金县四姑娘山镇长坪街",
             "arrival": "siguniang-camp",
             "coord": "102.843634,30.997500",
-            "route": ["chongqing", "dujiangyan", "siguniang-camp"],
-            "approach": {"minutes": 225, "note": "经巴朗山隧道 / 约3小时45分"},
+            "route": ["chongqing", "dujiangyan", "siguniang-charger", "siguniang-camp"],
+            "approach": {"minutes": 6, "note": "约1.7公里 / 约6分钟"},
             "nextTravel": {
               "day-2": {"minutes": 14, "note": "8公里 / 约14分钟"}
             },
@@ -252,10 +252,33 @@
         {
           "from": "dujiangyan",
           "to": "$currentStay",
+          "stayOnly": "wolong-camp",
+          "minutes": 120,
+          "kind": "自驾",
+          "note": "经中国熊猫大道"
+        },
+        {
+          "from": "dujiangyan",
+          "to": "siguniang-charger",
+          "stayOnly": "siguniang-camp",
           "minutes": 225,
           "kind": "自驾",
-          "note": "经中国熊猫大道与巴朗山隧道",
-          "details": ""
+          "note": "经中国熊猫大道与巴朗山隧道 / 约3小时45分"
+        },
+        {
+          "at": "siguniang-charger",
+          "stayOnly": "siguniang-camp",
+          "minutes": 45,
+          "label": "国家电网游客中心充电站充电",
+          "kind": "停留",
+          "note": "充电时间按实际电量调整"
+        },
+        {
+          "from": "siguniang-charger",
+          "to": "$currentStay",
+          "stayOnly": "siguniang-camp",
+          "minutes": 6,
+          "kind": "自驾"
         }
       ]
     },
@@ -872,6 +895,13 @@
       "address": "小金县四姑娘山镇金锋村一组51号",
       "city": "阿坝藏族羌族自治州",
       "coord": "102.829799,30.992372"
+    },
+    "siguniang-charger": {
+      "name": "国家电网四姑娘山游客中心充电站",
+      "address": "四姑娘山长坪沟景区停车场",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "102.847041,30.999067",
+      "mapName": "国家电网汽车充电站(小金四姑娘山管理局游客中心充电站华为超充技术支持)"
     },
     "siguniang-camp": {
       "name": "海子沟风景区停车点",
