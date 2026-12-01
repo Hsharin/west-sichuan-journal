@@ -1021,14 +1021,14 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     if (currentPage >= 0 && screen === "journey") renderTrafficPanel();
   }
 
-  function endpointLink(place,caption = "导航终点") {
+  function endpointLink(place,caption = "导航终点",mode = "car") {
     const [coord, name] = point(place);
     const scope = {src:"travel_journal",callnative:"1"};
     const isPinned = isCoord(coord);
     const params = new URLSearchParams(isPinned
-      ? {to:coord + "," + name,mode:"car",...scope}
+      ? {to:coord + "," + name,mode,...scope}
       : {keyword:place.query || place.name,city:place.city || "",view:"list",...scope});
-    const appHref = isPinned ? currentLocationRouteURL(place) : "";
+    const appHref = isPinned && mode === "car" ? currentLocationRouteURL(place) : "";
     const href = appHref || "https://uri.amap.com/" + (isPinned ? "navigation?" : "search?") + params;
     const label = isPinned || caption !== "导航终点" ? caption + "：" + name : "在高德查找终点：" + place.name;
     return `<a href="${escape(href)}" aria-label="${escape(label)}" class="text-nav cursor-interaction" target="${appRouteBase ? "_self" : "_blank"}" rel="noopener noreferrer" data-map${appHref ? " data-amap-app" : ""}>${caption}</a>`;
@@ -1446,7 +1446,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     const note = row.note;
     const length = times.duration ? (transit ? "" : "停留 ") + minuteText(times.duration) : "";
     const interval = atTime(times.from,offset) + (times.end === times.from ? "" : " → " + atTime(times.end,offset));
-    const destination = !arrivesAtHotel && isDriving(row) ? places[row.to] : null;
+    const destination = !arrivesAtHotel && (isDriving(row) || (transit && row.kind === "步行")) ? places[row.to] : null;
     const weatherPlace = transit ? row.to : row.at;
     const weatherTime = transit ? times.end : times.from;
     return `<li class="event" data-event="${index}-${j}" data-transit="${transit}">
@@ -1459,7 +1459,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         </div>
         ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
         ${destination ? `<div class="event-links">
-          ${endpointLink(destination)}
+          ${row.kind === "步行" ? endpointLink(destination,"步行导航","walk") : endpointLink(destination)}
           ${(destination.alternateNavigation ?? []).map(alt => endpointLink(alt,"备选停车场")).join("")}
         </div>` : ""}
       </div>

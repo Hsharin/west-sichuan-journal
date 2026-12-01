@@ -768,6 +768,26 @@
           "minutes": 195,
           "kind": "自驾",
           "note": "约232公里 / 高德当前约2小时58分，另留城市道路余量"
+        },
+        {
+          "from": "leshan",
+          "to": "xuewangzi",
+          "minutes": 11,
+          "kind": "步行",
+          "note": "约800米 / 前往叮咚街"
+        },
+        {
+          "at": "xuewangzi",
+          "minutes": 60,
+          "label": "薛旺子晚饭 · 蒸牛肉 / 血旺",
+          "kind": "停留"
+        },
+        {
+          "from": "xuewangzi",
+          "to": "leshan",
+          "minutes": 11,
+          "kind": "步行",
+          "note": "饭后步行回酒店"
         }
       ]
     },
@@ -784,6 +804,7 @@
       "map": [
         "leshan",
         "dafo",
+        "laogongyuan-boboji",
         "chongqing"
       ],
       "traffic": {
@@ -807,18 +828,24 @@
           "details": "需提前通过“大佛旅游”实名预约；游山按 3–4 小时预留，九曲栈道若维护则按现场指引走凌云栈道。"
         },
         {
-          "at": "dafo",
-          "minutes": 60,
-          "label": "大佛景区附近午饭",
-          "kind": "停留",
-          "note": "具体餐厅与停车场待确认"
+          "from": "dafo",
+          "to": "laogongyuan-boboji",
+          "minutes": 25,
+          "kind": "自驾",
+          "note": "约7.6公里 / 含停车余量"
         },
         {
-          "from": "dafo",
+          "at": "laogongyuan-boboji",
+          "minutes": 60,
+          "label": "老公园钵钵鸡午饭",
+          "kind": "停留"
+        },
+        {
+          "from": "laogongyuan-boboji",
           "to": "chongqing",
           "minutes": 245,
           "kind": "自驾",
-          "note": "约308公里 / 高德当前约3小时44分，另留余量",
+          "note": "约311公里 / 高德当前约3小时38分，另留余量",
           "details": "返家地址待确认，按市区最终地址增加导航时间。"
         },
         {
@@ -1065,6 +1092,20 @@
       "city": "乐山市",
       "coord": "103.768857,29.554175",
       "mapName": "被梦叫醒江景酒店(乐山大佛景区张公桥好吃街店)"
+    },
+    "xuewangzi": {
+      "name": "薛旺子饭店（叮咚街店）",
+      "address": "乐山市市中区叮咚街105号",
+      "city": "乐山市",
+      "coord": "103.763219,29.557059",
+      "mapName": "薛旺子饭店(叮咚街店)"
+    },
+    "laogongyuan-boboji": {
+      "name": "老公园钵钵鸡",
+      "address": "乐山市市中区县街2号3栋1层5号",
+      "city": "乐山市",
+      "coord": "103.763059,29.556046",
+      "mapName": "老公园钵钵鸡"
     },
     "dafo": {
       "name": "乐山大佛景区北门",
