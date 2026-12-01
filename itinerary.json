@@ -416,19 +416,19 @@
         "area": "第三晚车宿",
         "options": [
           {
-            "badge": "主选 · 房车营地",
+            "badge": "主选 · 顺路车宿",
             "area": "丹巴甲居",
-            "shortName": "丹巴藏寨",
-            "name": "丹巴藏寨-途居岛房车自驾露营地",
-            "address": "丹巴县聂呷乡丹巴藏寨西南角",
-            "arrival": "danba-camp",
-            "coord": "101.869982,30.917898",
-            "route": ["$previousStay", "bridge", "danba-camp"],
-            "approach": {"minutes": 149, "note": "双桥沟 / 111公里 / 约2小时29分"},
+            "shortName": "甲居游客中心",
+            "name": "甲居藏寨游客中心停车场",
+            "address": "丹巴县章谷镇甲居藏寨东南角",
+            "arrival": "jiaju-camp",
+            "coord": "101.879851,30.902535",
+            "route": ["$previousStay", "bridge", "jiaju-camp"],
+            "approach": {"minutes": 139, "note": "双桥沟 / 107公里 / 约2小时19分"},
             "nextTravel": {
-              "day-4": {"minutes": 144, "note": "116公里 / 约2小时24分到塔公"}
+              "day-4": {"minutes": 136, "note": "111公里 / 约2小时16分到塔公"}
             },
-            "status": "房车营地 · 观景 · 设施待复核"
+            "status": "24小时 · 厕所/热水 · 车宿"
           },
           {
             "badge": "备选 · 24小时",
@@ -450,7 +450,7 @@
       "map": [
         "$previousStay",
         "bridge",
-        "danba-camp"
+        "jiaju-camp"
       ],
       "traffic": {
         "regions": ["小金县", "丹巴县"],
@@ -535,7 +535,7 @@
         ]
       },
       "map": [
-        "danba-camp",
+        "jiaju-camp",
         "tagong"
       ],
       "traffic": {
@@ -886,13 +886,13 @@
       "coord": "102.819575,31.320125",
       "mapName": "马槽沟-西南侧地上停车场"
     },
-    "danba-camp": {
-      "name": "丹巴藏寨-途居岛房车自驾露营地",
-      "address": "丹巴县聂呷乡丹巴藏寨西南角",
+    "jiaju-camp": {
+      "name": "甲居藏寨游客中心停车场",
+      "address": "丹巴县章谷镇甲居藏寨东南角",
       "city": "甘孜藏族自治州",
-      "coord": "101.869982,30.917898",
-      "mapName": "丹巴藏寨-途居岛房车自驾露营地",
-      "note": "房车营地设施和冬季开放状态出发前复核"
+      "coord": "101.879851,30.902535",
+      "mapName": "甲居藏寨游客中心停车场",
+      "note": "山脚游客中心，车宿不必额外盘山进寨；出发前复核冬季开放状态"
     },
     "danba-deji-camp": {
       "name": "德吉花园露营基地",
