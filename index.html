@@ -1469,7 +1469,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
           ${weatherChip(weatherPlace,weatherTime)}
         </div>
         ${note ? `<span class="event-note">${escape(note)}</span>` : ""}
-        ${ticketLinks.length ? `<div class="event-links">${ticketLinks.map(link => `<a class="text-nav cursor-interaction" href="${escape(link.url)}" data-ticket-link rel="noopener noreferrer">${escape(link.label)}</a>`).join("")}</div>` : ""}
+        ${ticketLinks.length ? `<div class="event-links">${ticketLinks.map(link => `<a class="text-nav cursor-interaction" href="${escape(link.url)}" target="_blank" data-ticket-link rel="noopener noreferrer">${escape(link.label)}</a>`).join("")}</div>` : ""}
         ${destination ? `<div class="event-links">
           ${row.kind === "步行" ? endpointLink(destination,"步行导航","walk") : endpointLink(destination)}
           ${(destination.alternateNavigation ?? []).map(alt => endpointLink(alt,"备选停车场")).join("")}
