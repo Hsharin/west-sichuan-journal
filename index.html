@@ -168,10 +168,11 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
   color:light-dark(#562d12,#fff0c8);font-size:.81rem;font-weight:650;
 }
 #wsc-journal .weather-strip{
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:start;
+  display:flex;gap:4px;align-items:flex-start;justify-content:flex-end;
   min-height:0;margin:2px 0 0;padding:0;border:0;background:none;text-align:end;
 }
-#wsc-journal .weather-strip-icon{font-size:1.18rem;line-height:1}
+#wsc-journal .weather-strip-icon{flex:none;margin-top:1px;font-size:1.08rem;line-height:1}
+#wsc-journal .weather-strip-copy{min-width:0;text-align:end}
 #wsc-journal .weather-strip-title{display:block;font:720 .78rem/1.25 var(--serif);overflow-wrap:anywhere}
 #wsc-journal .weather-strip-meta{display:block;margin-top:2px;color:var(--muted);font-size:.72rem;line-height:1.28;font-variant-numeric:tabular-nums}
 #wsc-journal .weather-strip-meta span{display:block;white-space:nowrap}
@@ -1297,7 +1298,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
       strip.dataset.state = weatherState === "error" || weatherState === "unavailable" ? "error" : "loading";
       strip.innerHTML = `
         <span class="weather-strip-icon" aria-hidden="true">${strip.dataset.state === "error" ? "○" : "◌"}</span>
-        <span>
+        <span class="weather-strip-copy">
           <strong class="weather-strip-title">${strip.dataset.state === "error" ? "天气不可用" : "天气读取中"}</strong>
           <span class="weather-strip-meta">${strip.dataset.state === "error" ? "稍后重试" : "Open-Meteo"}</span>
         </span>`;
@@ -1329,7 +1330,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
     strip.setAttribute("aria-label",ariaMetrics + weatherUpdatedText());
     strip.innerHTML = `
       <span class="weather-strip-icon" aria-hidden="true">${icon}</span>
-      <span>
+      <span class="weather-strip-copy">
         <strong class="weather-strip-title">${escape(condition)} ${temperature == null ? "--" : temperature}°</strong>
         <span class="weather-strip-meta">${compact.map(item => `<span>${escape(item)}</span>`).join("")}</span>
       </span>`;
