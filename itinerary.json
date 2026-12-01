@@ -256,13 +256,6 @@
           "kind": "自驾",
           "note": "经中国熊猫大道与巴朗山隧道",
           "details": ""
-        },
-        {
-          "at": "$currentStay",
-          "minutes": 60,
-          "label": "停车、确认过夜与车内布置",
-          "kind": "停留",
-          "details": ""
         }
       ]
     },
@@ -357,7 +350,22 @@
         "area": "第三晚车宿",
         "options": [
           {
-            "badge": "主选 · 观星优先",
+            "badge": "主选",
+            "area": "理小路红石滩",
+            "shortName": "红石滩",
+            "name": "理小路红石滩地上停车场",
+            "address": "理小路红石滩北侧停车场",
+            "arrival": "hongshitan-camp",
+            "coord": "102.801425,31.296125",
+            "route": ["$previousStay", "daerpu", "bipeng", "hongshitan-camp"],
+            "approach": {"minutes": 42, "note": "毕棚沟 / 约28.6公里 / 约42分钟"},
+            "nextTravel": {
+              "day-4": {"minutes": 23, "note": "15.1公里 / 约23分钟至大二普"}
+            },
+            "status": "车宿 · 过夜及设施待确认"
+          },
+          {
+            "badge": "备选",
             "area": "理小路",
             "shortName": "马槽沟",
             "name": "马槽沟停车场 / 马槽沟营地",
@@ -365,26 +373,11 @@
             "arrival": "macaogou-camp",
             "coord": "102.819575,31.320125",
             "route": ["$previousStay", "daerpu", "bipeng", "macaogou-camp"],
-            "approach": {"minutes": 44, "note": "毕棚沟 / 28公里 / 约44分钟"},
+            "approach": {"minutes": 38, "note": "毕棚沟 / 约25.3公里 / 约38分钟"},
             "nextTravel": {
               "day-4": {"minutes": 29, "note": "18.6公里 / 约29分钟至大二普"}
             },
-            "status": "观星优先 · 水/厕 · 自备电"
-          },
-          {
-            "badge": "备选 · 快充驿站",
-            "area": "理小路红石滩",
-            "shortName": "红石滩",
-            "name": "理小路红石滩营地",
-            "address": "理县凉台沟红石滩停车场 / 营地",
-            "arrival": "hongshitan-camp",
-            "coord": "102.800862,31.294241",
-            "route": ["$previousStay", "daerpu", "bipeng", "hongshitan-camp"],
-            "approach": {"minutes": 44, "note": "毕棚沟 / 29公里 / 约44分钟"},
-            "nextTravel": {
-              "day-4": {"minutes": 23, "note": "15.1公里 / 约23分钟至大二普"}
-            },
-            "status": "快充 · 厕所 · 观星次选"
+            "status": "车宿 · 过夜及设施待确认"
           }
         ]
       },
@@ -490,13 +483,6 @@
           "kind": "自驾",
           "note": "28公里 / 约44分",
           "details": "按当晚所选营地继续沿理小路行驶。"
-        },
-        {
-          "at": "$currentStay",
-          "minutes": 30,
-          "label": "停车与简单恢复车内布置",
-          "kind": "停留",
-          "details": ""
         }
       ]
     },
@@ -841,12 +827,6 @@
           "kind": "自驾",
           "note": "约311公里 / 高德当前约3小时38分，另留余量",
           "details": "返家地址待确认，按市区最终地址增加导航时间。"
-        },
-        {
-          "at": "chongqing",
-          "minutes": 0,
-          "label": "返家",
-          "kind": "停留"
         }
       ]
     }
@@ -921,12 +901,12 @@
       "coord": "101.524725,30.315775"
     },
     "hongshitan-camp": {
-      "name": "理小路红石滩营地",
-      "address": "理县凉台沟红石滩停车场",
+      "name": "理小路红石滩地上停车场",
+      "address": "理小路红石滩北侧停车场",
       "city": "阿坝藏族羌族自治州",
-      "coord": "102.800862,31.294241",
-      "mapName": "理小路红石滩营地",
-      "note": "官方交旅融合休息站，提供车辆充电；厕所、热水与夜间开放状态出发前复核"
+      "coord": "102.801425,31.296125",
+      "mapName": "理小路红石滩地上停车场",
+      "note": "夜间车宿及设施开放情况待确认"
     },
     "bridge": {
       "name": "双桥沟游客中心",
