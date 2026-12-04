@@ -368,42 +368,19 @@
       "route": "理小路 · 毕棚沟",
       "overview": {
         "title": "理小路 · 毕棚沟",
-        "description": "由四姑娘山沿理小路不停留直达毕棚沟，游上海子、燕子岩窝和磐羊湖，出园后前往当晚营地。"
+        "description": "由四姑娘山沿理小路不停留直达毕棚沟，游上海子、燕子岩窝和磐羊湖，出园后前往不鞠民宿。"
       },
       "stay": {
-        "area": "第三晚车宿",
-        "options": [
-          {
-            "badge": "主选",
-            "area": "理小路红石滩",
-            "shortName": "红石滩",
-            "name": "理小路红石滩地上停车场",
-            "address": "理小路红石滩北侧停车场",
-            "arrival": "hongshitan-camp",
-            "coord": "102.801425,31.296125",
-            "route": ["$previousStay", "daerpu", "bipeng", "hongshitan-camp"],
-            "approach": {"minutes": 42, "note": "毕棚沟 / 约28.6公里 / 约42分钟"},
-            "nextTravel": {
-              "day-4": {"minutes": 23, "note": "15.1公里 / 约23分钟至大二普"}
-            },
-            "status": "车宿 · 过夜及设施待确认"
-          },
-          {
-            "badge": "备选",
-            "area": "理小路",
-            "shortName": "马槽沟",
-            "name": "马槽沟停车场 / 马槽沟营地",
-            "address": "理小路马槽沟露营地旁",
-            "arrival": "macaogou-camp",
-            "coord": "102.819575,31.320125",
-            "route": ["$previousStay", "daerpu", "bipeng", "macaogou-camp"],
-            "approach": {"minutes": 38, "note": "毕棚沟 / 约25.3公里 / 约38分钟"},
-            "nextTravel": {
-              "day-4": {"minutes": 29, "note": "18.6公里 / 约29分钟至大二普"}
-            },
-            "status": "车宿 · 过夜及设施待确认"
-          }
-        ]
+        "area": "第三晚民宿",
+        "name": "不鞠民宿（理小路毕棚沟店）",
+        "shortName": "不鞠民宿",
+        "address": "理县朴头镇庄房村1组17号",
+        "arrival": "buju-hotel",
+        "coord": "103.034309,31.402938",
+        "route": ["$previousStay", "daerpu", "bipeng", "buju-hotel"],
+        "approach": {"minutes": 11, "note": "毕棚沟 / 约5.4公里 / 约11分钟"},
+        "nextTravel": {"day-4": {"minutes": 68, "note": "经理小路及理小隧道 / 约49公里、1小时8分"}},
+        "status": "12/5 · 免费停车"
       },
       "map": [
         "siguniang-hotel",
@@ -507,7 +484,7 @@
           "minutes": 44,
           "kind": "自驾",
           "note": "28公里 / 约44分",
-          "details": "按当晚所选营地继续沿理小路行驶。"
+          "details": "前往不鞠民宿。"
         }
       ]
     },
@@ -519,7 +496,7 @@
       "route": "理小路 · 姑弄村",
       "overview": {
         "title": "理小路 → 姑弄村·雅拉雪山",
-        "description": "从营地沿理小路向小金方向行驶，在大二普欣赏雪山草甸，再经丹巴、八美到姑弄村。理小路冬季管制，需确认当天通行。"
+        "description": "从不鞠民宿沿理小路向小金方向行驶，在大二普欣赏雪山草甸，再经丹巴、八美到姑弄村。理小路冬季管制，需确认当天通行。"
       },
       "stay": {
         "area": "第四晚酒店",
@@ -557,7 +534,7 @@
         ]
       },
       "map": [
-        "macaogou-camp",
+        "buju-hotel",
         "tagong"
       ],
       "traffic": {
@@ -570,7 +547,7 @@
             "description": "理小路返程受阻时改经汶川、小金、丹巴方向去塔公；路程明显增加，出发前请用高德确认。",
             "kind": "alternative",
             "verified": false,
-            "map": ["macaogou-camp", "wenchuan", "tagong"]
+            "map": ["buju-hotel", "wenchuan", "tagong"]
           }
         ]
       },
@@ -909,6 +886,13 @@
       "city": "阿坝藏族羌族自治州",
       "coord": "102.843634,30.997500",
       "mapName": "四姑娘山景区海子沟停车点"
+    },
+    "buju-hotel": {
+      "name": "不鞠民宿（理小路毕棚沟店）",
+      "address": "理县朴头镇庄房村1组17号",
+      "city": "阿坝藏族羌族自治州",
+      "coord": "103.034309,31.402938",
+      "mapName": "不鞠民宿(理小路毕棚沟店)"
     },
     "macaogou-camp": {
       "name": "马槽沟停车场",
