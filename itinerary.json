@@ -187,15 +187,15 @@
           {
             "badge": "主选 · 更近景区",
             "area": "四姑娘山镇",
-            "shortName": "海子沟",
-            "name": "海子沟风景区停车点（肯德基对面）",
-            "address": "小金县四姑娘山镇长坪街",
+            "shortName": "双桥沟",
+            "name": "双桥沟景区停车场",
+            "address": "小金县四姑娘山双桥沟景区",
             "arrival": "siguniang-camp",
-            "coord": "102.843634,30.997500",
+            "coord": "102.770727,30.978891",
             "route": ["chongqing", "dujiangyan", "siguniang-charger", "siguniang-camp"],
-            "approach": {"minutes": 6, "note": "约1.7公里 / 约6分钟"},
+            "approach": {"minutes": 15, "note": "约8.4公里 / 约15分钟"},
             "nextTravel": {
-              "day-2": {"minutes": 14, "note": "8公里 / 约14分钟"}
+              "day-2": {"minutes": 0, "note": "已在双桥沟景区停车场"}
             },
             "status": "车宿 · 海拔约3200米"
           },
@@ -881,11 +881,11 @@
       "mapName": "国家电网汽车充电站(小金四姑娘山管理局游客中心充电站华为超充技术支持)"
     },
     "siguniang-camp": {
-      "name": "海子沟风景区停车点",
-      "address": "小金县四姑娘山镇长坪街肯德基对面",
+      "name": "双桥沟景区停车场",
+      "address": "小金县四姑娘山双桥沟景区",
       "city": "阿坝藏族羌族自治州",
-      "coord": "102.843634,30.997500",
-      "mapName": "四姑娘山景区海子沟停车点"
+      "coord": "102.770727,30.978891",
+      "mapName": "四姑娘山双桥沟景区停车场（新四姑娘山庄停车场）"
     },
     "buju-hotel": {
       "name": "不鞠民宿（理小路毕棚沟店）",

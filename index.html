@@ -1121,7 +1121,7 @@ body #wsc-journal{--phone-height:min(680px,calc(100dvh - 20px));}
         }
       }
       return {...row,from,to,at,minutes,note};
-    });
+    }).filter(row => !(row.from && row.to && row.from !== "$currentStay" && places[row.from]?.coord && places[row.from].coord === places[row.to]?.coord));
   }
 
   function buildSchedule() {
